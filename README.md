@@ -4,7 +4,7 @@ LintRoller is a static site where you select PHPStan and ESLint rules for Larave
 
 ## Run
 
-Use Node 26 (see `.nvmrc`), pnpm 12 and PHP 8.6 or later.
+Use Node 26 (see `.nvmrc`), pnpm 12 and PHP 8.5 or later.
 
 ```sh
 pnpm install
