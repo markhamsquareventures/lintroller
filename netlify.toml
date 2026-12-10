@@ -1,0 +1,5 @@
+# Base is the repo root, so Netlify finds pnpm-lock.yaml and .nvmrc there.
+# https://docs.netlify.com/build/configure-builds/manage-dependencies/
+[build]
+  command = "pnpm run build"
+  publish = "site/dist"

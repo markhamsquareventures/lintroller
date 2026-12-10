@@ -1,0 +1,8 @@
+node_modules/
+vendor/
+site/dist/
+site/.astro/
+.phpunit.cache/
+.phpunit.result.cache
+.DS_Store
+.env

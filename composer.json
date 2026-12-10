@@ -1,0 +1,29 @@
+{
+    "name": "markhamsquareventures/lintroller",
+    "description": "Lint rules for Laravel, Inertia and React apps.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.6"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "LintRoller\\Rules\\": "rules/",
+            "LintRoller\\Helpers\\": "helpers/phpstan/"
+        }
+    },
+    "scripts": {
+        "test": "pest"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.16",
+        "pestphp/pest": "^5.4",
+        "phpstan/phpstan": "^2.4"
+    }
+}
