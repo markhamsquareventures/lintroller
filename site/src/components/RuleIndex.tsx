@@ -42,7 +42,7 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
   return (
     <>
       <header className="mx-auto flex max-w-6xl flex-wrap items-end gap-4 px-4 py-4 lg:gap-x-12 lg:px-8">
-        <a href="/" className="flex h-11 items-center text-xl font-semibold lg:w-56">
+        <a href="/" className="flex h-11 items-center text-xl font-bold tracking-tight lg:w-48">
           LintRoller
         </a>
         <div className="order-last grid w-full gap-1 sm:order-none sm:w-auto sm:flex-1">
@@ -64,15 +64,15 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
       </header>
 
       <div className="mx-auto flex max-w-6xl gap-12 px-4 pb-16 lg:px-8">
-        <aside className="hidden w-56 shrink-0 pt-2 lg:block">
+        <aside className="hidden w-48 shrink-0 pt-2 lg:block">
           <Filters idPrefix="rail" browse={browse} update={update} reset={() => resetFilters(search.current)} />
         </aside>
 
         <main className="min-w-0 flex-1">
           <div className="flex flex-wrap items-end justify-between gap-4 py-2">
             <div>
-              <h1 className="text-2xl font-semibold">Rules</h1>
-              <p className="text-sm text-muted tabular-nums">
+              <h1 className="text-3xl font-bold tracking-tight">Rules</h1>
+              <p className="mt-1 text-muted tabular-nums">
                 {shown.length} of {ruleCount(rules.length)}
               </p>
             </div>
@@ -105,7 +105,7 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
               </button>
             </div>
           ) : (
-            <ul className="mt-4 grid gap-2">
+            <ul className="mt-6 grid gap-4">
               {shown.map((rule) => (
                 <RuleRow key={rule.id} rule={rule} added={cart.includes(rule.id)} />
               ))}
@@ -163,18 +163,22 @@ function Filters({
   return (
     <div className="grid gap-6">
       {groups.map((group) => (
-        <fieldset key={group.key} className="grid">
-          <legend className="label mb-1">{group.legend}</legend>
+        <fieldset key={group.key} className="flex flex-wrap gap-2">
+          <legend className="label mb-2">{group.legend}</legend>
           {group.values.map((value) => {
             const id = `${idPrefix}-${group.key}-${value}`;
             const selected: string[] = browse[group.key];
 
             return (
-              <label key={value} htmlFor={id} className="flex h-11 cursor-pointer items-center gap-3">
+              <label
+                key={value}
+                htmlFor={id}
+                className="inline-flex h-11 cursor-pointer items-center rounded-full bg-raised px-4 hover:bg-ink/10 has-checked:bg-ink has-checked:text-surface has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
+              >
                 <input
                   id={id}
                   type="checkbox"
-                  className="size-4 accent-accent"
+                  className="sr-only"
                   checked={selected.includes(value)}
                   onChange={(event) =>
                     update({
@@ -190,7 +194,7 @@ function Filters({
       ))}
       <button
         type="button"
-        className="btn btn-ghost justify-self-start px-0"
+        className="btn btn-ghost justify-self-start -mx-5"
         disabled={!active}
         onClick={reset}
       >
@@ -202,10 +206,10 @@ function Filters({
 
 function RuleRow({ rule, added }: { rule: RuleItem; added: boolean }) {
   return (
-    <li className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 py-4">
-      <div>
-        <h2 className="text-lg font-semibold">{rule.title}</h2>
-        <p className="mt-1 flex flex-wrap gap-x-4 text-sm text-muted">
+    <li className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 rounded-3xl bg-raised p-2 pb-4">
+      <div className="pt-4 pl-4">
+        <h2 className="text-lg font-semibold tracking-tight">{rule.title}</h2>
+        <p className="mt-1 flex flex-wrap gap-x-3 text-muted">
           <span>{layerLabels[rule.layer]}</span>
           <span>{concernLabels[rule.concern]}</span>
           <span>{engineLabels[rule.engine]}</span>
@@ -213,17 +217,17 @@ function RuleRow({ rule, added }: { rule: RuleItem; added: boolean }) {
       </div>
       <button
         type="button"
-        className={added ? 'btn btn-secondary w-24' : 'btn btn-primary w-24'}
+        className={added ? 'btn btn-secondary mt-2 mr-2 w-24 bg-surface' : 'btn btn-primary mt-2 mr-2 w-24'}
         aria-label={`${added ? 'Remove' : 'Add'} ${rule.title}`}
         onClick={() => toggleRule(rule.id)}
       >
         {added ? 'Remove' : 'Add'}
       </button>
-      <dl className="col-span-2 mt-3 grid grid-cols-[48px_minmax(0,1fr)] gap-y-1 text-sm">
-        <dt className="font-semibold text-bad">Bad</dt>
-        <dd className="truncate font-mono">{rule.snippet.bad}</dd>
-        <dt className="font-semibold text-good">Good</dt>
-        <dd className="truncate font-mono">{rule.snippet.good}</dd>
+      <dl className="order-first col-span-2 grid grid-cols-[48px_minmax(0,1fr)] gap-y-2 rounded-2xl bg-tile px-6 py-8 text-tile-ink sm:px-8 sm:py-12">
+        <dt className="font-medium text-bad">Bad</dt>
+        <dd className="truncate font-mono text-base">{rule.snippet.bad}</dd>
+        <dt className="font-medium text-good">Good</dt>
+        <dd className="truncate font-mono text-base">{rule.snippet.good}</dd>
       </dl>
     </li>
   );

@@ -1,37 +1,42 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
 
+/* Variant B: a high-contrast gallery look after ogimage.gallery and recent.design. Inter, near-black on near-white, black pills, dark code tiles. */
 @theme {
-  --color-ink: oklch(0.24 0.02 260);
-  --color-muted: oklch(0.47 0.02 260);
-  --color-surface: oklch(0.99 0.004 260);
-  --color-raised: oklch(0.95 0.008 260);
-  --color-accent: oklch(0.48 0.17 260);
-  --color-accent-strong: oklch(0.4 0.17 260);
-  --color-bad: oklch(0.5 0.18 25);
-  --color-good: oklch(0.45 0.12 150);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: oklch(0.16 0 0);
+  --color-muted: oklch(0.45 0 0);
+  --color-surface: oklch(0.995 0 0);
+  --color-raised: oklch(0.955 0 0);
+  --color-accent: oklch(0.16 0 0);
+  --color-accent-strong: oklch(0.32 0 0);
+  --color-tile: oklch(0.17 0 0);
+  --color-tile-ink: oklch(0.96 0 0);
+  --color-bad: oklch(0.78 0.14 25);
+  --color-good: oklch(0.82 0.15 150);
 }
 
 @layer base {
   body {
-    @apply bg-surface text-ink antialiased;
+    @apply bg-surface font-sans text-sm text-ink antialiased;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-accent;
+    @apply outline-2 outline-offset-2 outline-ink;
   }
 }
 
 @layer components {
   .btn {
-    @apply inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold whitespace-nowrap;
+    @apply inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium whitespace-nowrap;
 
     @variant disabled {
-      @apply cursor-not-allowed opacity-50;
+      @apply cursor-not-allowed opacity-40;
     }
   }
 
   .btn-primary {
-    @apply bg-accent text-white;
+    @apply bg-accent text-surface;
 
     @variant hover {
       @apply bg-accent-strong;
@@ -57,14 +62,14 @@
   }
 
   .label {
-    @apply text-sm font-semibold text-muted;
+    @apply text-sm text-muted;
   }
 
   .field {
-    @apply h-11 rounded-lg bg-raised px-3 text-base text-ink;
+    @apply h-11 rounded-full bg-raised px-5 text-sm text-ink;
   }
 
   .sheet {
-    @apply m-0 h-dvh max-h-none w-full max-w-none bg-surface text-ink backdrop:bg-ink/40;
+    @apply m-0 h-dvh max-h-none w-full max-w-none bg-surface text-ink backdrop:bg-ink/50;
   }
 }
