@@ -56,23 +56,23 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
 
       <div className="mx-auto grid max-w-6xl justify-items-center gap-4 px-4 pt-12 pb-8 sm:pt-20 lg:px-14">
         <h1 className="text-lg tracking-[-0.45px]">Rules</h1>
-        <div className="control-group w-full flex-wrap justify-center sm:w-auto">
-          <label htmlFor="search" className="label flex flex-1 items-center gap-1 pl-2 sm:flex-none">
+        <div className="flex w-full flex-wrap justify-center gap-2 sm:w-auto">
+          <label htmlFor="search" className="control-group label w-full pl-2 sm:w-auto">
             Search
             <input
               ref={search}
               id="search"
               type="search"
-              className="field w-full max-sm:h-11 sm:w-48"
+              className="field ml-1 w-full max-sm:h-11 sm:w-48"
               value={browse.q}
               onChange={(event) => update({ q: event.target.value })}
             />
           </label>
-          <label htmlFor="sort" className="label flex items-center gap-1 border-line pl-2 sm:border-l">
+          <label htmlFor="sort" className="control-group label pl-2">
             Sort by
             <select
               id="sort"
-              className="field max-sm:h-11"
+              className="field select ml-1 max-sm:h-11"
               value={browse.sort}
               onChange={(event) => update({ sort: event.target.value === 'new' ? 'new' : 'name' })}
             >
@@ -80,17 +80,11 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
               <option value="new">Newest</option>
             </select>
           </label>
-          <button type="button" className="btn btn-secondary lg:hidden" onClick={() => filterSheet.current?.showModal()}>
-            Filters
-          </button>
-          <p className="flex h-7 items-center border-l border-line px-2 font-mono text-[10px] text-ink/60 tabular-nums">
-            <span aria-hidden="true">
-              {shown.length} / {rules.length}
-            </span>
-            <span className="sr-only">
-              {shown.length} of {ruleCount(rules.length)}
-            </span>
-          </p>
+          <div className="control-group lg:hidden">
+            <button type="button" className="btn btn-secondary max-sm:h-11" onClick={() => filterSheet.current?.showModal()}>
+              Filters
+            </button>
+          </div>
         </div>
       </div>
 
@@ -183,7 +177,7 @@ function Filters({
                 <input
                   id={id}
                   type="checkbox"
-                  className="size-3.5 accent-white"
+                  className="checkbox"
                   checked={selected.includes(value)}
                   onChange={(event) =>
                     update({

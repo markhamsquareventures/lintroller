@@ -97,3 +97,21 @@
     }
   }
 }
+
+@layer components {
+  /* The arrow is a background image, so the right padding keeps it clear of the text. */
+  .select {
+    @apply appearance-none bg-[length:12px] bg-[position:right_8px_center] bg-no-repeat pr-7;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23999' stroke-width='1.5'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E");
+  }
+
+  /* Unchecked: a dark box with a 40% white border (about 3.5:1). Checked: a 75% white fill with a dark tick. */
+  .checkbox {
+    @apply size-4 shrink-0 appearance-none rounded-xs border border-ink/40 bg-raised;
+
+    @variant checked {
+      @apply border-transparent bg-ink/75 bg-center bg-no-repeat;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23111' stroke-width='2'%3E%3Cpath d='M4 8.5 7 11 12 5'/%3E%3C/svg%3E");
+    }
+  }
+}
