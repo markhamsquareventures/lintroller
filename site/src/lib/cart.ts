@@ -1,4 +1,5 @@
 import { atom } from 'nanostores';
+import { ruleIdFromPath } from './overlay.ts';
 import { toSearch, writeSearch, type BrowserWindow } from './search-params.ts';
 
 const storageKey = 'lintroller:cart';
@@ -28,14 +29,20 @@ export function withCart(search: string, ids: string[]): string {
   return toSearch(params);
 }
 
-/** Loads the cart and keeps the URL and the saved copy in step with it. Returns the function that stops the sync. */
+/** Writes the current cart into the list URL, for example when the list shows again after the rule overlay closes. */
+export function writeCartUrl(win: BrowserWindow = window): void {
+  writeSearch(win, withCart(win.location.search, $cart.get()));
+}
+
+/** Loads the cart and keeps the URL and the saved copy in step with it. A rule page reads only the saved copy. Returns the function that stops the sync. */
 export function startCart(known: string[], win: BrowserWindow = window): () => void {
   const save = (ids: string[]) => {
     writeSearch(win, withCart(win.location.search, ids));
     win.localStorage.setItem(storageKey, ids.join(','));
   };
+  const search = ruleIdFromPath(win.location.pathname) ? '' : win.location.search;
 
-  $cart.set(restoreCart(win.location.search, win.localStorage.getItem(storageKey), known));
+  $cart.set(restoreCart(search, win.localStorage.getItem(storageKey), known));
   save($cart.get());
 
   return $cart.listen(save);

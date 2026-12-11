@@ -19,7 +19,7 @@ export type Browse = { layers: string[]; concerns: string[]; engines: string[]; 
 
 export type FilterGroup = 'layers' | 'concerns' | 'engines';
 
-const emptyBrowse: Browse = { layers: [], concerns: [], engines: [], q: '', sort: 'name' };
+export const emptyBrowse: Browse = { layers: [], concerns: [], engines: [], q: '', sort: 'name' };
 
 export const $browse = atom<Browse>(emptyBrowse);
 
@@ -86,4 +86,15 @@ export function browseRules(rules: RuleItem[], browse: Browse): RuleItem[] {
   }
 
   return found.sort((a, b) => a.title.localeCompare(b.title));
+}
+
+/** The rules before and after `id` in a list. The list does not wrap at either end. */
+export function neighbours(list: RuleItem[], id: string): { previous?: RuleItem; next?: RuleItem } {
+  const index = list.findIndex((rule) => rule.id === id);
+
+  if (index === -1) {
+    return { previous: undefined, next: undefined };
+  }
+
+  return { previous: list[index - 1], next: list[index + 1] };
 }

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { browseRules, readBrowse, toggleFilter, withBrowse, type Browse, type RuleItem } from '../../site/src/lib/browse.ts';
+import { browseRules, neighbours, readBrowse, toggleFilter, withBrowse, type Browse, type RuleItem } from '../../site/src/lib/browse.ts';
 
 function rule(id: string, fields: Partial<RuleItem> = {}): RuleItem {
   return {
@@ -130,5 +130,22 @@ describe('the address bar', () => {
     const browse: Browse = { layers: ['cross-boundary'], concerns: ['security', 'testing'], engines: ['js'], q: 'a, b & c', sort: 'name' };
 
     expect(readBrowse(withBrowse('', browse))).toEqual(browse);
+  });
+});
+
+describe('neighbours', () => {
+  const list = [rule('a'), rule('b'), rule('c')];
+
+  test('the rules before and after in the list', () => {
+    expect(neighbours(list, 'b')).toEqual({ previous: list[0], next: list[2] });
+  });
+
+  test('the list does not wrap at either end', () => {
+    expect(neighbours(list, 'a')).toEqual({ previous: undefined, next: list[1] });
+    expect(neighbours(list, 'c')).toEqual({ previous: list[1], next: undefined });
+  });
+
+  test('a rule that is not in the list has no neighbours', () => {
+    expect(neighbours(list, 'gone')).toEqual({ previous: undefined, next: undefined });
   });
 });

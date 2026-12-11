@@ -3,7 +3,7 @@ import { $cart, buildUrl, clearCart, parseIds, restoreCart, shareUrl, startCart,
 
 const known = ['a', 'b', 'c'];
 
-function fakeWindow(search: string, stored: string | null = null) {
+function fakeWindow(search: string, stored: string | null = null, pathname = '/') {
   const storage = new Map<string, string>();
 
   if (stored !== null) {
@@ -11,7 +11,7 @@ function fakeWindow(search: string, stored: string | null = null) {
   }
 
   const win = {
-    location: { pathname: '/', search },
+    location: { pathname, search },
     history: {
       replaceState(_state: unknown, _unused: string, url: string) {
         win.location.search = new URL(url, 'https://lintroller.test').search;
@@ -113,6 +113,25 @@ describe('startCart', () => {
     clearCart();
     expect(win.location.search).toBe('?sort=new');
     expect(storage.get('lintroller:cart')).toBe('');
+  });
+});
+
+describe('on a rule page', () => {
+  test('the cart comes from the browser, and the URL keeps no query string', () => {
+    const { win, storage } = fakeWindow('', 'a', '/rules/a/');
+    stop = startCart(known, win);
+
+    toggleRule('b');
+    expect($cart.get()).toEqual(['a', 'b']);
+    expect(win.location.search).toBe('');
+    expect(storage.get('lintroller:cart')).toBe('a,b');
+  });
+
+  test('a rules param on a rule URL is ignored', () => {
+    const { win } = fakeWindow('?rules=c', 'a', '/rules/a/');
+    stop = startCart(known, win);
+
+    expect($cart.get()).toEqual(['a']);
   });
 });
 
