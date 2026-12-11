@@ -42,7 +42,7 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
   return (
     <>
       <header className="mx-auto flex max-w-6xl flex-wrap items-end gap-4 px-4 py-4 lg:gap-x-12 lg:px-8">
-        <a href="/" className="flex h-11 items-center text-xl font-semibold lg:w-56">
+        <a href="/" className="flex h-12 items-center text-[22px] font-medium tracking-tight lg:w-64">
           LintRoller
         </a>
         <div className="order-last grid w-full gap-1 sm:order-none sm:w-auto sm:flex-1">
@@ -64,15 +64,15 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
       </header>
 
       <div className="mx-auto flex max-w-6xl gap-12 px-4 pb-16 lg:px-8">
-        <aside className="hidden w-56 shrink-0 pt-2 lg:block">
+        <aside className="hidden w-64 shrink-0 self-start rounded-3xl bg-raised p-6 lg:block">
           <Filters idPrefix="rail" browse={browse} update={update} reset={() => resetFilters(search.current)} />
         </aside>
 
         <main className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-end justify-between gap-4 py-2">
+          <div className="flex flex-wrap items-end justify-between gap-4 pb-2 sm:px-6">
             <div>
-              <h1 className="text-2xl font-semibold">Rules</h1>
-              <p className="text-sm text-muted tabular-nums">
+              <h1 className="text-xl font-medium">Rules</h1>
+              <p className="mt-1 text-sm font-medium text-muted tabular-nums">
                 {shown.length} of {ruleCount(rules.length)}
               </p>
             </div>
@@ -98,14 +98,14 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
           </div>
 
           {shown.length === 0 ? (
-            <div className="grid justify-items-start gap-4 py-12">
+            <div className="grid justify-items-start gap-4 py-12 sm:px-6">
               <p className="text-lg">No rules match.</p>
               <button type="button" className="btn btn-secondary" onClick={() => resetFilters(search.current)}>
                 Reset filters
               </button>
             </div>
           ) : (
-            <ul className="mt-4 grid gap-2">
+            <ul className="mt-2 grid">
               {shown.map((rule) => (
                 <RuleRow key={rule.id} rule={rule} added={cart.includes(rule.id)} />
               ))}
@@ -164,7 +164,7 @@ function Filters({
     <div className="grid gap-6">
       {groups.map((group) => (
         <fieldset key={group.key} className="grid">
-          <legend className="label mb-1">{group.legend}</legend>
+          <legend className="mb-1 text-sm font-medium">{group.legend}</legend>
           {group.values.map((value) => {
             const id = `${idPrefix}-${group.key}-${value}`;
             const selected: string[] = browse[group.key];
@@ -190,7 +190,7 @@ function Filters({
       ))}
       <button
         type="button"
-        className="btn btn-ghost justify-self-start px-0"
+        className="btn btn-ghost justify-self-start -mx-5"
         disabled={!active}
         onClick={reset}
       >
@@ -202,10 +202,10 @@ function Filters({
 
 function RuleRow({ rule, added }: { rule: RuleItem; added: boolean }) {
   return (
-    <li className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 py-4">
-      <div>
-        <h2 className="text-lg font-semibold">{rule.title}</h2>
-        <p className="mt-1 flex flex-wrap gap-x-4 text-sm text-muted">
+    <li className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 rounded-2xl px-0 py-6 sm:px-6 sm:hover:bg-raised/60">
+      <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+        <h2 className="text-base font-medium">{rule.title}</h2>
+        <p className="flex flex-wrap gap-x-3 text-sm text-muted">
           <span>{layerLabels[rule.layer]}</span>
           <span>{concernLabels[rule.concern]}</span>
           <span>{engineLabels[rule.engine]}</span>
@@ -219,11 +219,11 @@ function RuleRow({ rule, added }: { rule: RuleItem; added: boolean }) {
       >
         {added ? 'Remove' : 'Add'}
       </button>
-      <dl className="col-span-2 mt-3 grid grid-cols-[48px_minmax(0,1fr)] gap-y-1 text-sm">
-        <dt className="font-semibold text-bad">Bad</dt>
-        <dd className="truncate font-mono">{rule.snippet.bad}</dd>
-        <dt className="font-semibold text-good">Good</dt>
-        <dd className="truncate font-mono">{rule.snippet.good}</dd>
+      <dl className="col-span-2 mt-4 grid grid-cols-[48px_minmax(0,1fr)] items-baseline gap-y-2">
+        <dt className="text-sm font-medium text-bad">Bad</dt>
+        <dd className="truncate font-mono text-lg sm:text-xl">{rule.snippet.bad}</dd>
+        <dt className="text-sm font-medium text-good">Good</dt>
+        <dd className="truncate font-mono text-lg sm:text-xl">{rule.snippet.good}</dd>
       </dl>
     </li>
   );

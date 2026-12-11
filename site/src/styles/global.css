@@ -1,19 +1,21 @@
 @import "tailwindcss";
 
+/* Variant A: a light, dense utility look after fonts.google.com. System type, cool neutral grays, one blue accent, pill controls. */
 @theme {
-  --color-ink: oklch(0.24 0.02 260);
-  --color-muted: oklch(0.47 0.02 260);
-  --color-surface: oklch(0.99 0.004 260);
-  --color-raised: oklch(0.95 0.008 260);
-  --color-accent: oklch(0.48 0.17 260);
-  --color-accent-strong: oklch(0.4 0.17 260);
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-ink: oklch(0.22 0.005 255);
+  --color-muted: oklch(0.47 0.012 255);
+  --color-surface: oklch(0.995 0.002 255);
+  --color-raised: oklch(0.96 0.012 255);
+  --color-accent: oklch(0.49 0.19 262);
+  --color-accent-strong: oklch(0.41 0.19 262);
   --color-bad: oklch(0.5 0.18 25);
   --color-good: oklch(0.45 0.12 150);
 }
 
 @layer base {
   body {
-    @apply bg-surface text-ink antialiased;
+    @apply bg-surface font-sans text-ink antialiased;
   }
 
   :focus-visible {
@@ -23,7 +25,7 @@
 
 @layer components {
   .btn {
-    @apply inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold whitespace-nowrap;
+    @apply inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium whitespace-nowrap;
 
     @variant disabled {
       @apply cursor-not-allowed opacity-50;
@@ -39,15 +41,15 @@
   }
 
   .btn-secondary {
-    @apply bg-raised text-ink;
+    @apply bg-raised text-accent;
 
     @variant hover {
-      @apply bg-ink/10;
+      @apply bg-accent/12;
     }
   }
 
   .btn-ghost {
-    @apply text-ink;
+    @apply text-accent;
 
     @variant enabled {
       @variant hover {
@@ -57,11 +59,11 @@
   }
 
   .label {
-    @apply text-sm font-semibold text-muted;
+    @apply text-sm font-medium text-muted;
   }
 
   .field {
-    @apply h-11 rounded-lg bg-raised px-3 text-base text-ink;
+    @apply h-12 rounded-full bg-raised px-5 text-base text-ink;
   }
 
   .sheet {
