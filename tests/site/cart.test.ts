@@ -140,6 +140,6 @@ test('the share link opens the index with the cart', () => {
 });
 
 test('the build link carries the cart', () => {
-  expect(buildUrl(['a', 'b'])).toBe('/build?rules=a,b');
-  expect(buildUrl([])).toBe('/build');
+  expect(buildUrl(['a', 'b'])).toBe('/build/?rules=a,b');
+  expect(buildUrl([])).toBe('/build/');
 });
