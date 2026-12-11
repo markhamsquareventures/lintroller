@@ -238,7 +238,7 @@ function RuleRow({
     <li className="fade-up flex items-center gap-4 border-b border-line py-2 hover:bg-ink/3">
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2">
         <h2 className="text-xs text-ink">{rule.title}</h2>
-        <p className="flex flex-wrap max-sm:-ml-2">
+        <p className="flex flex-wrap gap-0.5 max-sm:-ml-2">
           {tags.map((tag) => (
             <button
               key={tag.group}
