@@ -1,0 +1,28 @@
+# CLAUDE.md
+
+LintRoller is a static site (Astro) that lists PHPStan and ESLint rules for Laravel, Inertia and React apps. The plan of record is Solo scratchpad 428 in project 37. Each milestone has one Solo todo, tagged `m0` to `m6`. The README gives the run commands.
+
+## Layout
+
+- `rules/<PascalCaseId>/` holds one rule: `rule.md`, the rule code, and `tests/`. The folder name is the PascalCase form of the kebab-case id in `rule.md`.
+- `site/src/rule-schema.ts` is the one schema for `rule.md` frontmatter. `site/src/content.config.ts` and `scripts/rule-folders.ts` both use it.
+- `helpers/phpstan/` and `helpers/eslint/` hold the shared helpers. Helpers are additive only. Do not change the behavior of a helper function that exists.
+- `tests/` holds the helper tests, the rule-folder checks, the scaffold tests, the ESLint and oxlint parity test, and the shared fixture models (`tests/Fixtures/app`, namespace `App\`).
+
+## Make a rule
+
+1. Run `pnpm new-rule <id> --engine phpstan|js`. The stubs fail the build and the tests until you replace each TODO.
+2. Write the tests and fixtures before the rule code.
+3. Run `pnpm build`, `pnpm test` and `composer test`.
+
+## Traps
+
+- PHPStan sends a `?->` call to rules as a `MethodCall` too. Handle `MethodCall` only, or the rule reports a nullsafe call twice.
+- A PHP fixture file must not end in `Test.php`, or PHPUnit loads it as a test.
+- A class that a PHP fixture uses must be autoloaded (for example from `tests/Fixtures/app`). PHPStan does not resolve a class that only the analysed fixture file defines.
+- Larastan needs a Laravel app. Orchestra Testbench gives it one, and `tests/bootstrap.php` boots it before the first test.
+- `tests/setup.ts` wires ESLint `RuleTester` to Vitest. Without it, a failure fails the whole file with no named test.
+- A JS rule is TypeScript with erasable syntax only (no `enum`, no `namespace`). Node 22.18 and later load it without a build step, in ESLint and in oxlint.
+- A JS rule needs fixtures in `tests/fixtures/`. The parity test fails when the rule reports nothing on them.
+- On a cold cache, Pest shows "1 warning" from PHPStan's `DirectoryWalker`. PHPStan silences that call itself, and the tests still pass.
+- `composer test` runs Pest with the first `php` on the PATH.
