@@ -7,6 +7,7 @@ LintRoller is a static site (Astro) that lists PHPStan and ESLint rules for Lara
 - `rules/<PascalCaseId>/` holds one rule: `rule.md`, the rule code, and `tests/`. The folder name is the PascalCase form of the kebab-case id in `rule.md`.
 - `site/src/rule-schema.ts` is the one schema for `rule.md` frontmatter. `site/src/content.config.ts` and `scripts/rule-folders.ts` both use it.
 - `helpers/phpstan/` and `helpers/eslint/` hold the shared helpers. Helpers are additive only. Do not change the behavior of a helper function that exists.
+- `site/src/lib/checkout.ts` makes all checkout output (files, config edits, commands, setup prompt) from the rule sources. The `/build` page, the setup prompt and `tests/checkout-e2e.test.ts` use it. A layout key that a new helper reads needs a line in `helperLayoutKeys`.
 - `tests/` holds the helper tests, the rule-folder checks, the scaffold tests, the ESLint and oxlint parity test, and the shared fixture models (`tests/Fixtures/app`, namespace `App\`).
 
 ## Make a rule
@@ -26,3 +27,5 @@ LintRoller is a static site (Astro) that lists PHPStan and ESLint rules for Lara
 - A JS rule needs fixtures in `tests/fixtures/`. The parity test fails when the rule reports nothing on them.
 - On a cold cache, Pest shows "1 warning" from PHPStan's `DirectoryWalker`. PHPStan silences that call itself, and the tests still pass.
 - `composer test` runs Pest with the first `php` on the PATH.
+- `tests/checkout-e2e.test.ts` writes the checkout output into a temp project and runs PHPStan, ESLint and oxlint on it. A rule constructor argument must have the same name as its `rule.md` option, because the generated `phpstan.neon` passes options by name.
+- typescript-eslint 8 does not load with TypeScript 7. The repo installs `typescript` as `npm:@typescript/typescript6`, and the checkout install command does the same. Do not upgrade `typescript` to 7 until typescript-eslint supports it.

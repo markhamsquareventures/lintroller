@@ -12,7 +12,8 @@ composer install
 
 pnpm dev          # start the site at http://localhost:4321
 pnpm build        # build the static site into site/dist
-pnpm test         # run the JS tests (Vitest)
+pnpm test         # run the JS tests (Vitest); needs composer install, because the checkout test runs PHPStan
+pnpm check        # type-check the site (astro check)
 composer test     # run the PHP tests (Pest)
 
 pnpm new-rule no-set-interval --engine js        # make the stubs for a JS rule

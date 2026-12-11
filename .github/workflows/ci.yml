@@ -15,8 +15,15 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: pnpm
+      # The checkout end-to-end test runs PHPStan, so this job needs PHP and the composer packages too.
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.6'
+          coverage: none
+      - run: composer install --no-interaction --no-progress
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build
+      - run: pnpm run check
       - run: pnpm test
 
   php:
