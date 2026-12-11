@@ -64,6 +64,16 @@ function Facts({ facts }: { facts: RuleDetailData['facts'] }) {
       </dd>
       <dt>Helpers</dt>
       <dd>{facts.helpers.length > 0 ? facts.helpers.map((helper) => <code key={helper}>{helper}</code>) : 'None'}</dd>
+      <dt>Collections</dt>
+      <dd>
+        {facts.collections.length > 0
+          ? facts.collections.map((collection) => (
+              <a key={collection.href} href={collection.href}>
+                {collection.label}
+              </a>
+            ))
+          : 'None'}
+      </dd>
       <dt>Status</dt>
       <dd>
         {facts.replacedBy ? (

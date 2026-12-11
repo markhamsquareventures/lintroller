@@ -7,6 +7,7 @@ LintRoller is a static site (Astro) that lists PHPStan and ESLint rules for Lara
 - `rules/<PascalCaseId>/` holds one rule: `rule.md`, the rule code, and `tests/`. The folder name is the PascalCase form of the kebab-case id in `rule.md`.
 - `site/src/rule-schema.ts` is the one schema for `rule.md` frontmatter. `site/src/content.config.ts` and `scripts/rule-folders.ts` both use it.
 - `helpers/phpstan/` and `helpers/eslint/` hold the shared helpers. Helpers are additive only. Do not change the behavior of a helper function that exists.
+- `collections/<id>.md` holds one collection. `site/src/collection-schema.ts` is its schema. `scripts/collection-files.ts` checks the rule ids, the option values, and that a collection lists the replacement of each deprecated rule (`pnpm test`).
 - `site/src/lib/checkout.ts` makes all checkout output (files, config edits, commands, setup prompt) from the rule sources. The `/build` page, the setup prompt and `tests/checkout-e2e.test.ts` use it. A layout key that a new helper reads needs a line in `helperLayoutKeys`.
 - `tests/` holds the helper tests, the rule-folder checks, the scaffold tests, the ESLint and oxlint parity test, and the shared fixture models (`tests/Fixtures/app`, namespace `App\`).
 

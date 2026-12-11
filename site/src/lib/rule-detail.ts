@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import { createHighlighter, type BundledLanguage } from 'shiki';
 import { emptyBrowse, type Browse, type RuleItem } from './browse.ts';
 import { browseHref } from './browse-pages.ts';
+import { collectionPath, collectionsWithRule, type CollectionItem } from './collections.ts';
 import { concernLabels, engineLabels, layerLabels } from './labels.ts';
 import { examples, proseHtml } from './rule-body.ts';
 
@@ -15,6 +16,7 @@ export type RuleDetailData = {
     concern: Link;
     engine: Link;
     helpers: string[];
+    collections: Link[];
     replacedBy?: Link;
     added: string;
     since: string;
@@ -33,7 +35,7 @@ const theme = 'vesper';
 const langs: BundledLanguage[] = ['php', 'tsx', 'ts', 'jsx', 'js'];
 const highlighter = createHighlighter({ themes: [theme], langs });
 
-export async function ruleDetail(entry: CollectionEntry<'rules'>, rules: RuleItem[], slugs: string[]): Promise<RuleDetailData> {
+export async function ruleDetail(entry: CollectionEntry<'rules'>, rules: RuleItem[], slugs: string[], collections: CollectionItem[]): Promise<RuleDetailData> {
   const rule = entry.data;
   const { bad, good } = examples(entry.body ?? '');
   const shiki = await highlighter;
@@ -46,6 +48,7 @@ export async function ruleDetail(entry: CollectionEntry<'rules'>, rules: RuleIte
       concern: { label: concernLabels[rule.concern], href: filterHref({ concerns: [rule.concern] }) },
       engine: { label: engineLabels[rule.engine], href: filterHref({ engines: [rule.engine] }) },
       helpers: rule.helpers,
+      collections: collectionsWithRule(collections, rule.id).map((item) => ({ label: item.title, href: collectionPath(item.id) })),
       replacedBy: rule.replaced_by
         ? { label: replacement?.title ?? rule.replaced_by, href: `/rules/${rule.replaced_by}/` }
         : undefined,

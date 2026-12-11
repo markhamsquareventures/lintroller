@@ -7,7 +7,7 @@ import { emptyBrowse } from '../../lib/browse';
 import { builtPages } from '../../lib/browse-pages';
 import { rulePath } from '../../lib/overlay';
 import { ruleDetail } from '../../lib/rule-detail';
-import { ruleItems } from '../../lib/rule-items';
+import { collectionItems, ruleItems } from '../../lib/rule-items';
 
 export async function getStaticPaths() {
   const entries = await getCollection('rules');
@@ -19,7 +19,7 @@ const { entry } = Astro.props as { entry: CollectionEntry<'rules'> };
 const rules = await ruleItems();
 const item = rules.find((candidate) => candidate.id === entry.data.id)!;
 const slugs = builtPages(rules).map((page) => page.slug);
-const detail = await ruleDetail(entry, rules, slugs);
+const detail = await ruleDetail(entry, rules, slugs, await collectionItems());
 ---
 
 <Layout title={`${item.title} · LintRoller`} description={item.summary} canonical={new URL(rulePath(item.id), Astro.site).href}>

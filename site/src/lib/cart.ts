@@ -58,6 +58,21 @@ export function toggleRule(id: string): void {
   }
 }
 
+/** Adds a set, such as a collection. The ids that the cart has keep their place. */
+export function addRules(ids: readonly string[]): void {
+  const cart = $cart.get();
+
+  $cart.set([...cart, ...ids.filter((id) => !cart.includes(id))]);
+}
+
+export function removeRules(ids: readonly string[]): void {
+  $cart.set($cart.get().filter((id) => !ids.includes(id)));
+}
+
+export function hasAll(cart: readonly string[], ids: readonly string[]): boolean {
+  return ids.every((id) => cart.includes(id));
+}
+
 export function clearCart(): void {
   $cart.set([]);
 }

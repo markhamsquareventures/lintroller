@@ -1,6 +1,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { RuleItem } from './browse.ts';
 import type { RuleMeta } from './checkout.ts';
+import type { CollectionItem } from './collections.ts';
 
 export function ruleMeta({ data }: CollectionEntry<'rules'>): RuleMeta {
   return { id: data.id, title: data.title, engine: data.engine, helpers: data.helpers, options: data.options };
@@ -23,4 +24,12 @@ export async function ruleItems(): Promise<RuleItem[]> {
     engine: data.engine,
     since: data.since.toISOString().slice(0, 10),
   }));
+}
+
+export async function collectionItems(): Promise<CollectionItem[]> {
+  const entries = await getCollection('collections');
+
+  return entries
+    .map(({ data }) => ({ id: data.id, title: data.title, author: data.author, rules: data.rules, options: data.options }))
+    .sort((a, b) => a.title.localeCompare(b.title));
 }

@@ -7,6 +7,7 @@ import { concernLabels, engineLabels, layerLabels, ruleCount } from '../lib/labe
 import { rulePath, ruleIdFromPath, startOverlay } from '../lib/overlay.ts';
 import type { RuleDetailData } from '../lib/rule-detail.ts';
 import { loadRuleDetail, RuleOverlay, openFromClick } from './RuleOverlay.tsx';
+import { SectionTabs } from './SectionTabs.tsx';
 import { closeOnBackdrop, SiteHeader } from './SiteHeader.tsx';
 
 // The static HTML has an empty cart. 'initial' makes hydration use the same value, then the store updates.
@@ -78,6 +79,7 @@ export default function RuleIndex({ rules, slugs, heading, initial, site, opened
             <Title className="text-lg tracking-[-0.45px]">{heading.h1}</Title>
             <p className="text-muted">{heading.intro}</p>
           </div>
+          <SectionTabs current="rules" />
           <div className="flex w-full flex-wrap justify-center gap-2 sm:w-auto">
             <label htmlFor="search" className="control-group label w-full pl-2 sm:w-auto">
               Search
