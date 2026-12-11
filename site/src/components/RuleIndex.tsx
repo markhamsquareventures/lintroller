@@ -1,11 +1,18 @@
 import { useStore } from '@nanostores/react';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
-import { $browse, browseRules, concerns, engines, layers, startBrowse, toggleFilter, type Browse, type FilterGroup, type RuleItem } from '../lib/browse.ts';
+import { $browse, browseRules, concerns, engines, layers, toggleFilter, type Browse, type FilterGroup, type RuleItem } from '../lib/browse.ts';
+import { canonicalPath, startBrowse } from '../lib/browse-pages.ts';
 import { $cart, buildUrl, clearCart, shareUrl, startCart, toggleRule } from '../lib/cart.ts';
 import { concernLabels, engineLabels, layerLabels, ruleCount } from '../lib/labels.ts';
 
-// The static HTML has an empty cart and no filters. 'initial' makes hydration use the same values, then the stores update.
+// The static HTML has an empty cart. 'initial' makes hydration use the same value, then the store updates.
 const ssr = { ssr: 'initial' } as const;
+
+function setCanonical(href: string) {
+  const link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]') ?? document.head.appendChild(document.createElement('link'));
+  link.rel = 'canonical';
+  link.href = href;
+}
 
 function closeOnBackdrop(event: MouseEvent<HTMLDialogElement>) {
   if (event.target === event.currentTarget) {
@@ -13,9 +20,19 @@ function closeOnBackdrop(event: MouseEvent<HTMLDialogElement>) {
   }
 }
 
-export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
+type Props = {
+  rules: RuleItem[];
+  slugs: string[];
+  heading: { h1: string; intro: string };
+  /** The filters of a /browse page, so its HTML lists the same rules as the page after it loads. */
+  initial: Browse;
+  /** The index has no canonical link in its HTML, so the script sets one. A /browse page has its own in the HTML, and the script leaves it. */
+  site?: string;
+};
+
+export default function RuleIndex({ rules, slugs, heading, initial, site }: Props) {
   const cart = useStore($cart, ssr);
-  const browse = useStore($browse, ssr);
+  const browse = useStore($browse, { ssr: () => initial });
   const drawer = useRef<HTMLDialogElement>(null);
   const filterSheet = useRef<HTMLDialogElement>(null);
   const search = useRef<HTMLInputElement>(null);
@@ -32,13 +49,15 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
 
   useEffect(() => {
     const stopCart = startCart(rules.map((rule) => rule.id));
-    const stopBrowse = startBrowse();
+    const stopBrowse = startBrowse(slugs);
+    const stopCanonical = site ? $browse.subscribe((state) => setCanonical(new URL(canonicalPath(state, rules, slugs), site).href)) : () => {};
 
     return () => {
       stopCart();
       stopBrowse();
+      stopCanonical();
     };
-  }, [rules]);
+  }, [rules, slugs, site]);
 
   return (
     <>
@@ -57,11 +76,8 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
 
       <div className="mx-auto grid max-w-6xl justify-items-center gap-4 px-4 pt-12 pb-8 sm:pt-20 lg:px-14">
         <div className="grid max-w-md justify-items-center gap-2 text-center">
-          <h1 className="text-lg tracking-[-0.45px]">Enforce your conventions</h1>
-          <p className="text-muted">
-            Stop leaving the same review comment twice. Pick lint rules for Laravel, Inertia and React, and every error tells your coding
-            agent how to fix it your way.
-          </p>
+          <h1 className="text-lg tracking-[-0.45px]">{heading.h1}</h1>
+          <p className="text-muted">{heading.intro}</p>
         </div>
         <div className="flex w-full flex-wrap justify-center gap-2 sm:w-auto">
           <label htmlFor="search" className="control-group label w-full pl-2 sm:w-auto">

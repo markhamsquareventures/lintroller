@@ -1,5 +1,5 @@
 import { atom } from 'nanostores';
-import { toSearch, writeSearch, type BrowserWindow } from './search-params.ts';
+import { toSearch } from './search-params.ts';
 
 export const layers = ['frontend', 'backend', 'cross-boundary'] as const;
 export const concerns = ['architecture', 'ui', 'security', 'testing'] as const;
@@ -86,10 +86,4 @@ export function browseRules(rules: RuleItem[], browse: Browse): RuleItem[] {
   }
 
   return found.sort((a, b) => a.title.localeCompare(b.title));
-}
-
-export function startBrowse(win: BrowserWindow = window): () => void {
-  $browse.set(readBrowse(win.location.search));
-
-  return $browse.listen((browse) => writeSearch(win, withBrowse(win.location.search, browse)));
 }
