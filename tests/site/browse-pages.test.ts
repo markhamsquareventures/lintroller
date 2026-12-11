@@ -8,6 +8,7 @@ import {
   pageSlug,
   parseSlug,
   readPage,
+  redirectLines,
   redirectsFor,
   startBrowse,
 } from '../../site/src/lib/browse-pages.ts';
@@ -115,6 +116,20 @@ describe('redirectsFor', () => {
     expect(froms).toHaveLength(5);
     expect(froms).toContain('js-security-cross-boundary');
     expect(froms).not.toContain('cross-boundary-security-js');
+  });
+});
+
+describe('redirectLines', () => {
+  test('it writes one Netlify 301 line for each other order of each built page', () => {
+    const lines = redirectLines(builtPages(fixture));
+
+    expect(lines).toBe(
+      ['/browse/phpstan-backend /browse/backend-phpstan 301', '/browse/phpstan-security /browse/security-phpstan 301', ''].join('\n'),
+    );
+  });
+
+  test('it writes an empty file when no page builds', () => {
+    expect(redirectLines(builtPages(seed))).toBe('');
   });
 });
 

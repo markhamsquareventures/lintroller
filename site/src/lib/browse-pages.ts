@@ -106,6 +106,13 @@ export function redirectsFor(pages: BrowsePage[]): { from: string; to: string }[
   );
 }
 
+/** One line per redirect in the Netlify `_redirects` format: https://docs.netlify.com/manage/routing/redirects/overview/ */
+export function redirectLines(pages: BrowsePage[]): string {
+  return redirectsFor(pages)
+    .map((redirect) => `/browse/${redirect.from} /browse/${redirect.to} 301\n`)
+    .join('');
+}
+
 function unique(items: string[]): string[] {
   return [...new Set(items)];
 }
