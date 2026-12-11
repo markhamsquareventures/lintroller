@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/inter/opsz.css";
 @import "@fontsource-variable/geist-mono";
+@import "@shikijs/magic-move/style.css";
 
 /* Variant D: the designforb2b.com template. A near-black page, Inter at its display optical size, 12px controls in boxed groups with hairline borders, a white fill for the selected state. */
 @theme {
@@ -127,6 +128,168 @@
 
     @variant aria-pressed {
       @apply bg-ink/75 text-surface;
+    }
+  }
+}
+
+@layer base {
+  /* A modal dialog does not stop the page behind it from scrolling. */
+  html:has(dialog[open], .overlay[data-preopen]) {
+    overflow: hidden;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@layer components {
+  .fade-in {
+    animation: fade-in 200ms ease-out both;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  /* The label and value block of a rule. */
+  .facts {
+    @apply grid grid-cols-[8rem_1fr] border-t border-line;
+
+    & dt,
+    & dd {
+      @apply border-b border-line py-2;
+    }
+
+    & dt {
+      @apply text-muted;
+    }
+
+    & dd {
+      @apply flex flex-wrap gap-x-2;
+    }
+
+    & a {
+      @apply underline decoration-ink/30 underline-offset-2 hover:decoration-ink;
+    }
+  }
+
+  /* The Markdown body of a rule. Tailwind's reset removes the default heading, list and table styles. */
+  .rule-body {
+    @apply grid gap-4 text-sm leading-6 text-ink/85;
+
+    & h2 {
+      @apply mt-4 text-xs font-medium tracking-normal text-muted uppercase;
+    }
+
+    & a {
+      @apply underline decoration-ink/30 underline-offset-2 hover:decoration-ink;
+    }
+
+    & :not(pre) > code {
+      @apply rounded-xs bg-raised px-1 font-mono text-xs;
+    }
+
+    & pre {
+      @apply overflow-x-auto rounded-sm border border-line p-4 font-mono text-xs leading-5;
+    }
+
+    & ul {
+      @apply list-disc pl-5;
+    }
+
+    & ol {
+      @apply list-decimal pl-5;
+    }
+
+    & table {
+      @apply w-full text-left text-xs;
+    }
+
+    & th {
+      @apply border-b border-line py-2 pr-4 font-normal text-muted;
+    }
+
+    & td {
+      @apply border-b border-line py-2 pr-4 align-top;
+    }
+  }
+}
+
+@layer components {
+  /*
+   * The rule overlay, after recent.design: an info column at the left and a stage with the code example as the picture.
+   * On a phone it is one sheet, with the stage after the text.
+   */
+  .overlay {
+    @apply fixed inset-0 m-0 h-dvh max-h-none w-dvw max-w-none overflow-hidden bg-transparent p-0 text-ink outline-none backdrop:bg-transparent;
+  }
+
+  /* The HTML of a rule URL: the overlay shows before the script opens it, and the list sits where the open motion leaves it. */
+  .overlay[data-preopen] {
+    @apply z-50 block;
+  }
+
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .list-shell:has(~ .overlay[data-preopen]) {
+      transform: translateX(96px);
+    }
+  }
+
+  .overlay-scrim {
+    @apply absolute inset-0 bg-black/60 backdrop-blur-[2px];
+  }
+
+  .overlay-panel {
+    @apply absolute inset-0 flex flex-col overflow-y-auto overscroll-contain bg-surface;
+
+    @variant lg {
+      @apply pointer-events-none block overflow-visible bg-transparent;
+    }
+  }
+
+  /* The Previous, Next and Close bar. On a wide screen it sits on top of the info column. */
+  .overlay-bar {
+    @apply sticky top-0 z-10 flex items-center justify-between gap-4 bg-surface/90 px-6 py-3 backdrop-blur;
+
+    @variant lg {
+      @apply pointer-events-auto absolute top-0 left-0 w-100 border-r border-line;
+    }
+  }
+
+  .overlay-info {
+    @apply px-6 pt-6 pb-8;
+
+    @variant lg {
+      @apply pointer-events-auto absolute inset-y-0 left-0 w-100 overflow-y-auto overscroll-contain border-r border-line bg-surface pt-20;
+    }
+  }
+
+  .overlay-stage {
+    @apply flex justify-center px-6 pb-16;
+
+    @variant lg {
+      @apply pointer-events-auto absolute inset-y-0 right-0 left-100 items-center p-12;
+    }
+  }
+
+  /* The code example is the picture of a rule. */
+  /* On a wide screen the card keeps a 16:10 frame, like the preview image on recent.design, and the code sits in the middle. */
+  .stage-card {
+    @apply grid grid-rows-[auto_minmax(0,1fr)] gap-4 rounded-lg border border-line bg-raised p-4 sm:p-6;
+
+    @variant lg {
+      @apply aspect-[16/10] max-h-[calc(100dvh-6rem)] p-8;
+    }
+  }
+
+  .stage-code {
+    @apply overflow-auto font-mono text-xs leading-5 sm:text-sm sm:leading-6;
+
+    @variant lg {
+      @apply max-h-full self-center;
     }
   }
 }
