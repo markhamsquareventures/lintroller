@@ -109,7 +109,7 @@ export function redirectsFor(pages: BrowsePage[]): { from: string; to: string }[
 /** One line per redirect in the Netlify `_redirects` format: https://docs.netlify.com/manage/routing/redirects/overview/ */
 export function redirectLines(pages: BrowsePage[]): string {
   return redirectsFor(pages)
-    .map((redirect) => `/browse/${redirect.from} /browse/${redirect.to} 301\n`)
+    .map((redirect) => `/browse/${redirect.from} /browse/${redirect.to}/ 301\n`)
     .join('');
 }
 
@@ -149,7 +149,7 @@ export function browseHref(browse: Browse, search: string, slugs: string[]): str
   const slug = exactPage(browse, slugs);
 
   if (slug) {
-    return `/browse/${slug}${withBrowse(search, { ...browse, layers: [], concerns: [], engines: [] })}`;
+    return `/browse/${slug}/${withBrowse(search, { ...browse, layers: [], concerns: [], engines: [] })}`;
   }
 
   return `/${withBrowse(search, browse)}`;
@@ -165,7 +165,7 @@ export function canonicalPath(browse: Browse, rules: RuleItem[], slugs: string[]
   const same = candidates.find((filters) => listOf(filters) === listOf(state));
   const match = same ?? candidates[0];
 
-  return match ? `/browse/${pageSlug(match)}` : '/';
+  return match ? `/browse/${pageSlug(match)}/` : '/';
 }
 
 const layerWords: Record<string, string> = { frontend: 'frontend', backend: 'backend', 'cross-boundary': 'cross-boundary' };

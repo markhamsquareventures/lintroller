@@ -10,12 +10,15 @@
     "build": "pnpm --filter site build",
     "dev": "pnpm --filter site dev",
     "test": "vitest run",
-    "new-rule": "node scripts/new-rule.ts"
+    "new-rule": "node scripts/new-rule.ts",
+    "check": "pnpm --filter site check"
   },
   "devDependencies": {
     "@typescript-eslint/parser": "^8.75.0",
     "eslint": "^10.16.0",
     "oxlint": "^1.97.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.75.0",
     "vitest": "5.1.2",
     "yaml": "^2.9.1"
   },
