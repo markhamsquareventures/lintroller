@@ -1,11 +1,12 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
-import RulePage from '../../components/RulePage';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import RuleIndex from '../../components/RuleIndex';
+import { indexHeading } from '../../lib/labels';
 import Layout from '../../layouts/Layout.astro';
-import { browseRules, emptyBrowse, neighbours, type Browse } from '../../lib/browse';
-import { browseHref, builtPages } from '../../lib/browse-pages';
-import { concernLabels, engineLabels, layerLabels } from '../../lib/labels';
+import { emptyBrowse } from '../../lib/browse';
+import { builtPages } from '../../lib/browse-pages';
 import { rulePath } from '../../lib/overlay';
+import { ruleDetail } from '../../lib/rule-detail';
 import { ruleItems } from '../../lib/rule-items';
 
 export async function getStaticPaths() {
@@ -15,96 +16,12 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props as { entry: CollectionEntry<'rules'> };
-const rule = entry.data;
-const { Content } = await render(entry);
 const rules = await ruleItems();
-const item = rules.find((candidate) => candidate.id === rule.id)!;
+const item = rules.find((candidate) => candidate.id === entry.data.id)!;
 const slugs = builtPages(rules).map((page) => page.slug);
-const { previous, next } = neighbours(browseRules(rules, emptyBrowse), rule.id);
-const link = (found?: { id: string; title: string }) => found && { id: found.id, title: found.title };
-
-const filterHref = (change: Partial<Browse>) => browseHref({ ...emptyBrowse, ...change }, '', slugs);
-const added = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' }).format(rule.since);
-const replacement = rule.replaced_by ? rules.find((candidate) => candidate.id === rule.replaced_by) : undefined;
+const detail = await ruleDetail(entry, rules, slugs);
 ---
 
-<Layout title={`${rule.title} · LintRoller`} description={rule.summary} canonical={new URL(rulePath(rule.id), Astro.site).href}>
-  <RulePage client:load rules={rules} rule={item} previous={link(previous)} next={link(next)}>
-    <div data-rule-body class="grid grid-cols-[minmax(0,1fr)] gap-8">
-      <dl class="facts">
-        <dt>Layer</dt>
-        <dd><a href={filterHref({ layers: [rule.layer] })}>{layerLabels[rule.layer]}</a></dd>
-        <dt>Concern</dt>
-        <dd><a href={filterHref({ concerns: [rule.concern] })}>{concernLabels[rule.concern]}</a></dd>
-        <dt>Engine</dt>
-        <dd><a href={filterHref({ engines: [rule.engine] })}>{engineLabels[rule.engine]}</a></dd>
-        <dt>Helpers</dt>
-        <dd>{rule.helpers.length > 0 ? rule.helpers.map((helper) => <code>{helper}</code>) : 'None'}</dd>
-        <dt>Status</dt>
-        <dd>
-          {
-            rule.status === 'active' ? (
-              'Active'
-            ) : (
-              <>
-                Deprecated, replaced by{' '}
-                {replacement ? <a href={rulePath(replacement.id)}>{replacement.title}</a> : <code>{rule.replaced_by}</code>}
-              </>
-            )
-          }
-        </dd>
-        <dt>Added</dt>
-        <dd><time datetime={item.since}>{added}</time></dd>
-        <dt>Author</dt>
-        <dd><a href={`https://github.com/${rule.author}`}>{rule.author}</a></dd>
-        {
-          rule.source && (
-            <>
-              <dt>Source</dt>
-              <dd>
-                <a href={rule.source}>{new URL(rule.source).hostname}</a>
-              </dd>
-            </>
-          )
-        }
-      </dl>
-
-      <div class="snippet">
-        <p><span>Bad</span><code>{rule.snippet.bad}</code></p>
-        <p><span>Good</span><code>{rule.snippet.good}</code></p>
-      </div>
-
-      <div class="rule-body">
-        <Content />
-
-        {
-          rule.options.length > 0 && (
-            <>
-              <h2>Options</h2>
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">Name</th>
-                    <th scope="col">Type</th>
-                    <th scope="col">Default</th>
-                    <th scope="col">Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {rule.options.map((option) => (
-                    <tr>
-                      <td><code>{option.name}</code></td>
-                      <td>{option.type}</td>
-                      <td><code>{String(option.default)}</code></td>
-                      <td>{option.description}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </>
-          )
-        }
-      </div>
-    </div>
-  </RulePage>
+<Layout title={`${item.title} · LintRoller`} description={item.summary} canonical={new URL(rulePath(item.id), Astro.site).href}>
+  <RuleIndex client:load rules={rules} slugs={slugs} heading={indexHeading} initial={emptyBrowse} site={Astro.site?.href} opened={{ id: item.id, detail }} />
 </Layout>

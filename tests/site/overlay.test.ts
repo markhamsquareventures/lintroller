@@ -160,3 +160,44 @@ describe('the overlay and the history', () => {
     expect($overlay.get()).toBeNull();
   });
 });
+
+describe('a direct visit to a rule', () => {
+  test('close replaces the rule entry with the list, because no list entry is behind it', () => {
+    const { win, entries, url } = fakeWindow('/rules/a/');
+    let returns = 0;
+    stop = startOverlay(known, () => (returns += 1), win);
+    $overlay.set('a');
+
+    closeRule(win);
+
+    expect($overlay.get()).toBeNull();
+    expect(url()).toBe('/');
+    expect(entries()).toBe(1);
+    expect(returns).toBe(1);
+  });
+
+  test('previous and next keep the entry as a direct visit, so close still does not go back', () => {
+    const { win, entries, url } = fakeWindow('/rules/a/');
+    stop = startOverlay(known, () => {}, win);
+    $overlay.set('a');
+
+    openRule('b', win);
+    closeRule(win);
+
+    expect(url()).toBe('/');
+    expect(entries()).toBe(1);
+  });
+
+  test('a row opened after the close pushes an entry, and Back returns to the list', () => {
+    const { win, url } = fakeWindow('/rules/a/');
+    stop = startOverlay(known, () => {}, win);
+    $overlay.set('a');
+
+    closeRule(win);
+    openRule('c', win);
+    win.history.back();
+
+    expect($overlay.get()).toBeNull();
+    expect(url()).toBe('/');
+  });
+});

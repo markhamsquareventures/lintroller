@@ -33,18 +33,26 @@ function pushedByOverlay(win: HistoryWindow): boolean {
   return state?.lintrollerOverlay === true;
 }
 
-/** The first open adds one history entry. Previous and next replace it, so one Back press returns to the list. */
+/**
+ * The first open adds one history entry. Previous and next replace it, so one Back press returns to the list.
+ * The replace keeps the state of the entry, so a direct visit stays a direct visit.
+ */
 export function openRule(id: string, win: HistoryWindow = window): void {
   if ($overlay.get() === null) {
     win.history.pushState(overlayState, '', rulePath(id));
   } else {
-    win.history.replaceState(overlayState, '', rulePath(id));
+    win.history.replaceState(win.history.state, '', rulePath(id));
   }
 
   $overlay.set(id);
 }
 
-/** Close goes back over the overlay entry. The popstate listener then clears the store. */
+let listReturn = () => {};
+
+/**
+ * Close goes back over the overlay entry, and the popstate listener then clears the store.
+ * After a direct visit to a rule URL no list entry is behind it, so close puts the list URL in place of the rule URL.
+ */
 export function closeRule(win: HistoryWindow = window): void {
   if ($overlay.get() === null) {
     return;
@@ -52,13 +60,19 @@ export function closeRule(win: HistoryWindow = window): void {
 
   if (pushedByOverlay(win)) {
     win.history.back();
-  } else {
-    $overlay.set(null);
+
+    return;
   }
+
+  win.history.replaceState(null, '', '/');
+  $overlay.set(null);
+  listReturn();
 }
 
 /** Back and Forward set the overlay from the address. `onListReturn` runs when the list shows again, so the cart can write its current value into the list URL. */
 export function startOverlay(known: string[], onListReturn: () => void, win: HistoryWindow = window): () => void {
+  listReturn = onListReturn;
+
   const listener = () => {
     const id = ruleIdFromPath(win.location.pathname);
 
@@ -74,5 +88,8 @@ export function startOverlay(known: string[], onListReturn: () => void, win: His
 
   win.addEventListener('popstate', listener);
 
-  return () => win.removeEventListener('popstate', listener);
+  return () => {
+    listReturn = () => {};
+    win.removeEventListener('popstate', listener);
+  };
 }
