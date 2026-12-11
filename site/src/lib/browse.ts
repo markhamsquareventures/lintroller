@@ -17,7 +17,7 @@ export type RuleItem = {
 
 export type Browse = { layers: string[]; concerns: string[]; q: string; sort: 'name' | 'new' };
 
-export const emptyBrowse: Browse = { layers: [], concerns: [], q: '', sort: 'name' };
+const emptyBrowse: Browse = { layers: [], concerns: [], q: '', sort: 'name' };
 
 export const $browse = atom<Browse>(emptyBrowse);
 

@@ -1,6 +1,6 @@
 import { useStore } from '@nanostores/react';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
-import { $browse, browseRules, concerns, emptyBrowse, layers, startBrowse, type Browse, type RuleItem } from '../lib/browse.ts';
+import { $browse, browseRules, concerns, layers, startBrowse, type Browse, type RuleItem } from '../lib/browse.ts';
 import { $cart, buildUrl, clearCart, shareUrl, startCart, toggleRule } from '../lib/cart.ts';
 import { concernLabels, engineLabels, layerLabels, ruleCount } from '../lib/labels.ts';
 
@@ -18,8 +18,16 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
   const browse = useStore($browse, ssr);
   const drawer = useRef<HTMLDialogElement>(null);
   const filterSheet = useRef<HTMLDialogElement>(null);
+  const search = useRef<HTMLInputElement>(null);
+  const sheetClose = useRef<HTMLButtonElement>(null);
   const shown = browseRules(rules, browse);
   const update = (change: Partial<Browse>) => $browse.set({ ...browse, ...change });
+
+  // The reset button becomes disabled or leaves the page, so focus moves to a control that stays.
+  const resetFilters = (focusTarget: HTMLElement | null) => {
+    update({ layers: [], concerns: [], q: '' });
+    focusTarget?.focus();
+  };
 
   useEffect(() => {
     const stopCart = startCart(rules.map((rule) => rule.id));
@@ -42,6 +50,7 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
             Search
           </label>
           <input
+            ref={search}
             id="search"
             type="search"
             className="field"
@@ -56,7 +65,7 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
 
       <div className="mx-auto flex max-w-6xl gap-12 px-4 pb-16 lg:px-8">
         <aside className="hidden w-56 shrink-0 pt-2 lg:block">
-          <Filters idPrefix="rail" browse={browse} update={update} />
+          <Filters idPrefix="rail" browse={browse} update={update} reset={() => resetFilters(search.current)} />
         </aside>
 
         <main className="min-w-0 flex-1">
@@ -91,7 +100,7 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
           {shown.length === 0 ? (
             <div className="grid justify-items-start gap-4 py-12">
               <p className="text-lg">No rules match.</p>
-              <button type="button" className="btn btn-secondary" onClick={() => update({ ...emptyBrowse, sort: browse.sort })}>
+              <button type="button" className="btn btn-secondary" onClick={() => resetFilters(search.current)}>
                 Reset filters
               </button>
             </div>
@@ -116,11 +125,11 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
             <h2 id="filter-sheet-title" className="text-lg font-semibold">
               Filters
             </h2>
-            <button type="button" className="btn btn-ghost" onClick={() => filterSheet.current?.close()}>
+            <button ref={sheetClose} type="button" className="btn btn-ghost" onClick={() => filterSheet.current?.close()}>
               Close
             </button>
           </div>
-          <Filters idPrefix="sheet" browse={browse} update={update} />
+          <Filters idPrefix="sheet" browse={browse} update={update} reset={() => resetFilters(sheetClose.current)} />
           <button type="button" className="btn btn-primary mt-auto" onClick={() => filterSheet.current?.close()}>
             Show {ruleCount(shown.length)}
           </button>
@@ -134,7 +143,17 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
   );
 }
 
-function Filters({ idPrefix, browse, update }: { idPrefix: string; browse: Browse; update: (change: Partial<Browse>) => void }) {
+function Filters({
+  idPrefix,
+  browse,
+  update,
+  reset,
+}: {
+  idPrefix: string;
+  browse: Browse;
+  update: (change: Partial<Browse>) => void;
+  reset: () => void;
+}) {
   const active = browse.layers.length > 0 || browse.concerns.length > 0 || browse.q !== '';
   const groups = [
     { key: 'layers', legend: 'Layer', values: layers, labels: layerLabels },
@@ -173,7 +192,7 @@ function Filters({ idPrefix, browse, update }: { idPrefix: string; browse: Brows
         type="button"
         className="btn btn-ghost justify-self-start px-0"
         disabled={!active}
-        onClick={() => update({ layers: [], concerns: [], q: '' })}
+        onClick={reset}
       >
         Reset filters
       </button>
@@ -212,6 +231,12 @@ function RuleRow({ rule, added }: { rule: RuleItem; added: boolean }) {
 
 function CartDrawer({ rules, cart, close }: { rules: RuleItem[]; cart: string[]; close: () => void }) {
   const [copied, setCopied] = useState(false);
+  const closeButton = useRef<HTMLButtonElement>(null);
+
+  const removeAll = () => {
+    clearCart();
+    closeButton.current?.focus();
+  };
   const chosen = cart.flatMap((id) => rules.filter((rule) => rule.id === id));
 
   const copyShareLink = async () => {
@@ -226,7 +251,7 @@ function CartDrawer({ rules, cart, close }: { rules: RuleItem[]; cart: string[];
         <h2 id="cart-title" className="text-lg font-semibold">
           {ruleCount(chosen.length)} selected
         </h2>
-        <button type="button" className="btn btn-ghost" onClick={close}>
+        <button ref={closeButton} type="button" className="btn btn-ghost" onClick={close}>
           Close
         </button>
       </div>
@@ -256,7 +281,7 @@ function CartDrawer({ rules, cart, close }: { rules: RuleItem[]; cart: string[];
               <button type="button" className="btn btn-secondary" onClick={copyShareLink}>
                 {copied ? 'Copied' : 'Copy share link'}
               </button>
-              <button type="button" className="btn btn-secondary" onClick={clearCart}>
+              <button type="button" className="btn btn-secondary" onClick={removeAll}>
                 Remove all
               </button>
             </div>
