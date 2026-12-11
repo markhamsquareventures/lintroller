@@ -1,7 +1,7 @@
 import { withCart } from './cart.ts';
 import { choicesSearch, defaultChoices, type OptionValue, type RuleMeta } from './checkout.ts';
 
-/** What the browser needs of a collection. The body ships only on its own page. */
+/** What the browser needs of a collection. */
 export type CollectionItem = {
   id: string;
   title: string;
@@ -10,9 +10,10 @@ export type CollectionItem = {
   options: Record<string, Record<string, OptionValue>>;
 };
 
-export function collectionPath(id: string): string {
-  return `/collections/${id}/`;
-}
+/** The overlay shows the body, so the list page ships it as HTML. A few collections keep the page small. */
+export type CollectionView = CollectionItem & { html: string };
+
+export { collectionPath } from './overlay.ts';
 
 /** The build page with the rules and the option values of the collection. */
 export function collectionConfigHref(collection: CollectionItem, metas: RuleMeta[]): string {

@@ -3,11 +3,10 @@ import { useEffect, useRef } from 'react';
 import { $browse, browseRules, concerns, engines, layers, toggleFilter, type Browse, type FilterGroup, type RuleItem } from '../lib/browse.ts';
 import { canonicalPath, startBrowse } from '../lib/browse-pages.ts';
 import { $cart, startCart, toggleRule, writeCartUrl } from '../lib/cart.ts';
-import { concernLabels, engineLabels, layerLabels, ruleCount } from '../lib/labels.ts';
+import { concernLabels, contributingUrl, engineLabels, layerLabels, ruleCount } from '../lib/labels.ts';
 import { rulePath, ruleIdFromPath, startOverlay } from '../lib/overlay.ts';
 import type { RuleDetailData } from '../lib/rule-detail.ts';
 import { loadRuleDetail, RuleOverlay, openFromClick } from './RuleOverlay.tsx';
-import { SectionTabs } from './SectionTabs.tsx';
 import { closeOnBackdrop, SiteHeader } from './SiteHeader.tsx';
 
 // The static HTML has an empty cart. 'initial' makes hydration use the same value, then the store updates.
@@ -79,7 +78,6 @@ export default function RuleIndex({ rules, slugs, heading, initial, site, opened
             <Title className="text-lg tracking-[-0.45px]">{heading.h1}</Title>
             <p className="text-muted">{heading.intro}</p>
           </div>
-          <SectionTabs current="rules" />
           <div className="flex w-full flex-wrap justify-center gap-2 sm:w-auto">
             <label htmlFor="search" className="control-group label w-full pl-2 sm:w-auto">
               Search
@@ -104,8 +102,13 @@ export default function RuleIndex({ rules, slugs, heading, initial, site, opened
                 <option value="new">Newest</option>
               </select>
             </label>
+            <div className="control-group">
+              <a href={`${contributingUrl}#add-a-rule`} data-cuelume-press data-cuelume-release className="btn btn-secondary max-sm:h-11">
+                Contribute a rule
+              </a>
+            </div>
             <div className="control-group lg:hidden">
-              <button type="button" className="btn btn-secondary max-sm:h-11" onClick={() => filterSheet.current?.showModal()}>
+              <button type="button" data-cuelume-press data-cuelume-release className="btn btn-secondary max-sm:h-11" onClick={() => filterSheet.current?.showModal()}>
                 Filters
               </button>
             </div>
@@ -122,7 +125,7 @@ export default function RuleIndex({ rules, slugs, heading, initial, site, opened
               <div className="grid justify-items-center gap-4 border-t border-line py-16 text-center">
                 <p className="text-ink/60">No rules match.</p>
                 <div className="control-group">
-                  <button type="button" className="btn btn-secondary" onClick={() => resetFilters(search.current)}>
+                  <button type="button" data-cuelume-press data-cuelume-release className="btn btn-secondary" onClick={() => resetFilters(search.current)}>
                     Reset filters
                   </button>
                 </div>
@@ -149,12 +152,12 @@ export default function RuleIndex({ rules, slugs, heading, initial, site, opened
             <h2 id="filter-sheet-title" className="text-sm">
               Filters
             </h2>
-            <button ref={sheetClose} type="button" className="btn btn-ghost" onClick={() => filterSheet.current?.close()}>
+            <button ref={sheetClose} type="button" data-cuelume-press data-cuelume-release className="btn btn-ghost" onClick={() => filterSheet.current?.close()}>
               Close
             </button>
           </div>
           <Filters idPrefix="sheet" browse={browse} toggle={toggle} reset={() => resetFilters(sheetClose.current)} />
-          <button type="button" className="btn btn-primary mt-auto h-11" onClick={() => filterSheet.current?.close()}>
+          <button type="button" data-cuelume-press data-cuelume-release className="btn btn-primary mt-auto h-11" onClick={() => filterSheet.current?.close()}>
             Show {ruleCount(shown.length)}
           </button>
         </div>
@@ -200,6 +203,7 @@ function Filters({
                 <input
                   id={id}
                   type="checkbox"
+                  data-cuelume-toggle
                   className="checkbox"
                   checked={browse[group.key].includes(value)}
                   onChange={() => toggle(group.key, value)}
@@ -210,7 +214,7 @@ function Filters({
           })}
         </fieldset>
       ))}
-      <button type="button" className="btn btn-ghost -mx-2 justify-self-start" disabled={!active} onClick={reset}>
+      <button type="button" data-cuelume-press data-cuelume-release className="btn btn-ghost -mx-2 justify-self-start" disabled={!active} onClick={reset}>
         Reset filters
       </button>
     </div>
@@ -237,7 +241,9 @@ function RuleRow({
   return (
     <li
       data-rule-id={rule.id}
-      className="fade-up flex cursor-pointer items-center gap-4 border-b border-line py-2 hover:bg-ink/3"
+      data-cuelume-press
+      data-cuelume-release
+      className="fade-up flex cursor-pointer items-center gap-4 border-b border-line px-2 py-2 hover:bg-ink/3"
       onClick={(event) => openFromClick(event, rule.id)}
       onPointerEnter={() => loadRuleDetail(rule.id).catch(() => {})}
     >
@@ -252,6 +258,7 @@ function RuleRow({
             <button
               key={tag.group}
               type="button"
+              data-cuelume-toggle
               className="tag"
               aria-label={`${tag.label} filter`}
               aria-pressed={browse[tag.group].includes(tag.value)}
@@ -268,6 +275,8 @@ function RuleRow({
       <div className={added ? 'control-group border-ink' : 'control-group'}>
         <button
           type="button"
+          data-cuelume-press
+          data-cuelume-release
           className={added ? 'btn btn-primary w-16' : 'btn btn-secondary w-16'}
           aria-label={`${added ? 'Remove' : 'Add'} ${rule.title}`}
           onClick={(event) => {

@@ -38,7 +38,7 @@ export default function Checkout({ rules, metas }: { rules: RuleItem[]; metas: R
       <SiteHeader rules={rules} cart={cart} />
       <main className="mx-auto max-w-3xl px-4 pt-8 pb-16 lg:px-8">
         <div className="grid gap-8">
-          <h1 className="text-lg tracking-[-0.45px]">Get config</h1>
+          <h1 className="text-lg tracking-[-0.45px]">Set up your rules</h1>
           <Steps rules={rules} metas={metas} cart={cart} />
         </div>
       </main>
@@ -88,7 +88,7 @@ function Steps({ rules, metas, cart }: { rules: RuleItem[]; metas: RuleMeta[]; c
     return (
       <div className="grid justify-items-start gap-4">
         <p className="text-muted">No rules yet.</p>
-        <a href="/" className="btn btn-primary">
+        <a href="/" data-cuelume-press data-cuelume-release className="btn btn-primary">
           Browse rules
         </a>
       </div>
@@ -109,7 +109,7 @@ function Steps({ rules, metas, cart }: { rules: RuleItem[]; metas: RuleMeta[]; c
           <h2 id="chosen-title" className="text-sm">
             {ruleCount(chosen.length)}
           </h2>
-          <a href={`/${withCart('', cart)}`} className="btn btn-ghost -mr-2">
+          <a href={`/${withCart('', cart)}`} data-cuelume-press data-cuelume-release className="btn btn-ghost -mr-2">
             Change rules
           </a>
         </div>
@@ -134,6 +134,7 @@ function Steps({ rules, metas, cart }: { rules: RuleItem[]; metas: RuleMeta[]; c
                 key={linter}
                 type="button"
                 aria-pressed={choices.linter === linter}
+                data-cuelume-toggle
                 className={choices.linter === linter ? 'btn btn-primary' : 'btn btn-secondary'}
                 onClick={() => setChoices({ ...choices, linter })}
               >
@@ -204,7 +205,7 @@ function Steps({ rules, metas, cart }: { rules: RuleItem[]; metas: RuleMeta[]; c
                 {edit.note && <p className="text-muted">{edit.note}</p>}
                 {edit.create && (
                   <details className="group">
-                    <summary className="btn btn-ghost -ml-2 cursor-pointer list-none">
+                    <summary data-cuelume-press data-cuelume-release className="btn btn-ghost -ml-2 cursor-pointer list-none">
                       <svg aria-hidden="true" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-3 text-muted transition-transform group-open:rotate-90 motion-reduce:transition-none">
                         <path d="M4.5 3 7.5 6 4.5 9" />
                       </svg>
@@ -261,7 +262,7 @@ function OptionField({ option, value, onChange }: { option: RuleOption; value: s
   if (option.type === 'boolean') {
     return (
       <label htmlFor={id} className="flex h-8 cursor-pointer items-center gap-2">
-        <input id={id} type="checkbox" className="checkbox" checked={value === true} onChange={(event) => onChange(event.target.checked)} />
+        <input id={id} type="checkbox" data-cuelume-toggle className="checkbox" checked={value === true} onChange={(event) => onChange(event.target.checked)} />
         {option.name}
         <span className="text-muted">{option.description}</span>
       </label>
@@ -342,7 +343,7 @@ function CopyButton({ text, label, copiedLabel }: { text: string; label: string;
 
   return (
     <>
-      <button type="button" className="btn btn-secondary" onClick={copy}>
+      <button type="button" data-cuelume-press data-cuelume-release className="btn btn-secondary" onClick={copy}>
         {copied ? 'Copied' : label}
       </button>
       <span role="status" className="sr-only">

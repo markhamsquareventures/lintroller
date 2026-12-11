@@ -14,5 +14,10 @@ const { title, description, canonical } = Astro.props as { title: string; descri
   </head>
   <body>
     <slot />
+    <script>
+      import { startSounds } from '../lib/ui-sounds';
+
+      startSounds();
+    </script>
   </body>
 </html>

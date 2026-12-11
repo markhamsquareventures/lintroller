@@ -127,6 +127,13 @@ describe('on a rule page', () => {
     expect(storage.get('lintroller:cart')).toBe('a,b');
   });
 
+  test('a rules param on a collection URL is ignored too', () => {
+    const { win } = fakeWindow('?rules=c', 'a', '/collections/x/');
+    stop = startCart(known, win);
+
+    expect($cart.get()).toEqual(['a']);
+  });
+
   test('a rules param on a rule URL is ignored', () => {
     const { win } = fakeWindow('?rules=c', 'a', '/rules/a/');
     stop = startCart(known, win);

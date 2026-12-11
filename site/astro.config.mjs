@@ -4,7 +4,9 @@ import { defineConfig } from 'astro/config';
 
 export default defineConfig({
   // Canonical links use this origin, so a deploy preview points search engines to the live site.
-  site: 'https://lintroller-ai.netlify.app',
+  // Netlify sets URL to the main address of the site, which is the custom domain when one is set:
+  // https://docs.netlify.com/build/configure-builds/environment-variables/#deploy-urls-and-metadata
+  site: process.env.URL ?? 'https://lintroller-ai.netlify.app',
   integrations: [react()],
   markdown: {
     // Vesper's near-black background matches the page.

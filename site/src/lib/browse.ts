@@ -89,7 +89,7 @@ export function browseRules(rules: RuleItem[], browse: Browse): RuleItem[] {
 }
 
 /** The rules before and after `id` in a list. The list does not wrap at either end. */
-export function neighbours(list: RuleItem[], id: string): { previous?: RuleItem; next?: RuleItem } {
+export function neighbours<T extends { id: string }>(list: T[], id: string): { previous?: T; next?: T } {
   const index = list.findIndex((rule) => rule.id === id);
 
   if (index === -1) {
