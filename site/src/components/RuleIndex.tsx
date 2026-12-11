@@ -41,8 +41,9 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
 
   return (
     <>
-      <header className="mx-auto flex max-w-6xl flex-wrap items-end gap-4 px-4 py-4 lg:gap-x-12 lg:px-8">
-        <a href="/" className="flex h-11 items-center text-xl font-semibold lg:w-56">
+      <div className="mx-auto min-h-dvh max-w-6xl border-line lg:border-x">
+      <header className="flex flex-wrap items-end gap-4 border-b border-line px-4 py-4 lg:gap-x-16 lg:px-8">
+        <a href="/" className="flex h-11 items-center text-xl font-semibold tracking-tight lg:w-48">
           LintRoller
         </a>
         <div className="order-last grid w-full gap-1 sm:order-none sm:w-auto sm:flex-1">
@@ -63,16 +64,16 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
         </button>
       </header>
 
-      <div className="mx-auto flex max-w-6xl gap-12 px-4 pb-16 lg:px-8">
-        <aside className="hidden w-56 shrink-0 pt-2 lg:block">
+      <div className="flex">
+        <aside className="hidden w-64 shrink-0 border-r border-line p-8 lg:block">
           <Filters idPrefix="rail" browse={browse} update={update} reset={() => resetFilters(search.current)} />
         </aside>
 
         <main className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-end justify-between gap-4 py-2">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line px-4 py-8 lg:px-8">
             <div>
-              <h1 className="text-2xl font-semibold">Rules</h1>
-              <p className="text-sm text-muted tabular-nums">
+              <h1 className="text-[32px] leading-10 font-semibold tracking-[-1px]">Rules</h1>
+              <p className="mt-1 text-muted tabular-nums">
                 {shown.length} of {ruleCount(rules.length)}
               </p>
             </div>
@@ -98,20 +99,21 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
           </div>
 
           {shown.length === 0 ? (
-            <div className="grid justify-items-start gap-4 py-12">
+            <div className="grid justify-items-start gap-4 px-4 py-12 lg:px-8">
               <p className="text-lg">No rules match.</p>
               <button type="button" className="btn btn-secondary" onClick={() => resetFilters(search.current)}>
                 Reset filters
               </button>
             </div>
           ) : (
-            <ul className="mt-4 grid gap-2">
+            <ul className="grid">
               {shown.map((rule) => (
                 <RuleRow key={rule.id} rule={rule} added={cart.includes(rule.id)} />
               ))}
             </ul>
           )}
         </main>
+      </div>
       </div>
 
       <dialog
@@ -164,7 +166,7 @@ function Filters({
     <div className="grid gap-6">
       {groups.map((group) => (
         <fieldset key={group.key} className="grid">
-          <legend className="label mb-1">{group.legend}</legend>
+          <legend className="mb-1 text-sm font-medium">{group.legend}</legend>
           {group.values.map((value) => {
             const id = `${idPrefix}-${group.key}-${value}`;
             const selected: string[] = browse[group.key];
@@ -202,9 +204,9 @@ function Filters({
 
 function RuleRow({ rule, added }: { rule: RuleItem; added: boolean }) {
   return (
-    <li className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 py-4">
+    <li className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 border-b border-line px-4 py-8 lg:px-8">
       <div>
-        <h2 className="text-lg font-semibold">{rule.title}</h2>
+        <h2 className="text-xl font-semibold tracking-[-0.5px]">{rule.title}</h2>
         <p className="mt-1 flex flex-wrap gap-x-4 text-sm text-muted">
           <span>{layerLabels[rule.layer]}</span>
           <span>{concernLabels[rule.concern]}</span>
@@ -219,7 +221,7 @@ function RuleRow({ rule, added }: { rule: RuleItem; added: boolean }) {
       >
         {added ? 'Remove' : 'Add'}
       </button>
-      <dl className="col-span-2 mt-3 grid grid-cols-[48px_minmax(0,1fr)] gap-y-1 text-sm">
+      <dl className="col-span-2 mt-4 grid grid-cols-[48px_minmax(0,1fr)] gap-y-1 rounded-md border border-line bg-raised px-4 py-3 text-[13px] leading-6 text-code">
         <dt className="font-semibold text-bad">Bad</dt>
         <dd className="truncate font-mono">{rule.snippet.bad}</dd>
         <dt className="font-semibold text-good">Good</dt>

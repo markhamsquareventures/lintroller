@@ -1,29 +1,36 @@
 @import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
 
+/* Variant C: a warm editorial look after seesaw.website and learnaiwithnick.com. Geist, a cream page, a framed column with hairline rules, code in light bordered blocks. */
 @theme {
-  --color-ink: oklch(0.24 0.02 260);
-  --color-muted: oklch(0.47 0.02 260);
-  --color-surface: oklch(0.99 0.004 260);
-  --color-raised: oklch(0.95 0.008 260);
-  --color-accent: oklch(0.48 0.17 260);
-  --color-accent-strong: oklch(0.4 0.17 260);
-  --color-bad: oklch(0.5 0.18 25);
-  --color-good: oklch(0.45 0.12 150);
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --color-ink: oklch(0.147 0.004 49);
+  --color-muted: oklch(0.5 0.013 58);
+  --color-surface: oklch(0.975 0.008 80);
+  --color-raised: oklch(0.99 0.002 90);
+  --color-line: oklch(0.9 0.006 60);
+  --color-code: oklch(0.374 0.01 67);
+  --color-accent: oklch(0.147 0.004 49);
+  --color-accent-strong: oklch(0.3 0.006 49);
+  --color-bad: oklch(0.5 0.17 30);
+  --color-good: oklch(0.46 0.11 150);
 }
 
 @layer base {
   body {
-    @apply bg-surface text-ink antialiased;
+    @apply bg-surface font-sans text-ink antialiased;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-accent;
+    @apply outline-2 outline-offset-2 outline-ink;
   }
 }
 
 @layer components {
   .btn {
-    @apply inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold whitespace-nowrap;
+    @apply inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium whitespace-nowrap;
 
     @variant disabled {
       @apply cursor-not-allowed opacity-50;
@@ -31,7 +38,7 @@
   }
 
   .btn-primary {
-    @apply bg-accent text-white;
+    @apply bg-accent text-surface;
 
     @variant hover {
       @apply bg-accent-strong;
@@ -39,10 +46,10 @@
   }
 
   .btn-secondary {
-    @apply bg-raised text-ink;
+    @apply border border-line bg-raised text-ink;
 
     @variant hover {
-      @apply bg-ink/10;
+      @apply bg-surface;
     }
   }
 
@@ -57,14 +64,14 @@
   }
 
   .label {
-    @apply text-sm font-semibold text-muted;
+    @apply text-sm text-muted;
   }
 
   .field {
-    @apply h-11 rounded-lg bg-raised px-3 text-base text-ink;
+    @apply h-11 rounded-md border border-line bg-raised px-3 text-base text-ink;
   }
 
   .sheet {
-    @apply m-0 h-dvh max-h-none w-full max-w-none bg-surface text-ink backdrop:bg-ink/40;
+    @apply m-0 h-dvh max-h-none w-full max-w-none bg-surface text-ink backdrop:bg-ink/30;
   }
 }
