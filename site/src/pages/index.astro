@@ -1,20 +1,11 @@
 ---
-import { getCollection } from 'astro:content';
-import '../styles/global.css';
+import RuleIndex from '../components/RuleIndex';
+import Layout from '../layouts/Layout.astro';
+import { ruleItems } from '../lib/rule-items';
 
-const rules = await getCollection('rules');
+const rules = await ruleItems();
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>LintRoller</title>
-  </head>
-  <body class="p-8">
-    <h1 class="text-2xl font-semibold">LintRoller</h1>
-    <ul class="mt-4">
-      {rules.map((rule) => <li>{rule.data.title}</li>)}
-    </ul>
-  </body>
-</html>
+<Layout title="LintRoller">
+  <RuleIndex client:load rules={rules} />
+</Layout>

@@ -13,7 +13,7 @@ function brokenCopy(change: (dir: string) => void, folder = 'NoFetchInPages'): s
   return dir;
 }
 
-function editRuleMd(dir: string, from: string, to: string): void {
+function editRuleMd(dir: string, from: string | RegExp, to: string): void {
   const file = join(dir, 'rule.md');
   writeFileSync(file, readFileSync(file, 'utf8').replace(from, to));
 }
@@ -32,7 +32,11 @@ describe('the checks catch a broken rule folder', () => {
     ['an unknown field', (dir: string) => editRuleMd(dir, 'since:', 'tags: [a]\nsince:'), 'tags'],
     ['a deprecated rule with no replacement', (dir: string) => editRuleMd(dir, 'since:', 'status: deprecated\nsince:'), 'replaced_by'],
     ['a missing section', (dir: string) => editRuleMd(dir, '## Do instead', '## Instead'), 'Do instead'],
-    ['an unknown helper', (dir: string) => editRuleMd(dir, '[project-layout]', '[is-page]'), 'is-page'],
+    ['a missing snippet', (dir: string) => editRuleMd(dir, /snippet:\n.*\n.*\n/, ''), 'snippet'],
+    ['a snippet line over 80 characters', (dir: string) => editRuleMd(dir, /  good: .*/, `  good: ${'x'.repeat(81)}`), 'snippet.good'],
+    ['a snippet with two lines', (dir: string) => editRuleMd(dir, /  bad: .*/, '  bad: "one\\ntwo"'), 'snippet.bad'],
+    ['TODO in a snippet', (dir: string) => editRuleMd(dir, /  bad: .*/, '  bad: TODO'), 'snippet.bad'],
+    ['an unknown helper',(dir: string) => editRuleMd(dir, '[project-layout]', '[is-page]'), 'is-page'],
     ['a missing rule file', (dir: string) => rmSync(join(dir, 'no-fetch-in-pages.ts')), 'no-fetch-in-pages.ts'],
     ['a missing test file', (dir: string) => rmSync(join(dir, 'tests/no-fetch-in-pages.test.ts')), 'no-fetch-in-pages.test.ts'],
   ])('%s', (_name, change, mention) => {
