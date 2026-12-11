@@ -49,7 +49,7 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
           </a>
           <div className="control-group">
             <button type="button" className="btn btn-secondary" onClick={() => drawer.current?.showModal()}>
-              Cart <span className="font-mono text-[10px] text-ink/60 tabular-nums">{cart.length}</span>
+              Selections <span className="font-mono text-[10px] text-ink/60 tabular-nums">{cart.length}</span>
             </button>
           </div>
         </div>
