@@ -17,6 +17,6 @@ const slugs = builtPages(rules).map((built) => built.slug);
 const copy = pageCopy(page.filters, page.count, browseCopy[page.slug]);
 ---
 
-<Layout title={copy.title} description={copy.description} canonical={new URL(`/browse/${page.slug}`, Astro.site).href}>
+<Layout title={copy.title} description={copy.description} canonical={new URL(`/browse/${page.slug}/`, Astro.site).href}>
   <RuleIndex client:load rules={rules} slugs={slugs} heading={copy} initial={readPage(`/browse/${page.slug}`, '')} />
 </Layout>

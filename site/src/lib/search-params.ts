@@ -14,7 +14,7 @@ export type BrowserWindow = {
 };
 
 /** replaceState keeps the back button free of one entry for each click or keystroke. A rule URL never gets a query string. */
-export function writeSearch(win: BrowserWindow, search: string): void {
+export function writeSearch(win: Pick<BrowserWindow, 'location' | 'history'>, search: string): void {
   if (ruleIdFromPath(win.location.pathname)) {
     return;
   }

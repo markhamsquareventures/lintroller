@@ -18,7 +18,7 @@ export function restoreCart(search: string, stored: string | null, known: string
   return ids.filter((id) => known.includes(id));
 }
 
-export function withCart(search: string, ids: string[]): string {
+export function withCart(search: string, ids: readonly string[]): string {
   const params = new URLSearchParams(search);
   params.delete('rules');
 
@@ -36,7 +36,7 @@ export function writeCartUrl(win: BrowserWindow = window): void {
 
 /** Loads the cart and keeps the URL and the saved copy in step with it. A rule page reads only the saved copy. Returns the function that stops the sync. */
 export function startCart(known: string[], win: BrowserWindow = window): () => void {
-  const save = (ids: string[]) => {
+  const save = (ids: readonly string[]) => {
     writeSearch(win, withCart(win.location.search, ids));
     win.localStorage.setItem(storageKey, ids.join(','));
   };

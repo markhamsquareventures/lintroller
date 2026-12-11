@@ -124,7 +124,7 @@ describe('redirectLines', () => {
     const lines = redirectLines(builtPages(fixture));
 
     expect(lines).toBe(
-      ['/browse/phpstan-backend /browse/backend-phpstan 301', '/browse/phpstan-security /browse/security-phpstan 301', ''].join('\n'),
+      ['/browse/phpstan-backend /browse/backend-phpstan/ 301', '/browse/phpstan-security /browse/security-phpstan/ 301', ''].join('\n'),
     );
   });
 
@@ -153,7 +153,7 @@ describe('readPage', () => {
 describe('browseHref', () => {
   test('a state that matches a built page goes to that page and keeps the other parameters', () => {
     expect(browseHref({ ...all, layers: ['backend'], engines: ['phpstan'], q: 'mail' }, '?rules=r1&layer=backend', built)).toBe(
-      '/browse/backend-phpstan?rules=r1&q=mail',
+      '/browse/backend-phpstan/?rules=r1&q=mail',
     );
   });
 
@@ -170,15 +170,15 @@ describe('canonicalPath', () => {
   test('it points to a built page with the same rules, else to the built page with the most values', () => {
     // backend-security-phpstan is not built. Both backend-phpstan and security-phpstan are, and only security-phpstan has the same rules.
     expect(canonicalPath({ ...all, layers: ['backend'], concerns: ['security'], engines: ['phpstan'] }, fixture, built)).toBe(
-      '/browse/security-phpstan',
+      '/browse/security-phpstan/',
     );
-    expect(canonicalPath({ ...all, layers: ['backend'], concerns: ['security'] }, fixture, built)).toBe('/browse/security');
-    expect(canonicalPath({ ...all, layers: ['backend'], q: 'mail', sort: 'new' }, fixture, built)).toBe('/browse/backend');
+    expect(canonicalPath({ ...all, layers: ['backend'], concerns: ['security'] }, fixture, built)).toBe('/browse/security/');
+    expect(canonicalPath({ ...all, layers: ['backend'], q: 'mail', sort: 'new' }, fixture, built)).toBe('/browse/backend/');
   });
 
   test('a group with two values does not count, and no match points to the index', () => {
-    expect(canonicalPath({ ...all, layers: ['frontend'], engines: ['phpstan'] }, fixture, built)).toBe('/browse/frontend');
-    expect(canonicalPath({ ...all, layers: ['backend', 'frontend'], concerns: ['ui'] }, fixture, built)).toBe('/browse/ui');
+    expect(canonicalPath({ ...all, layers: ['frontend'], engines: ['phpstan'] }, fixture, built)).toBe('/browse/frontend/');
+    expect(canonicalPath({ ...all, layers: ['backend', 'frontend'], concerns: ['ui'] }, fixture, built)).toBe('/browse/ui/');
     expect(canonicalPath({ ...all, concerns: ['architecture'] }, fixture, built)).toBe('/');
     expect(canonicalPath(all, fixture, built)).toBe('/');
   });
@@ -222,24 +222,24 @@ describe('startBrowse', () => {
   }
 
   test('it starts from the path and goes to a built page when the filters match one', () => {
-    const { win, calls } = fakeWindow('/browse/backend', '?rules=r1');
+    const { win, calls } = fakeWindow('/browse/backend/', '?rules=r1');
     const stop = startBrowse(built, win);
 
     expect($browse.get().layers).toEqual(['backend']);
 
     $browse.set({ ...$browse.get(), engines: ['phpstan'] });
-    expect(calls.assign).toEqual(['/browse/backend-phpstan?rules=r1']);
+    expect(calls.assign).toEqual(['/browse/backend-phpstan/?rules=r1']);
 
     stop();
   });
 
   test('it changes only the query when the page stays the same', () => {
-    const { win, calls } = fakeWindow('/browse/backend', '');
+    const { win, calls } = fakeWindow('/browse/backend/', '');
     const stop = startBrowse(built, win);
 
     $browse.set({ ...$browse.get(), q: 'mail' });
     expect(calls.assign).toEqual([]);
-    expect(calls.replace).toEqual(['/browse/backend?q=mail']);
+    expect(calls.replace).toEqual(['/browse/backend/?q=mail']);
 
     stop();
   });
