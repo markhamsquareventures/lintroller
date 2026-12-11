@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { browseRules, readBrowse, withBrowse, type Browse, type RuleItem } from '../../site/src/lib/browse.ts';
+import { browseRules, readBrowse, toggleFilter, withBrowse, type Browse, type RuleItem } from '../../site/src/lib/browse.ts';
 
 function rule(id: string, fields: Partial<RuleItem> = {}): RuleItem {
   return {
@@ -10,12 +10,11 @@ function rule(id: string, fields: Partial<RuleItem> = {}): RuleItem {
     concern: 'architecture',
     engine: 'js',
     since: '2026-12-10',
-    snippet: { bad: '', good: '' },
     ...fields,
   };
 }
 
-const all: Browse = { layers: [], concerns: [], q: '', sort: 'name' };
+const all: Browse = { layers: [], concerns: [], engines: [], q: '', sort: 'name' };
 
 const rules = [
   rule('no-fetch-in-pages', { title: 'No fetch or axios in Inertia pages', summary: 'Use the Inertia Form component.', since: '2026-12-01' }),
@@ -55,8 +54,31 @@ describe('filters', () => {
     expect(ids(browseRules(rules, { ...all, layers: ['frontend'], concerns: ['ui'] }))).toEqual(['img-size']);
   });
 
+  test('the engine group combines with OR inside and AND with the other groups', () => {
+    expect(ids(browseRules(rules, { ...all, engines: ['phpstan'] }))).toEqual(['inertia-max-props', 'model-writes-in-models']);
+    expect(browseRules(rules, { ...all, engines: ['phpstan', 'js'] })).toHaveLength(4);
+    expect(ids(browseRules(rules, { ...all, engines: ['js'], concerns: ['ui'] }))).toEqual(['img-size']);
+    expect(ids(browseRules(rules, { ...all, engines: ['phpstan'], layers: ['frontend'] }))).toEqual([]);
+  });
+
   test('filters and search combine', () => {
     expect(ids(browseRules(rules, { ...all, layers: ['backend'], q: 'inertia' }))).toEqual([]);
+  });
+});
+
+describe('toggleFilter', () => {
+  test('it turns a value on, and off when it is already on', () => {
+    const on = toggleFilter(all, 'engines', 'js');
+
+    expect(on).toEqual({ ...all, engines: ['js'] });
+    expect(toggleFilter(on, 'engines', 'js')).toEqual(all);
+  });
+
+  test('it keeps the other values and groups', () => {
+    const browse: Browse = { ...all, layers: ['frontend'], concerns: ['ui'], q: 'x' };
+
+    expect(toggleFilter(browse, 'layers', 'backend')).toEqual({ ...browse, layers: ['frontend', 'backend'] });
+    expect(toggleFilter(browse, 'concerns', 'ui')).toEqual({ ...browse, concerns: [] });
   });
 });
 
@@ -84,27 +106,28 @@ describe('sort', () => {
 
 describe('the address bar', () => {
   test('it reads filters, search and sort', () => {
-    expect(readBrowse('?layer=frontend,backend&concern=ui&q=fetch+pages&sort=new&rules=a')).toEqual({
+    expect(readBrowse('?layer=frontend,backend&concern=ui&engine=phpstan,js&q=fetch+pages&sort=new&rules=a')).toEqual({
       layers: ['frontend', 'backend'],
       concerns: ['ui'],
+      engines: ['phpstan', 'js'],
       q: 'fetch pages',
       sort: 'new',
     });
   });
 
   test('it ignores values it does not know', () => {
-    expect(readBrowse('?layer=middle,backend&concern=style&sort=popular')).toEqual({ ...all, layers: ['backend'] });
+    expect(readBrowse('?layer=middle,backend&concern=style&engine=rector,js&sort=popular')).toEqual({ ...all, layers: ['backend'], engines: ['js'] });
   });
 
   test('it writes only the values that are not the default, and keeps the cart', () => {
-    expect(withBrowse('?rules=a,b', { layers: ['frontend'], concerns: [], q: 'fetch', sort: 'new' })).toBe(
-      '?rules=a,b&layer=frontend&q=fetch&sort=new',
+    expect(withBrowse('?rules=a,b', { ...all, layers: ['frontend'], engines: ['phpstan'], q: 'fetch', sort: 'new' })).toBe(
+      '?rules=a,b&layer=frontend&engine=phpstan&q=fetch&sort=new',
     );
-    expect(withBrowse('?rules=a&layer=frontend&q=x&sort=new', all)).toBe('?rules=a');
+    expect(withBrowse('?rules=a&layer=frontend&engine=js&q=x&sort=new', all)).toBe('?rules=a');
   });
 
   test('a written value reads back the same', () => {
-    const browse: Browse = { layers: ['cross-boundary'], concerns: ['security', 'testing'], q: 'a, b & c', sort: 'name' };
+    const browse: Browse = { layers: ['cross-boundary'], concerns: ['security', 'testing'], engines: ['js'], q: 'a, b & c', sort: 'name' };
 
     expect(readBrowse(withBrowse('', browse))).toEqual(browse);
   });

@@ -1,6 +1,6 @@
 import { useStore } from '@nanostores/react';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
-import { $browse, browseRules, concerns, layers, startBrowse, type Browse, type RuleItem } from '../lib/browse.ts';
+import { $browse, browseRules, concerns, engines, layers, startBrowse, toggleFilter, type Browse, type FilterGroup, type RuleItem } from '../lib/browse.ts';
 import { $cart, buildUrl, clearCart, shareUrl, startCart, toggleRule } from '../lib/cart.ts';
 import { concernLabels, engineLabels, layerLabels, ruleCount } from '../lib/labels.ts';
 
@@ -22,10 +22,11 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
   const sheetClose = useRef<HTMLButtonElement>(null);
   const shown = browseRules(rules, browse);
   const update = (change: Partial<Browse>) => $browse.set({ ...browse, ...change });
+  const toggle = (group: FilterGroup, value: string) => $browse.set(toggleFilter(browse, group, value));
 
   // The reset button becomes disabled or leaves the page, so focus moves to a control that stays.
   const resetFilters = (focusTarget: HTMLElement | null) => {
-    update({ layers: [], concerns: [], q: '' });
+    update({ layers: [], concerns: [], engines: [], q: '' });
     focusTarget?.focus();
   };
 
@@ -55,7 +56,13 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
       </header>
 
       <div className="mx-auto grid max-w-6xl justify-items-center gap-4 px-4 pt-12 pb-8 sm:pt-20 lg:px-14">
-        <h1 className="text-lg tracking-[-0.45px]">Rules</h1>
+        <div className="grid max-w-md justify-items-center gap-2 text-center">
+          <h1 className="text-lg tracking-[-0.45px]">Enforce your conventions</h1>
+          <p className="text-muted">
+            Stop leaving the same review comment twice. Pick lint rules for Laravel, Inertia and React, and every error tells your coding
+            agent how to fix it your way.
+          </p>
+        </div>
         <div className="flex w-full flex-wrap justify-center gap-2 sm:w-auto">
           <label htmlFor="search" className="control-group label w-full pl-2 sm:w-auto">
             Search
@@ -90,7 +97,7 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
 
       <div className="mx-auto flex max-w-6xl gap-12 px-4 pb-24 lg:px-14">
         <aside className="hidden w-44 shrink-0 lg:block">
-          <Filters idPrefix="rail" browse={browse} update={update} reset={() => resetFilters(search.current)} />
+          <Filters idPrefix="rail" browse={browse} toggle={toggle} reset={() => resetFilters(search.current)} />
         </aside>
 
         <main className="min-w-0 flex-1">
@@ -106,7 +113,7 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
           ) : (
             <ul className="border-t border-line">
               {shown.map((rule) => (
-                <RuleRow key={rule.id} rule={rule} added={cart.includes(rule.id)} />
+                <RuleRow key={rule.id} rule={rule} added={cart.includes(rule.id)} browse={browse} toggle={toggle} />
               ))}
             </ul>
           )}
@@ -128,7 +135,7 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
               Close
             </button>
           </div>
-          <Filters idPrefix="sheet" browse={browse} update={update} reset={() => resetFilters(sheetClose.current)} />
+          <Filters idPrefix="sheet" browse={browse} toggle={toggle} reset={() => resetFilters(sheetClose.current)} />
           <button type="button" className="btn btn-primary mt-auto h-11" onClick={() => filterSheet.current?.close()}>
             Show {ruleCount(shown.length)}
           </button>
@@ -145,18 +152,19 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
 function Filters({
   idPrefix,
   browse,
-  update,
+  toggle,
   reset,
 }: {
   idPrefix: string;
   browse: Browse;
-  update: (change: Partial<Browse>) => void;
+  toggle: (group: FilterGroup, value: string) => void;
   reset: () => void;
 }) {
-  const active = browse.layers.length > 0 || browse.concerns.length > 0 || browse.q !== '';
+  const active = browse.layers.length > 0 || browse.concerns.length > 0 || browse.engines.length > 0 || browse.q !== '';
   const groups = [
     { key: 'layers', legend: 'Layer', values: layers, labels: layerLabels },
     { key: 'concerns', legend: 'Concern', values: concerns, labels: concernLabels },
+    { key: 'engines', legend: 'Engine', values: engines, labels: engineLabels },
   ] as const;
 
   return (
@@ -166,7 +174,6 @@ function Filters({
           <legend className="label mb-2">{group.legend}</legend>
           {group.values.map((value) => {
             const id = `${idPrefix}-${group.key}-${value}`;
-            const selected: string[] = browse[group.key];
 
             return (
               <label
@@ -178,12 +185,8 @@ function Filters({
                   id={id}
                   type="checkbox"
                   className="checkbox"
-                  checked={selected.includes(value)}
-                  onChange={(event) =>
-                    update({
-                      [group.key]: event.target.checked ? [...selected, value] : selected.filter((item) => item !== value),
-                    })
-                  }
+                  checked={browse[group.key].includes(value)}
+                  onChange={() => toggle(group.key, value)}
                 />
                 {group.labels[value]}
               </label>
@@ -198,15 +201,44 @@ function Filters({
   );
 }
 
-function RuleRow({ rule, added }: { rule: RuleItem; added: boolean }) {
+function RuleRow({
+  rule,
+  added,
+  browse,
+  toggle,
+}: {
+  rule: RuleItem;
+  added: boolean;
+  browse: Browse;
+  toggle: (group: FilterGroup, value: string) => void;
+}) {
+  const tags = [
+    { group: 'layers', value: rule.layer, label: layerLabels[rule.layer] },
+    { group: 'concerns', value: rule.concern, label: concernLabels[rule.concern] },
+    { group: 'engines', value: rule.engine, label: engineLabels[rule.engine] },
+  ] as const;
+
   return (
-    <li className="fade-up flex items-center gap-4 border-b border-line py-3 hover:bg-ink/3">
-      <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-4 gap-y-1">
+    <li className="fade-up flex items-center gap-4 border-b border-line py-2 hover:bg-ink/3">
+      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2">
         <h2 className="text-xs text-ink">{rule.title}</h2>
-        <p className="flex flex-wrap gap-x-3 text-muted">
-          <span>{layerLabels[rule.layer]}</span>
-          <span>{concernLabels[rule.concern]}</span>
-          <span>{engineLabels[rule.engine]}</span>
+        <p className="flex flex-wrap max-sm:-ml-2">
+          {tags.map((tag) => (
+            <button
+              key={tag.group}
+              type="button"
+              className="tag"
+              aria-label={`${tag.label} filter`}
+              aria-pressed={browse[tag.group].includes(tag.value)}
+              onClick={(event) => {
+                // M3 makes the row open the rule, so a tag click stays on the tag.
+                event.stopPropagation();
+                toggle(tag.group, tag.value);
+              }}
+            >
+              {tag.label}
+            </button>
+          ))}
         </p>
       </div>
       <div className={added ? 'control-group border-ink' : 'control-group'}>

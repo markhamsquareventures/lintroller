@@ -115,3 +115,18 @@
     }
   }
 }
+
+@layer components {
+  /* A tag in a rule row is a filter toggle. Pressed uses the same fill as a checked checkbox. */
+  .tag {
+    @apply relative inline-flex h-7 items-center rounded-xs px-2 text-xs text-muted before:absolute before:-inset-y-2 before:inset-x-0;
+
+    @variant hover {
+      @apply bg-ink/8 text-ink;
+    }
+
+    @variant aria-pressed {
+      @apply bg-ink/75 text-surface;
+    }
+  }
+}

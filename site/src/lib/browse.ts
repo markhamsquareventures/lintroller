@@ -3,6 +3,7 @@ import { toSearch, writeSearch, type BrowserWindow } from './search-params.ts';
 
 export const layers = ['frontend', 'backend', 'cross-boundary'] as const;
 export const concerns = ['architecture', 'ui', 'security', 'testing'] as const;
+export const engines = ['phpstan', 'js'] as const;
 
 export type RuleItem = {
   id: string;
@@ -14,9 +15,11 @@ export type RuleItem = {
   since: string;
 };
 
-export type Browse = { layers: string[]; concerns: string[]; q: string; sort: 'name' | 'new' };
+export type Browse = { layers: string[]; concerns: string[]; engines: string[]; q: string; sort: 'name' | 'new' };
 
-const emptyBrowse: Browse = { layers: [], concerns: [], q: '', sort: 'name' };
+export type FilterGroup = 'layers' | 'concerns' | 'engines';
+
+const emptyBrowse: Browse = { layers: [], concerns: [], engines: [], q: '', sort: 'name' };
 
 export const $browse = atom<Browse>(emptyBrowse);
 
@@ -30,6 +33,7 @@ export function readBrowse(search: string): Browse {
   return {
     layers: list(params, 'layer', layers),
     concerns: list(params, 'concern', concerns),
+    engines: list(params, 'engine', engines),
     q: params.get('q') ?? '',
     sort: params.get('sort') === 'new' ? 'new' : 'name',
   };
@@ -40,6 +44,7 @@ export function withBrowse(search: string, browse: Browse): string {
   const values = {
     layer: browse.layers.join(','),
     concern: browse.concerns.join(','),
+    engine: browse.engines.join(','),
     q: browse.q,
     sort: browse.sort === 'new' ? 'new' : '',
   };
@@ -55,6 +60,13 @@ export function withBrowse(search: string, browse: Browse): string {
   return toSearch(params);
 }
 
+export function toggleFilter(browse: Browse, group: FilterGroup, value: string): Browse {
+  const selected = browse[group];
+  const next = selected.includes(value) ? selected.filter((item) => item !== value) : [...selected, value];
+
+  return { ...browse, [group]: next };
+}
+
 export function browseRules(rules: RuleItem[], browse: Browse): RuleItem[] {
   const words = browse.q.toLowerCase().split(/\s+/).filter(Boolean);
 
@@ -64,6 +76,7 @@ export function browseRules(rules: RuleItem[], browse: Browse): RuleItem[] {
     return (
       (browse.layers.length === 0 || browse.layers.includes(rule.layer)) &&
       (browse.concerns.length === 0 || browse.concerns.includes(rule.concern)) &&
+      (browse.engines.length === 0 || browse.engines.includes(rule.engine)) &&
       words.every((word) => text.includes(word))
     );
   });
