@@ -25,13 +25,14 @@ export function loadRuleBody(id: string): Promise<string> {
   return body;
 }
 
-export function RuleOverlay({ shown, cart }: { shown: RuleItem[]; cart: string[] }) {
+/** `rules` finds the open rule, so Forward to a rule that the filters now hide still shows it. The arrows step through `shown`. */
+export function RuleOverlay({ rules, shown, cart }: { rules: RuleItem[]; shown: RuleItem[]; cart: string[] }) {
   const openId = useStore($overlay);
   const dialog = useRef<HTMLDialogElement>(null);
   const listTitle = useRef('');
   const lastShown = useRef<string | null>(null);
   const [body, setBody] = useState<{ id: string; html: string } | null>(null);
-  const rule = shown.find((item) => item.id === openId);
+  const rule = rules.find((item) => item.id === openId);
   const { previous, next } = openId ? neighbours(shown, openId) : {};
 
   useEffect(() => {
@@ -143,7 +144,7 @@ export function RuleOverlay({ shown, cart }: { shown: RuleItem[]; cart: string[]
           </div>
           <RuleDetail rule={rule} added={cart.includes(rule.id)} heading="h2" headingId="overlay-title">
             {body?.id === rule.id ? (
-              <div className="fade-in" dangerouslySetInnerHTML={{ __html: body.html }} />
+              <div className="fade-in grid grid-cols-[minmax(0,1fr)] gap-8" dangerouslySetInnerHTML={{ __html: body.html }} />
             ) : (
               <p className="text-muted" role="status">
                 Loading the rule.

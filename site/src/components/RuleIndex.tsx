@@ -146,7 +146,7 @@ export default function RuleIndex({ rules, slugs, heading, initial, site }: Prop
         </div>
       </dialog>
 
-      <RuleOverlay shown={shown} cart={cart} />
+      <RuleOverlay rules={rules} shown={shown} cart={cart} />
     </>
   );
 }

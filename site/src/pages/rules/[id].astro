@@ -30,7 +30,7 @@ const replacement = rule.replaced_by ? rules.find((candidate) => candidate.id ==
 
 <Layout title={`${rule.title} · LintRoller`} description={rule.summary} canonical={new URL(rulePath(rule.id), Astro.site).href}>
   <RulePage client:load rules={rules} rule={item} previous={link(previous)} next={link(next)}>
-    <div data-rule-body class="grid gap-8">
+    <div data-rule-body class="grid grid-cols-[minmax(0,1fr)] gap-8">
       <dl class="facts">
         <dt>Layer</dt>
         <dd><a href={filterHref({ layers: [rule.layer] })}>{layerLabels[rule.layer]}</a></dd>
