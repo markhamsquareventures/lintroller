@@ -12,7 +12,6 @@ export type RuleItem = {
   concern: string;
   engine: string;
   since: string;
-  snippet: { bad: string; good: string };
 };
 
 export type Browse = { layers: string[]; concerns: string[]; q: string; sort: 'name' | 'new' };

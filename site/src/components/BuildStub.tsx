@@ -24,7 +24,7 @@ export default function BuildStub({ rules }: { rules: RuleItem[] }) {
   if (chosen.length === 0) {
     return (
       <div className="grid justify-items-start gap-4">
-        <p className="text-lg">No rules yet.</p>
+        <p className="text-ink/60">No rules yet.</p>
         <a href="/" className="btn btn-primary">
           Browse rules
         </a>
@@ -34,19 +34,19 @@ export default function BuildStub({ rules }: { rules: RuleItem[] }) {
 
   return (
     <div className="grid justify-items-start gap-8">
-      <ul className="grid gap-4">
+      <ul className="w-full border-t border-line">
         {chosen.map((rule) => (
-          <li key={rule.id}>
-            <p className="font-semibold">{rule.title}</p>
-            <p className="mt-1 flex flex-wrap gap-x-4 text-sm text-muted">
+          <li key={rule.id} className="border-b border-line py-3">
+            <p>{rule.title}</p>
+            <p className="mt-1 flex flex-wrap gap-x-3 text-muted">
               <span>{layerLabels[rule.layer]}</span>
               <span>{engineLabels[rule.engine]}</span>
             </p>
           </li>
         ))}
       </ul>
-      <p>The config files for these rules come in the next release.</p>
-      <a href="/" className="btn btn-secondary">
+      <p className="text-ink/60">The config files for these rules come in the next release.</p>
+      <a href="/" className="btn btn-secondary border border-line bg-raised">
         Back to rules
       </a>
     </div>

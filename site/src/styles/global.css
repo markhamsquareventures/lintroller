@@ -1,29 +1,35 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter/opsz.css";
+@import "@fontsource-variable/geist-mono";
 
+/* Variant D: the designforb2b.com template. A near-black page, Inter at its display optical size, 12px controls in boxed groups with hairline borders, a white fill for the selected state. */
 @theme {
-  --color-ink: oklch(0.24 0.02 260);
-  --color-muted: oklch(0.47 0.02 260);
-  --color-surface: oklch(0.99 0.004 260);
-  --color-raised: oklch(0.95 0.008 260);
-  --color-accent: oklch(0.48 0.17 260);
-  --color-accent-strong: oklch(0.4 0.17 260);
-  --color-bad: oklch(0.5 0.18 25);
-  --color-good: oklch(0.45 0.12 150);
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --color-ink: oklch(1 0 0);
+  --color-muted: oklch(1 0 0 / 0.6);
+  --color-surface: oklch(0.11 0 0);
+  --color-raised: oklch(0.19 0 0);
+  --color-line: oklch(1 0 0 / 0.08);
+  --color-accent: oklch(1 0 0);
+  --color-accent-strong: oklch(0.88 0 0);
 }
 
 @layer base {
   body {
-    @apply bg-surface text-ink antialiased;
+    @apply bg-surface font-sans text-xs text-ink antialiased;
+    font-variation-settings: "opsz" 32;
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-2 outline-accent;
+    @apply outline-1 outline-offset-2 outline-ink;
   }
 }
 
 @layer components {
+  /* A 28px control, as in the template. The ::before layer grows the touch area to 44px. */
   .btn {
-    @apply inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold whitespace-nowrap;
+    @apply relative inline-flex h-7 shrink-0 items-center justify-center gap-2 rounded-xs px-2 text-xs whitespace-nowrap before:absolute before:-inset-y-2 before:inset-x-0;
 
     @variant disabled {
       @apply cursor-not-allowed opacity-50;
@@ -31,7 +37,7 @@
   }
 
   .btn-primary {
-    @apply bg-accent text-white;
+    @apply bg-accent text-surface;
 
     @variant hover {
       @apply bg-accent-strong;
@@ -39,32 +45,55 @@
   }
 
   .btn-secondary {
-    @apply bg-raised text-ink;
+    @apply text-ink/75;
 
     @variant hover {
-      @apply bg-ink/10;
+      @apply bg-ink/8 text-ink;
     }
   }
 
   .btn-ghost {
-    @apply text-ink;
+    @apply text-ink/75;
 
     @variant enabled {
       @variant hover {
-        @apply bg-raised;
+        @apply bg-ink/8 text-ink;
       }
     }
   }
 
+  /* The template groups its controls in a dark box with a hairline border and 2px of padding. */
+  .control-group {
+    @apply inline-flex items-center gap-0.5 rounded-sm border border-line bg-raised p-0.5;
+  }
+
   .label {
-    @apply text-sm font-semibold text-muted;
+    @apply text-xs text-muted;
   }
 
   .field {
-    @apply h-11 rounded-lg bg-raised px-3 text-base text-ink;
+    @apply h-7 rounded-xs bg-transparent px-2 text-xs text-ink;
   }
 
   .sheet {
-    @apply m-0 h-dvh max-h-none w-full max-w-none bg-surface text-ink backdrop:bg-ink/40;
+    @apply m-0 h-dvh max-h-none w-full max-w-none border-line bg-surface text-ink backdrop:bg-black/70;
+  }
+}
+
+/* The template fades list items up by 10px as they load. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@layer components {
+  .fade-up {
+    animation: fade-up 400ms ease-out both;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
   }
 }

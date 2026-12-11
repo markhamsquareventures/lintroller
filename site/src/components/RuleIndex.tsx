@@ -41,71 +41,76 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
 
   return (
     <>
-      <header className="mx-auto flex max-w-6xl flex-wrap items-end gap-4 px-4 py-4 lg:gap-x-12 lg:px-8">
-        <a href="/" className="flex h-11 items-center text-xl font-semibold lg:w-56">
-          LintRoller
-        </a>
-        <div className="order-last grid w-full gap-1 sm:order-none sm:w-auto sm:flex-1">
-          <label htmlFor="search" className="label">
-            Search
-          </label>
-          <input
-            ref={search}
-            id="search"
-            type="search"
-            className="field"
-            value={browse.q}
-            onChange={(event) => update({ q: event.target.value })}
-          />
+      <header className="sticky top-0 z-10 bg-surface/90 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 lg:px-14">
+          <a href="/" className="text-sm font-bold tracking-tight">
+            LintRoller
+          </a>
+          <div className="control-group">
+            <button type="button" className="btn btn-secondary" onClick={() => drawer.current?.showModal()}>
+              Cart <span className="font-mono text-[10px] text-ink/60 tabular-nums">{cart.length}</span>
+            </button>
+          </div>
         </div>
-        <button type="button" className="btn btn-secondary ml-auto sm:ml-0" onClick={() => drawer.current?.showModal()}>
-          Cart <span className="tabular-nums">{cart.length}</span>
-        </button>
       </header>
 
-      <div className="mx-auto flex max-w-6xl gap-12 px-4 pb-16 lg:px-8">
-        <aside className="hidden w-56 shrink-0 pt-2 lg:block">
+      <div className="mx-auto grid max-w-6xl justify-items-center gap-4 px-4 pt-12 pb-8 sm:pt-20 lg:px-14">
+        <h1 className="text-lg tracking-[-0.45px]">Rules</h1>
+        <div className="control-group w-full flex-wrap justify-center sm:w-auto">
+          <label htmlFor="search" className="label flex flex-1 items-center gap-1 pl-2 sm:flex-none">
+            Search
+            <input
+              ref={search}
+              id="search"
+              type="search"
+              className="field w-full max-sm:h-11 sm:w-48"
+              value={browse.q}
+              onChange={(event) => update({ q: event.target.value })}
+            />
+          </label>
+          <label htmlFor="sort" className="label flex items-center gap-1 border-line pl-2 sm:border-l">
+            Sort by
+            <select
+              id="sort"
+              className="field max-sm:h-11"
+              value={browse.sort}
+              onChange={(event) => update({ sort: event.target.value === 'new' ? 'new' : 'name' })}
+            >
+              <option value="name">Name</option>
+              <option value="new">Newest</option>
+            </select>
+          </label>
+          <button type="button" className="btn btn-secondary lg:hidden" onClick={() => filterSheet.current?.showModal()}>
+            Filters
+          </button>
+          <p className="flex h-7 items-center border-l border-line px-2 font-mono text-[10px] text-ink/60 tabular-nums">
+            <span aria-hidden="true">
+              {shown.length} / {rules.length}
+            </span>
+            <span className="sr-only">
+              {shown.length} of {ruleCount(rules.length)}
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div className="mx-auto flex max-w-6xl gap-12 px-4 pb-24 lg:px-14">
+        <aside className="hidden w-44 shrink-0 lg:block">
           <Filters idPrefix="rail" browse={browse} update={update} reset={() => resetFilters(search.current)} />
         </aside>
 
         <main className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-end justify-between gap-4 py-2">
-            <div>
-              <h1 className="text-2xl font-semibold">Rules</h1>
-              <p className="text-sm text-muted tabular-nums">
-                {shown.length} of {ruleCount(rules.length)}
-              </p>
-            </div>
-            <div className="flex items-end gap-3">
-              <button type="button" className="btn btn-secondary lg:hidden" onClick={() => filterSheet.current?.showModal()}>
-                Filters
-              </button>
-              <div className="grid gap-1">
-                <label htmlFor="sort" className="label">
-                  Sort by
-                </label>
-                <select
-                  id="sort"
-                  className="field"
-                  value={browse.sort}
-                  onChange={(event) => update({ sort: event.target.value === 'new' ? 'new' : 'name' })}
-                >
-                  <option value="name">Name</option>
-                  <option value="new">Newest</option>
-                </select>
+          {shown.length === 0 ? (
+            <div className="grid justify-items-center gap-4 border-t border-line py-16 text-center">
+              <p className="text-ink/60">No rules match.</p>
+              <div className="control-group">
+                <button type="button" className="btn btn-secondary" onClick={() => resetFilters(search.current)}>
+                  Reset filters
+                </button>
               </div>
             </div>
-          </div>
-
-          {shown.length === 0 ? (
-            <div className="grid justify-items-start gap-4 py-12">
-              <p className="text-lg">No rules match.</p>
-              <button type="button" className="btn btn-secondary" onClick={() => resetFilters(search.current)}>
-                Reset filters
-              </button>
-            </div>
           ) : (
-            <ul className="mt-4 grid gap-2">
+            <ul className="border-t border-line">
               {shown.map((rule) => (
                 <RuleRow key={rule.id} rule={rule} added={cart.includes(rule.id)} />
               ))}
@@ -117,12 +122,12 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
       <dialog
         ref={filterSheet}
         aria-labelledby="filter-sheet-title"
-        className="sheet sm:w-80"
+        className="sheet sm:w-80 sm:border-r"
         onClick={closeOnBackdrop}
       >
-        <div className="flex h-full flex-col gap-6 p-6">
+        <div className="flex h-full flex-col gap-6 p-4">
           <div className="flex items-center justify-between">
-            <h2 id="filter-sheet-title" className="text-lg font-semibold">
+            <h2 id="filter-sheet-title" className="text-sm">
               Filters
             </h2>
             <button ref={sheetClose} type="button" className="btn btn-ghost" onClick={() => filterSheet.current?.close()}>
@@ -130,13 +135,13 @@ export default function RuleIndex({ rules }: { rules: RuleItem[] }) {
             </button>
           </div>
           <Filters idPrefix="sheet" browse={browse} update={update} reset={() => resetFilters(sheetClose.current)} />
-          <button type="button" className="btn btn-primary mt-auto" onClick={() => filterSheet.current?.close()}>
+          <button type="button" className="btn btn-primary mt-auto h-11" onClick={() => filterSheet.current?.close()}>
             Show {ruleCount(shown.length)}
           </button>
         </div>
       </dialog>
 
-      <dialog ref={drawer} aria-labelledby="cart-title" className="sheet ml-auto sm:w-96" onClick={closeOnBackdrop}>
+      <dialog ref={drawer} aria-labelledby="cart-title" className="sheet ml-auto sm:w-96 sm:border-l" onClick={closeOnBackdrop}>
         <CartDrawer rules={rules} cart={cart} close={() => drawer.current?.close()} />
       </dialog>
     </>
@@ -164,17 +169,21 @@ function Filters({
     <div className="grid gap-6">
       {groups.map((group) => (
         <fieldset key={group.key} className="grid">
-          <legend className="label mb-1">{group.legend}</legend>
+          <legend className="label mb-2">{group.legend}</legend>
           {group.values.map((value) => {
             const id = `${idPrefix}-${group.key}-${value}`;
             const selected: string[] = browse[group.key];
 
             return (
-              <label key={value} htmlFor={id} className="flex h-11 cursor-pointer items-center gap-3">
+              <label
+                key={value}
+                htmlFor={id}
+                className="flex h-11 cursor-pointer items-center gap-2 text-ink/75 hover:text-ink has-checked:text-ink lg:h-8"
+              >
                 <input
                   id={id}
                   type="checkbox"
-                  className="size-4 accent-accent"
+                  className="size-3.5 accent-white"
                   checked={selected.includes(value)}
                   onChange={(event) =>
                     update({
@@ -188,12 +197,7 @@ function Filters({
           })}
         </fieldset>
       ))}
-      <button
-        type="button"
-        className="btn btn-ghost justify-self-start px-0"
-        disabled={!active}
-        onClick={reset}
-      >
+      <button type="button" className="btn btn-ghost -mx-2 justify-self-start" disabled={!active} onClick={reset}>
         Reset filters
       </button>
     </div>
@@ -202,29 +206,25 @@ function Filters({
 
 function RuleRow({ rule, added }: { rule: RuleItem; added: boolean }) {
   return (
-    <li className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 py-4">
-      <div>
-        <h2 className="text-lg font-semibold">{rule.title}</h2>
-        <p className="mt-1 flex flex-wrap gap-x-4 text-sm text-muted">
+    <li className="fade-up flex items-center gap-4 border-b border-line py-3 hover:bg-ink/3">
+      <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-4 gap-y-1">
+        <h2 className="text-xs text-ink">{rule.title}</h2>
+        <p className="flex flex-wrap gap-x-3 text-muted">
           <span>{layerLabels[rule.layer]}</span>
           <span>{concernLabels[rule.concern]}</span>
           <span>{engineLabels[rule.engine]}</span>
         </p>
       </div>
-      <button
-        type="button"
-        className={added ? 'btn btn-secondary w-24' : 'btn btn-primary w-24'}
-        aria-label={`${added ? 'Remove' : 'Add'} ${rule.title}`}
-        onClick={() => toggleRule(rule.id)}
-      >
-        {added ? 'Remove' : 'Add'}
-      </button>
-      <dl className="col-span-2 mt-3 grid grid-cols-[48px_minmax(0,1fr)] gap-y-1 text-sm">
-        <dt className="font-semibold text-bad">Bad</dt>
-        <dd className="truncate font-mono">{rule.snippet.bad}</dd>
-        <dt className="font-semibold text-good">Good</dt>
-        <dd className="truncate font-mono">{rule.snippet.good}</dd>
-      </dl>
+      <div className={added ? 'control-group border-ink' : 'control-group'}>
+        <button
+          type="button"
+          className={added ? 'btn btn-primary w-16' : 'btn btn-secondary w-16'}
+          aria-label={`${added ? 'Remove' : 'Add'} ${rule.title}`}
+          onClick={() => toggleRule(rule.id)}
+        >
+          {added ? 'Remove' : 'Add'}
+        </button>
+      </div>
     </li>
   );
 }
@@ -246,9 +246,9 @@ function CartDrawer({ rules, cart, close }: { rules: RuleItem[]; cart: string[];
   };
 
   return (
-    <div className="flex h-full flex-col gap-6 p-6">
+    <div className="flex h-full flex-col gap-6 p-4">
       <div className="flex items-center justify-between">
-        <h2 id="cart-title" className="text-lg font-semibold">
+        <h2 id="cart-title" className="text-sm">
           {ruleCount(chosen.length)} selected
         </h2>
         <button ref={closeButton} type="button" className="btn btn-ghost" onClick={close}>
@@ -257,15 +257,15 @@ function CartDrawer({ rules, cart, close }: { rules: RuleItem[]; cart: string[];
       </div>
 
       {chosen.length === 0 ? (
-        <p className="text-muted">No rules yet.</p>
+        <p className="text-ink/60">No rules yet.</p>
       ) : (
         <>
-          <ul className="-mx-2 grid gap-1 overflow-y-auto">
+          <ul className="overflow-y-auto border-t border-line">
             {chosen.map((rule) => (
-              <li key={rule.id} className="flex items-start justify-between gap-4 px-2 py-2">
+              <li key={rule.id} className="flex items-center justify-between gap-4 border-b border-line py-3">
                 <div className="min-w-0">
-                  <p className="font-semibold">{rule.title}</p>
-                  <p className="mt-1 flex flex-wrap gap-x-4 text-sm text-muted">
+                  <p>{rule.title}</p>
+                  <p className="mt-1 flex flex-wrap gap-x-3 text-muted">
                     <span>{layerLabels[rule.layer]}</span>
                     <span>{engineLabels[rule.engine]}</span>
                   </p>
@@ -276,16 +276,16 @@ function CartDrawer({ rules, cart, close }: { rules: RuleItem[]; cart: string[];
               </li>
             ))}
           </ul>
-          <div className="mt-auto grid gap-3">
-            <div className="grid grid-cols-2 gap-3">
-              <button type="button" className="btn btn-secondary" onClick={copyShareLink}>
+          <div className="mt-auto grid gap-2">
+            <div className="control-group w-full">
+              <button type="button" className="btn btn-secondary flex-1" onClick={copyShareLink}>
                 {copied ? 'Copied' : 'Copy share link'}
               </button>
-              <button type="button" className="btn btn-secondary" onClick={removeAll}>
+              <button type="button" className="btn btn-secondary flex-1" onClick={removeAll}>
                 Remove all
               </button>
             </div>
-            <a href={buildUrl(cart)} className="btn btn-primary">
+            <a href={buildUrl(cart)} className="btn btn-primary h-11">
               Get config
             </a>
             <p role="status" className="sr-only">

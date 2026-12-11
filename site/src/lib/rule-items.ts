@@ -13,6 +13,5 @@ export async function ruleItems(): Promise<RuleItem[]> {
     concern: data.concern,
     engine: data.engine,
     since: data.since.toISOString().slice(0, 10),
-    snippet: data.snippet,
   }));
 }
