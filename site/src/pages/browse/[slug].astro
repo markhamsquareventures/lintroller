@@ -1,0 +1,22 @@
+---
+import { browseCopy } from '../../browse-copy';
+import RuleIndex from '../../components/RuleIndex';
+import Layout from '../../layouts/Layout.astro';
+import { builtPages, pageCopy, readPage, type BrowsePage } from '../../lib/browse-pages';
+import { ruleItems } from '../../lib/rule-items';
+
+export async function getStaticPaths() {
+  const pages = builtPages(await ruleItems());
+
+  return pages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props as { page: BrowsePage };
+const rules = await ruleItems();
+const slugs = builtPages(rules).map((built) => built.slug);
+const copy = pageCopy(page.filters, page.count, browseCopy[page.slug]);
+---
+
+<Layout title={copy.title} description={copy.description} canonical={new URL(`/browse/${page.slug}`, Astro.site).href}>
+  <RuleIndex client:load rules={rules} slugs={slugs} heading={copy} initial={readPage(`/browse/${page.slug}`, '')} />
+</Layout>

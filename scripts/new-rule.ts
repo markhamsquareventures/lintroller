@@ -36,6 +36,9 @@ layer: ${engine === 'js' ? 'frontend' : 'backend'}
 concern: architecture
 engine: ${engine}
 helpers: []
+snippet:
+  bad: TODO
+  good: TODO
 author: TODO
 since: ${new Date().toISOString().slice(0, 10)}
 ---

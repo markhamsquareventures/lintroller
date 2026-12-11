@@ -1,20 +1,19 @@
 ---
-import { getCollection } from 'astro:content';
-import '../styles/global.css';
+import RuleIndex from '../components/RuleIndex';
+import Layout from '../layouts/Layout.astro';
+import { builtPages } from '../lib/browse-pages';
+import { ruleItems } from '../lib/rule-items';
 
-const rules = await getCollection('rules');
+const rules = await ruleItems();
+const slugs = builtPages(rules).map((page) => page.slug);
+const heading = {
+  h1: 'Enforce your conventions',
+  intro:
+    'Stop leaving the same review comment twice. Pick lint rules for Laravel, Inertia and React, and every error tells your coding agent how to fix it your way.',
+};
+const initial = { layers: [], concerns: [], engines: [], q: '', sort: 'name' as const };
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>LintRoller</title>
-  </head>
-  <body class="p-8">
-    <h1 class="text-2xl font-semibold">LintRoller</h1>
-    <ul class="mt-4">
-      {rules.map((rule) => <li>{rule.data.title}</li>)}
-    </ul>
-  </body>
-</html>
+<Layout title="LintRoller" description={heading.intro}>
+  <RuleIndex client:load rules={rules} slugs={slugs} heading={heading} initial={initial} site={Astro.site?.href} />
+</Layout>

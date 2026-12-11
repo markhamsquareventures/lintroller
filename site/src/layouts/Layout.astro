@@ -1,0 +1,18 @@
+---
+import '../styles/global.css';
+
+const { title, description, canonical } = Astro.props as { title: string; description?: string; canonical?: string };
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {canonical && <link rel="canonical" href={canonical} />}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

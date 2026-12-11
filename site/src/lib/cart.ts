@@ -1,0 +1,64 @@
+import { atom } from 'nanostores';
+import { toSearch, writeSearch, type BrowserWindow } from './search-params.ts';
+
+const storageKey = 'lintroller:cart';
+
+export const $cart = atom<string[]>([]);
+
+export function parseIds(value: string | null): string[] {
+  return [...new Set((value ?? '').split(',').filter(Boolean))];
+}
+
+/** The URL is the source of truth. The saved copy is used only when the URL has no rules param. */
+export function restoreCart(search: string, stored: string | null, known: string[]): string[] {
+  const params = new URLSearchParams(search);
+  const ids = params.has('rules') ? parseIds(params.get('rules')) : parseIds(stored);
+
+  return ids.filter((id) => known.includes(id));
+}
+
+export function withCart(search: string, ids: string[]): string {
+  const params = new URLSearchParams(search);
+  params.delete('rules');
+
+  if (ids.length > 0) {
+    params.set('rules', ids.join(','));
+  }
+
+  return toSearch(params);
+}
+
+/** Loads the cart and keeps the URL and the saved copy in step with it. Returns the function that stops the sync. */
+export function startCart(known: string[], win: BrowserWindow = window): () => void {
+  const save = (ids: string[]) => {
+    writeSearch(win, withCart(win.location.search, ids));
+    win.localStorage.setItem(storageKey, ids.join(','));
+  };
+
+  $cart.set(restoreCart(win.location.search, win.localStorage.getItem(storageKey), known));
+  save($cart.get());
+
+  return $cart.listen(save);
+}
+
+export function toggleRule(id: string): void {
+  const ids = $cart.get();
+
+  if (ids.includes(id)) {
+    $cart.set(ids.filter((item) => item !== id));
+  } else {
+    $cart.set([...ids, id]);
+  }
+}
+
+export function clearCart(): void {
+  $cart.set([]);
+}
+
+export function shareUrl(origin: string, ids: string[]): string {
+  return `${origin}/${withCart('', ids)}`;
+}
+
+export function buildUrl(ids: string[]): string {
+  return `/build${withCart('', ids)}`;
+}

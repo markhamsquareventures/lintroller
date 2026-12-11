@@ -6,6 +6,9 @@ layer: backend
 concern: architecture
 engine: phpstan
 helpers: [ProjectLayout, Eloquent]
+snippet:
+  bad: "$invoice->update(['paid_at' => now()]);"
+  good: "$invoice->markPaid();"
 author: nickbasile
 since: 2026-12-10
 ---

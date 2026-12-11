@@ -1,1 +1,132 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter/opsz.css";
+@import "@fontsource-variable/geist-mono";
+
+/* Variant D: the designforb2b.com template. A near-black page, Inter at its display optical size, 12px controls in boxed groups with hairline borders, a white fill for the selected state. */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --color-ink: oklch(1 0 0);
+  --color-muted: oklch(1 0 0 / 0.6);
+  --color-surface: oklch(0.11 0 0);
+  --color-raised: oklch(0.19 0 0);
+  --color-line: oklch(1 0 0 / 0.08);
+  --color-accent: oklch(1 0 0);
+  --color-accent-strong: oklch(0.88 0 0);
+}
+
+@layer base {
+  body {
+    @apply bg-surface font-sans text-xs text-ink antialiased;
+    font-variation-settings: "opsz" 32;
+  }
+
+  :focus-visible {
+    @apply outline-1 outline-offset-2 outline-ink;
+  }
+}
+
+@layer components {
+  /* A 28px control, as in the template. The ::before layer grows the touch area to 44px. */
+  .btn {
+    @apply relative inline-flex h-7 shrink-0 items-center justify-center gap-2 rounded-xs px-2 text-xs whitespace-nowrap before:absolute before:-inset-y-2 before:inset-x-0;
+
+    @variant disabled {
+      @apply cursor-not-allowed opacity-50;
+    }
+  }
+
+  .btn-primary {
+    @apply bg-accent text-surface;
+
+    @variant hover {
+      @apply bg-accent-strong;
+    }
+  }
+
+  .btn-secondary {
+    @apply text-ink/75;
+
+    @variant hover {
+      @apply bg-ink/8 text-ink;
+    }
+  }
+
+  .btn-ghost {
+    @apply text-ink/75;
+
+    @variant enabled {
+      @variant hover {
+        @apply bg-ink/8 text-ink;
+      }
+    }
+  }
+
+  /* The template groups its controls in a dark box with a hairline border and 2px of padding. */
+  .control-group {
+    @apply inline-flex items-center gap-0.5 rounded-sm border border-line bg-raised p-0.5;
+  }
+
+  .label {
+    @apply text-xs text-muted;
+  }
+
+  .field {
+    @apply h-7 rounded-xs bg-transparent px-2 text-xs text-ink;
+  }
+
+  .sheet {
+    @apply m-0 h-dvh max-h-none w-full max-w-none border-line bg-surface text-ink backdrop:bg-black/70;
+  }
+}
+
+/* The template fades list items up by 10px as they load. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@layer components {
+  .fade-up {
+    animation: fade-up 400ms ease-out both;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+}
+
+@layer components {
+  /* The arrow is a background image, so the right padding keeps it clear of the text. */
+  .select {
+    @apply appearance-none bg-[length:12px] bg-[position:right_8px_center] bg-no-repeat pr-7;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23999' stroke-width='1.5'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E");
+  }
+
+  /* Unchecked: a dark box with a 40% white border (about 3.5:1). Checked: a 75% white fill with a dark tick. */
+  .checkbox {
+    @apply size-4 shrink-0 appearance-none rounded-xs border border-ink/40 bg-raised;
+
+    @variant checked {
+      @apply border-transparent bg-ink/75 bg-center bg-no-repeat;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23111' stroke-width='2'%3E%3Cpath d='M4 8.5 7 11 12 5'/%3E%3C/svg%3E");
+    }
+  }
+}
+
+@layer components {
+  /* A tag in a rule row is a filter toggle. Pressed uses the same fill as a checked checkbox. */
+  .tag {
+    @apply relative inline-flex h-7 items-center rounded-xs px-2 text-xs text-muted before:absolute before:-inset-y-2 before:inset-x-0;
+
+    @variant hover {
+      @apply bg-ink/8 text-ink;
+    }
+
+    @variant aria-pressed {
+      @apply bg-ink/75 text-surface;
+    }
+  }
+}

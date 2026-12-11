@@ -11,6 +11,9 @@ options:
     type: integer
     default: 5
     description: The most props that one page render can send.
+snippet:
+  bad: "Inertia::render('Users/Show', ['id' => $user->id, 'name' => $user->name, ...]);"
+  good: "Inertia::render('Users/Show', ['user' => UserResource::make($user)]);"
 author: nickbasile
 since: 2026-12-10
 ---

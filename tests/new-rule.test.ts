@@ -46,6 +46,15 @@ test('a new stub fails the rule checks until its author fills in the TODO text',
   expect(checkRuleFolder(join(root, 'rules/NoSetInterval')).join('\n')).toContain('TODO');
 });
 
+test('the stub asks for the bad and the good snippet lines', () => {
+  const root = project();
+  newRule(root, 'no-set-interval', '--engine', 'js');
+  const problems = checkRuleFolder(join(root, 'rules/NoSetInterval')).join('\n');
+
+  expect(problems).toContain('snippet.bad');
+  expect(problems).toContain('snippet.good');
+});
+
 test('it does not overwrite a rule that exists', () => {
   const root = project();
   newRule(root, 'no-set-interval', '--engine', 'js');

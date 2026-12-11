@@ -6,6 +6,9 @@ layer: frontend
 concern: architecture
 engine: js
 helpers: [project-layout]
+snippet:
+  bad: "const save = () => fetch(`/users/${user.id}`, { method: 'PUT' });"
+  good: "<Form action={`/users/${user.id}`} method=\"put\">"
 author: nickbasile
 since: 2026-12-10
 ---
