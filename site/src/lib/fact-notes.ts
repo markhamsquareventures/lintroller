@@ -1,28 +1,11 @@
-/** The short text that a rule fact shows in its popover. `tests/site/fact-notes.test.ts` checks that each value has one. */
-export const factNotes: Record<'layer' | 'concern' | 'engine' | 'status' | 'helper', Record<string, string>> = {
-  layer: {
-    frontend: 'The rule checks the React side of the app: pages, components and the other code in resources/js.',
-    backend: 'The rule checks the Laravel side of the app: models, controllers and the other PHP code in app/.',
-    'cross-boundary': 'The rule checks where Laravel hands data to React, such as the props that a controller sends to an Inertia page.',
-  },
-  concern: {
-    architecture: 'Where code lives, and which part of the app owns a job.',
-    ui: 'How pages and components look and behave for the people who use the app.',
-    security: 'Code that can leak data, or let someone do what they should not.',
-    testing: 'How the tests of the app are written, and what they cover.',
-  },
-  engine: {
-    phpstan: 'The rule runs in PHPStan, which reads your PHP code and finds problems without running it.',
-    js: 'The rule runs in ESLint or oxlint, the linters for JavaScript and TypeScript. The same rule file works in both.',
-  },
-  status: {
-    active: 'The rule is maintained, and its id stays the same, so your config keeps working.',
-    deprecated: 'The rule is retired. Switch to the rule that replaces it.',
-  },
-  helper: {
-    Eloquent: 'Tells whether a value is an Eloquent model or a database query.',
-    InertiaRender: 'Finds an Inertia page render and the props that it sends.',
-    ProjectLayout: 'Reads lint-rules.json, so the rule finds your models folder.',
-    'project-layout': 'Reads lint-rules.json, so the rule finds your Inertia pages folder.',
-  },
+/** What each fact name means. The popover on the name in a rule's facts shows it. */
+export const factNotes: Record<'Layer' | 'Concern' | 'Engine' | 'Helpers' | 'Status', string> = {
+  Layer:
+    'The part of the app that the rule checks. Backend rules read your Laravel PHP, frontend rules read your React code, and cross-boundary rules check what Laravel sends to React.',
+  Concern: 'The kind of problem that the rule prevents: architecture (where code lives and what owns a job), UI, security or testing.',
+  Engine:
+    'The tool that runs the rule. PHPStan checks PHP code. ESLint and oxlint check JavaScript and TypeScript, and one rule file works in both.',
+  Helpers:
+    'Shared code that more than one rule uses, such as the code that finds your models folder. The setup page copies the helpers that your rules need into your project.',
+  Status: 'Whether the rule is still maintained. An active rule keeps its id, so your config keeps working. A deprecated rule names the rule that replaces it.',
 };

@@ -98,7 +98,7 @@ function CollectionRow({ collection, cart }: { collection: CollectionView; cart:
     >
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2">
         <h2 className="text-xs text-ink">
-          <a href={collectionPath(collection.id)} className="rounded-xs focus-visible:outline-offset-4">
+          <a href={collectionPath(collection.id)} className="underline decoration-transparent underline-offset-4 focus-visible:decoration-ink focus-visible:outline-none">
             {collection.title}
           </a>
         </h2>
@@ -111,7 +111,7 @@ function CollectionRow({ collection, cart }: { collection: CollectionView; cart:
   );
 }
 
-/** The info column: title, the buttons, the facts and the option values. */
+/** The info column: title, the buttons, the facts, why the rules go together, and the option values. */
 function CollectionInfo({
   collection,
   rules,
@@ -157,6 +157,8 @@ function CollectionInfo({
         <dd>{collection.rules.length}</dd>
       </dl>
 
+      <div className="rule-body" dangerouslySetInnerHTML={{ __html: collection.html }} />
+
       {options.length > 0 && (
         <section className="rule-body">
           <h2>Option values</h2>
@@ -188,13 +190,12 @@ function CollectionInfo({
   );
 }
 
-/** The card: why the rules go together, then the rules. A rule link opens the rule over the rule index. */
+/** The card: the rules. A rule link opens the rule over the rule index. */
 function CollectionStage({ collection, rules }: { collection: CollectionView; rules: RuleItem[] }) {
   const listed = collection.rules.flatMap((id) => rules.filter((rule) => rule.id === id));
 
   return (
     <div className="grid gap-6 overflow-y-auto rounded-lg border border-line bg-raised p-4 sm:p-6 lg:max-h-[calc(100dvh-6rem)] lg:p-8">
-      <div className="rule-body" dangerouslySetInnerHTML={{ __html: collection.html }} />
       <section aria-labelledby="collection-rules" className="grid gap-2">
         <h3 id="collection-rules" className="label">
           Rules

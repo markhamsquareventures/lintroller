@@ -115,6 +115,12 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23999' stroke-width='1.5'%3E%3Cpath d='M3 4.5 6 7.5 9 4.5'/%3E%3C/svg%3E");
   }
 
+  /* The clear button of a search field: a 12px X drawn like the select chevron. */
+  .field::-webkit-search-cancel-button {
+    @apply size-3 cursor-pointer appearance-none bg-[length:12px] bg-center bg-no-repeat;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23999' stroke-width='1.5'%3E%3Cpath d='M3 3 9 9M9 3 3 9'/%3E%3C/svg%3E");
+  }
+
   /* Unchecked: a dark box with a 40% white border (about 3.5:1). Checked: a 75% white fill with a dark tick. */
   .checkbox {
     @apply size-4 shrink-0 appearance-none rounded-xs border border-ink/40 bg-raised;

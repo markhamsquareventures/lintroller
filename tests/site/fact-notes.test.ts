@@ -1,27 +1,14 @@
-import { readdirSync } from 'node:fs';
-import { basename, extname, join } from 'node:path';
 import { expect, test } from 'vitest';
-import { concerns, engines, layers } from '../../site/src/lib/browse.ts';
 import { factNotes } from '../../site/src/lib/fact-notes.ts';
 
-const helperNames = ['phpstan', 'eslint'].flatMap((engine) =>
-  readdirSync(join(import.meta.dirname, '../../helpers', engine)).map((file) => basename(file, extname(file))),
-);
+test('each fact name with a popover has one definition', () => {
+  expect(Object.keys(factNotes).sort()).toEqual(['Concern', 'Engine', 'Helpers', 'Layer', 'Status']);
 
-test.each([
-  ['layer', layers, factNotes.layer],
-  ['concern', concerns, factNotes.concern],
-  ['engine', engines, factNotes.engine],
-  ['status', ['active', 'deprecated'], factNotes.status],
-  ['helper', helperNames, factNotes.helper],
-] as const)('each %s value has a note', (_group, values, notes) => {
-  for (const value of values) {
-    expect(notes[value], value).toMatch(/^\S.{10,200}\.$/);
+  for (const note of Object.values(factNotes)) {
+    expect(note).toMatch(/^\S.{20,300}\.$/);
   }
 });
 
-test('the notes use no em dash', () => {
-  const all = Object.values(factNotes).flatMap((group) => Object.values(group));
-
-  expect(all.filter((note) => note.includes('—'))).toEqual([]);
+test('the definitions use no em dash', () => {
+  expect(Object.values(factNotes).filter((note) => note.includes('—'))).toEqual([]);
 });

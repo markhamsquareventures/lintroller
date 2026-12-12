@@ -36,7 +36,7 @@ export function RuleInfo({
 
       {detail ? (
         <div className="fade-in grid grid-cols-[minmax(0,1fr)] gap-8">
-          <Facts facts={detail.facts} rule={rule} />
+          <Facts facts={detail.facts} />
           <div className="rule-body" dangerouslySetInnerHTML={{ __html: detail.prose }} />
           {detail.options.length > 0 && <Options options={detail.options} />}
         </div>
@@ -49,45 +49,29 @@ export function RuleInfo({
   );
 }
 
-const helperNote = 'Shared code that more than one rule uses. The setup page copies it into your project with the rule.';
-
-function Facts({ facts, rule }: { facts: RuleDetailData['facts']; rule: RuleItem }) {
+function Facts({ facts }: { facts: RuleDetailData['facts'] }) {
   return (
     <dl className="facts">
       <dt>
-        <FactTerm note={<p>{factNotes.layer[rule.layer]}</p>}>Layer</FactTerm>
+        <FactTerm note={<p>{factNotes.Layer}</p>}>Layer</FactTerm>
       </dt>
       <dd>
         <a href={facts.layer.href}>{facts.layer.label}</a>
       </dd>
       <dt>
-        <FactTerm note={<p>{factNotes.concern[rule.concern]}</p>}>Concern</FactTerm>
+        <FactTerm note={<p>{factNotes.Concern}</p>}>Concern</FactTerm>
       </dt>
       <dd>
         <a href={facts.concern.href}>{facts.concern.label}</a>
       </dd>
       <dt>
-        <FactTerm note={<p>{factNotes.engine[rule.engine]}</p>}>Engine</FactTerm>
+        <FactTerm note={<p>{factNotes.Engine}</p>}>Engine</FactTerm>
       </dt>
       <dd>
         <a href={facts.engine.href}>{facts.engine.label}</a>
       </dd>
       <dt>
-        <FactTerm
-          note={
-            facts.helpers.length > 0 ? (
-              facts.helpers.map((helper) => (
-                <p key={helper}>
-                  <code>{helper}</code> {factNotes.helper[helper] ?? helperNote}
-                </p>
-              ))
-            ) : (
-              <p>{helperNote} This rule needs none.</p>
-            )
-          }
-        >
-          Helpers
-        </FactTerm>
+        <FactTerm note={<p>{factNotes.Helpers}</p>}>Helpers</FactTerm>
       </dt>
       <dd>{facts.helpers.length > 0 ? facts.helpers.map((helper) => <code key={helper}>{helper}</code>) : 'None'}</dd>
       <dt>Collections</dt>
@@ -101,7 +85,7 @@ function Facts({ facts, rule }: { facts: RuleDetailData['facts']; rule: RuleItem
           : 'None'}
       </dd>
       <dt>
-        <FactTerm note={<p>{factNotes.status[facts.replacedBy ? 'deprecated' : 'active']}</p>}>Status</FactTerm>
+        <FactTerm note={<p>{factNotes.Status}</p>}>Status</FactTerm>
       </dt>
       <dd>
         {facts.replacedBy ? (
