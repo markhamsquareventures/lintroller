@@ -2,7 +2,7 @@ import type { KeyedTokensInfo } from '@shikijs/magic-move/types';
 import { ShikiMagicMovePrecompiled } from '@shikijs/magic-move/react';
 import { useEffect, useState } from 'react';
 
-const labels = ['Bad', 'Good'] as const;
+const labels = ['Flagged', 'Fixed'] as const;
 const morph = { duration: 600, containerStyle: false };
 
 function reducedMotion(): boolean {
@@ -14,8 +14,8 @@ function isTyping(target: EventTarget | null): boolean {
 }
 
 /**
- * The stage shows the bad example, then the good example, as one card. The switch, B, G and (with `spaceToggles`) Space change it.
- * Remount it with a `key` for each rule, so a new rule starts on Bad with no morph.
+ * The stage shows the code that the rule flags, then the fixed code, as one card. The switch, 1, 2 and (with `spaceToggles`) Space change it.
+ * Remount it with a `key` for each rule, so a new rule starts on Flagged with no morph.
  */
 export function RuleStage({ steps, spaceToggles = false }: { steps?: KeyedTokensInfo[]; spaceToggles?: boolean }) {
   const [step, setStep] = useState(0);
@@ -36,8 +36,8 @@ export function RuleStage({ steps, spaceToggles = false }: { steps?: KeyedTokens
       const onControl = event.target instanceof HTMLElement && event.target.closest('button, a');
       const key = event.key.toLowerCase();
 
-      if (key === 'b' || key === 'g') {
-        show(key === 'b' ? 0 : 1);
+      if (key === '1' || key === '2') {
+        show(key === '1' ? 0 : 1);
       } else if (key === ' ' && spaceToggles && !onControl) {
         event.preventDefault();
         setAnimate(true);
@@ -58,9 +58,10 @@ export function RuleStage({ steps, spaceToggles = false }: { steps?: KeyedTokens
             <button
               key={label}
               type="button"
+              data-cuelume-toggle
               className={step === index ? 'btn btn-primary' : 'btn btn-secondary'}
               aria-pressed={step === index}
-              aria-keyshortcuts={label.charAt(0)}
+              aria-keyshortcuts={String(index + 1)}
               onClick={() => show(index)}
             >
               {label}

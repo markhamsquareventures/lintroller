@@ -1,0 +1,21 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import CollectionsIndex from '../../components/CollectionsIndex';
+import Layout from '../../layouts/Layout.astro';
+import { collectionPath } from '../../lib/collections';
+import { collectionViews, ruleItems, ruleMetas } from '../../lib/rule-items';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('collections');
+
+  return entries.map((entry) => ({ params: { id: entry.data.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props as { entry: CollectionEntry<'collections'> };
+const rules = await ruleItems();
+const description = (entry.body ?? '').trim().split('\n')[0].replaceAll('`', '');
+---
+
+<Layout title={`${entry.data.title} · LintRoller`} description={description} canonical={new URL(collectionPath(entry.data.id), Astro.site).href}>
+  <CollectionsIndex client:load collections={await collectionViews()} rules={rules} metas={await ruleMetas()} known={rules.map((rule) => rule.id)} opened={entry.data.id} />
+</Layout>

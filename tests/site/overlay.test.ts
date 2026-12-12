@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from 'vitest';
-import { $overlay, closeRule, openRule, ruleIdFromPath, rulePath, startOverlay } from '../../site/src/lib/overlay.ts';
+import { $overlay, closeRule, collectionIdFromPath, collectionOverlay, openRule, ruleIdFromPath, rulePath, startOverlay } from '../../site/src/lib/overlay.ts';
 
 const known = ['a', 'b', 'c'];
 
@@ -55,6 +55,7 @@ let stop = () => {};
 afterEach(() => {
   stop();
   $overlay.set(null);
+  collectionOverlay.$open.set(null);
 });
 
 describe('rule paths', () => {
@@ -199,5 +200,48 @@ describe('a direct visit to a rule', () => {
 
     expect($overlay.get()).toBeNull();
     expect(url()).toBe('/');
+  });
+});
+
+describe('the collection overlay', () => {
+  test.each([
+    ['/collections/inertia-defaults/', 'inertia-defaults'],
+    ['/collections/a', 'a'],
+    ['/collections/', null],
+    ['/rules/a/', null],
+  ])('%s', (pathname, id) => {
+    expect(collectionIdFromPath(pathname)).toBe(id);
+  });
+
+  test('opening a collection adds one entry with the collection URL, and close goes back to the list', () => {
+    const { win, entries, url } = fakeWindow('/collections/?rules=a');
+    stop = collectionOverlay.start(known, () => {}, win);
+
+    collectionOverlay.open('b', win);
+    expect(url()).toBe('/collections/b/');
+    expect(entries()).toBe(2);
+    expect(collectionOverlay.$open.get()).toBe('b');
+
+    collectionOverlay.close(win);
+    expect(url()).toBe('/collections/?rules=a');
+    expect(collectionOverlay.$open.get()).toBeNull();
+  });
+
+  test('after a direct visit, close puts the collections list in place of the collection URL', () => {
+    const { win, entries, url } = fakeWindow('/collections/b/');
+    stop = collectionOverlay.start(known, () => {}, win);
+    collectionOverlay.$open.set('b');
+
+    collectionOverlay.close(win);
+    expect(url()).toBe('/collections/');
+    expect(entries()).toBe(1);
+  });
+
+  test('the rule overlay and the collection overlay keep separate state', () => {
+    const { win } = fakeWindow('/collections/');
+    stop = collectionOverlay.start(known, () => {}, win);
+
+    collectionOverlay.open('a', win);
+    expect($overlay.get()).toBeNull();
   });
 });

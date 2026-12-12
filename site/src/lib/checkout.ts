@@ -64,6 +64,19 @@ export function parseOptionValue(option: RuleOption, raw: string): OptionValue |
   return stringPattern.test(raw) ? raw : null;
 }
 
+/** The same limits as parseOptionValue, for a value that is already typed, such as one from a collection file. */
+export function isOptionValue(option: RuleOption, value: unknown): value is OptionValue {
+  if (option.type === 'integer') {
+    return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value < 1e9;
+  }
+
+  if (option.type === 'boolean') {
+    return typeof value === 'boolean';
+  }
+
+  return typeof value === 'string' && stringPattern.test(value);
+}
+
 export function isLayoutPath(value: string): boolean {
   return pathPattern.test(value);
 }

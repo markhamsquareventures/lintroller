@@ -1,0 +1,79 @@
+---
+import HeaderIsland from '../components/HeaderIsland';
+import Layout from '../layouts/Layout.astro';
+import { contributingUrl } from '../lib/labels';
+import { ruleItems } from '../lib/rule-items';
+
+const rules = await ruleItems();
+---
+
+<Layout title="Guide · LintRoller" description="How the LintRoller files work in your project, and how to change, update or remove a rule." canonical={new URL('/guide/', Astro.site).href}>
+  <HeaderIsland client:load rules={rules} />
+  <main class="mx-auto grid max-w-3xl gap-8 px-4 pt-8 pb-16 lg:px-8">
+    <div class="grid gap-2">
+      <h1 class="text-lg tracking-[-0.45px]">Guide</h1>
+      <p class="text-muted">How the files from the <a href="/build/" class="underline decoration-ink/30 underline-offset-2 hover:decoration-ink">setup page</a> work in your project, and how to change them later.</p>
+    </div>
+
+    <div class="rule-body">
+      <h2>How it works</h2>
+      <p>
+        A coding agent starts each session without your conventions. It reads the code in front of it and takes the shortest path that works. So you write the same review comment again and again. Put that write in the model. Don't call fetch from a page. Pass one object, not ten props.
+      </p>
+      <p>
+        A lint rule makes that comment once and keeps making it. LintRoller is a set of lint rules for Laravel, Inertia and React apps. Each error says what is wrong and what to do instead, and it links to a page that explains why. An agent that runs the linter reads the error and fixes the code, so the convention holds without you in the loop.
+      </p>
+      <p>
+        Pick the rules you want, or start from a <a href="/collections/">collection</a>. The setup page gives you the files, the lines to add to your configs, and a setup prompt for your agent. The rules then live in your repo as plain code, so you can read them, change them and keep them.
+      </p>
+
+      <h2>What you get</h2>
+      <p>
+        The setup page copies the rules into your project. Nothing installs from a package, so you can read every line and change it. The files live in one folder, <code>lint-rules/</code>, at the project root.
+      </p>
+      <ul>
+        <li><code>lint-rules/rules/</code> holds one folder for each rule.</li>
+        <li><code>lint-rules/helpers/</code> holds the shared code that the rules use, such as the check for a model or an Inertia page.</li>
+        <li><code>lint-rules/phpstan.neon</code> turns on the PHPStan rules. Your own <code>phpstan.neon</code> includes it.</li>
+        <li><code>lint-rules/eslint.js</code> or <code>lint-rules/oxlint.json</code> turns on the JS rules. Your own linter config pulls it in.</li>
+      </ul>
+      <p>The <code>lint:rules</code> script in <code>package.json</code> runs PHPStan, then your linter. Run <code>npm run lint:rules</code> before you commit, and in CI.</p>
+
+      <h2>Change the project paths</h2>
+      <p>
+        The rules expect the Laravel layout. If your models or Inertia pages live somewhere else, add a <code>lint-rules.json</code> file at the project root. Set only the paths that differ.
+      </p>
+      <pre><code>{`{
+  "models": "app/Domain/Models",
+  "pages": "resources/js/views"
+}`}</code></pre>
+      <p>The defaults are <code>app/Models</code> and <code>resources/js/pages</code>. The setup page writes this file for you when you change a path in its options.</p>
+
+      <h2>Change an option</h2>
+      <p>
+        A rule with options takes its values in <code>lint-rules/phpstan.neon</code> (under <code>arguments</code>) or in your linter config (the second item of the rule setting). Edit the number there, or set it on the setup page and copy the file again.
+      </p>
+
+      <h2>Update a rule</h2>
+      <p>
+        Open the <a href="/build/">setup page</a> with the same rules and copy the files again. A rule keeps its id forever. When a rule is retired, its page says which rule replaces it.
+      </p>
+
+      <h2>Remove a rule</h2>
+      <p>
+        Delete its folder in <code>lint-rules/rules/</code>, then delete its entry in <code>lint-rules/phpstan.neon</code>, or its import in <code>lint-rules/plugin.js</code> and its line in your linter config. You can also remove it from your selections and copy the files again.
+      </p>
+
+      <h2>Work with a coding agent</h2>
+      <p>
+        Each error names the rule, says what to do instead, and links to the rule page. An agent that runs <code>npm run lint:rules</code> gets the fix in the error, so it does not have to guess your conventions. Tell the agent to fix the code, not to turn off the rule.
+      </p>
+      <p>To set up the rules with an agent, copy the setup prompt from the setup page into the agent. The prompt holds every file and every step.</p>
+
+      <h2>Write your own rule</h2>
+      <p>
+        The rules are open source. Read <a href={contributingUrl}>CONTRIBUTING</a> to add a rule or a collection.
+      </p>
+    </div>
+  </main>
+</Layout>

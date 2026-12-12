@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from 'vitest';
-import { $cart, buildUrl, clearCart, parseIds, restoreCart, shareUrl, startCart, toggleRule, withCart } from '../../site/src/lib/cart.ts';
+import { $cart, addRules, buildUrl, clearCart, hasAll, parseIds, removeRules, restoreCart, shareUrl, startCart, toggleRule, withCart } from '../../site/src/lib/cart.ts';
 
 const known = ['a', 'b', 'c'];
 
@@ -127,6 +127,13 @@ describe('on a rule page', () => {
     expect(storage.get('lintroller:cart')).toBe('a,b');
   });
 
+  test('a rules param on a collection URL is ignored too', () => {
+    const { win } = fakeWindow('?rules=c', 'a', '/collections/x/');
+    stop = startCart(known, win);
+
+    expect($cart.get()).toEqual(['a']);
+  });
+
   test('a rules param on a rule URL is ignored', () => {
     const { win } = fakeWindow('?rules=c', 'a', '/rules/a/');
     stop = startCart(known, win);
@@ -140,6 +147,27 @@ test('the share link opens the index with the cart', () => {
 });
 
 test('the build link carries the cart', () => {
-  expect(buildUrl(['a', 'b'])).toBe('/build?rules=a,b');
-  expect(buildUrl([])).toBe('/build');
+  expect(buildUrl(['a', 'b'])).toBe('/build/?rules=a,b');
+  expect(buildUrl([])).toBe('/build/');
+});
+
+describe('a set of rules', () => {
+  test('addRules adds the missing ids after the ones already chosen', () => {
+    $cart.set(['b']);
+    addRules(['a', 'b', 'c']);
+
+    expect($cart.get()).toEqual(['b', 'a', 'c']);
+  });
+
+  test('removeRules removes only the given ids', () => {
+    $cart.set(['a', 'b', 'c']);
+    removeRules(['a', 'c']);
+
+    expect($cart.get()).toEqual(['b']);
+  });
+
+  test('hasAll is true only when every id is chosen', () => {
+    expect(hasAll(['a'], ['a', 'b'])).toBe(false);
+    expect(hasAll(['b', 'a', 'c'], ['a', 'b'])).toBe(true);
+  });
 });

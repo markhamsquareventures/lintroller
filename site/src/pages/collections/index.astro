@@ -1,0 +1,11 @@
+---
+import CollectionsIndex from '../../components/CollectionsIndex';
+import Layout from '../../layouts/Layout.astro';
+import { collectionViews, ruleItems, ruleMetas } from '../../lib/rule-items';
+
+const rules = await ruleItems();
+---
+
+<Layout title="Collections · LintRoller" description="Sets of lint rules for Laravel, Inertia and React apps that work well together." canonical={new URL('/collections/', Astro.site).href}>
+  <CollectionsIndex client:load collections={await collectionViews()} rules={rules} metas={await ruleMetas()} known={rules.map((rule) => rule.id)} />
+</Layout>

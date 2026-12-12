@@ -1,6 +1,7 @@
 import { atom } from 'nanostores';
-import { ruleIdFromPath } from './overlay.ts';
+import { collectionIdFromPath, ruleIdFromPath } from './overlay.ts';
 import { toSearch, writeSearch, type BrowserWindow } from './search-params.ts';
+import { cue } from './ui-sounds.ts';
 
 const storageKey = 'lintroller:cart';
 
@@ -34,13 +35,13 @@ export function writeCartUrl(win: BrowserWindow = window): void {
   writeSearch(win, withCart(win.location.search, $cart.get()));
 }
 
-/** Loads the cart and keeps the URL and the saved copy in step with it. A rule page reads only the saved copy. Returns the function that stops the sync. */
+/** Loads the cart and keeps the URL and the saved copy in step with it. A rule or collection URL reads only the saved copy. Returns the function that stops the sync. */
 export function startCart(known: string[], win: BrowserWindow = window): () => void {
   const save = (ids: readonly string[]) => {
     writeSearch(win, withCart(win.location.search, ids));
     win.localStorage.setItem(storageKey, ids.join(','));
   };
-  const search = ruleIdFromPath(win.location.pathname) ? '' : win.location.search;
+  const search = ruleIdFromPath(win.location.pathname) || collectionIdFromPath(win.location.pathname) ? '' : win.location.search;
 
   $cart.set(restoreCart(search, win.localStorage.getItem(storageKey), known));
   save($cart.get());
@@ -53,13 +54,33 @@ export function toggleRule(id: string): void {
 
   if (ids.includes(id)) {
     $cart.set(ids.filter((item) => item !== id));
+    cue('remove');
   } else {
     $cart.set([...ids, id]);
+    cue('add');
   }
+}
+
+/** Adds a set, such as a collection. The ids that the cart has keep their place. */
+export function addRules(ids: readonly string[]): void {
+  const cart = $cart.get();
+
+  $cart.set([...cart, ...ids.filter((id) => !cart.includes(id))]);
+  cue('add');
+}
+
+export function removeRules(ids: readonly string[]): void {
+  $cart.set($cart.get().filter((id) => !ids.includes(id)));
+  cue('remove');
+}
+
+export function hasAll(cart: readonly string[], ids: readonly string[]): boolean {
+  return ids.every((id) => cart.includes(id));
 }
 
 export function clearCart(): void {
   $cart.set([]);
+  cue('remove');
 }
 
 export function shareUrl(origin: string, ids: string[]): string {
@@ -67,5 +88,5 @@ export function shareUrl(origin: string, ids: string[]): string {
 }
 
 export function buildUrl(ids: string[]): string {
-  return `/build${withCart('', ids)}`;
+  return `/build/${withCart('', ids)}`;
 }
