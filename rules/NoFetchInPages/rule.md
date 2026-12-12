@@ -15,7 +15,7 @@ since: 2026-12-10
 
 ## Why
 
-An Inertia page gets its data from the server as props. A page that calls `fetch` or axios keeps a second copy of server state in the browser. That copy can drift from the props, and it skips the Inertia features that handle loading, errors and validation.
+Inertia provides better primitives for fetching data, so we prefer them over raw `fetch` or axios.
 
 The rule checks every file in the pages folder (`resources/js/pages` by default), subfolders included. It reports each call to `fetch()`, `window.fetch()` or `globalThis.fetch()`, and each import of axios.
 
