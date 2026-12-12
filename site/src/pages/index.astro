@@ -1,6 +1,7 @@
 ---
 import RuleIndex from '../components/RuleIndex';
 import { indexHeading } from '../lib/labels';
+import { homeTitle } from '../lib/seo';
 import Layout from '../layouts/Layout.astro';
 import { builtPages } from '../lib/browse-pages';
 import { ruleItems } from '../lib/rule-items';
@@ -10,6 +11,6 @@ const slugs = builtPages(rules).map((page) => page.slug);
 const initial = { layers: [], concerns: [], engines: [], q: '', sort: 'name' as const };
 ---
 
-<Layout title="LintRoller" description={indexHeading.intro}>
+<Layout title={homeTitle} description={indexHeading.intro} canonical={new URL('/', Astro.site).href}>
   <RuleIndex client:load rules={rules} slugs={slugs} heading={indexHeading} initial={initial} site={Astro.site?.href} />
 </Layout>

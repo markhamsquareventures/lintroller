@@ -3,6 +3,7 @@ import { useEffect, useState, type MouseEvent, type RefObject } from 'react';
 import type { RuleItem } from '../lib/browse.ts';
 import { rulePath, ruleOverlay } from '../lib/overlay.ts';
 import type { RuleDetailData } from '../lib/rule-detail.ts';
+import { homeTitle } from '../lib/seo.ts';
 import { Overlay, openFromClick as openItemFromClick } from './Overlay.tsx';
 import { RuleInfo } from './RuleInfo.tsx';
 import { RuleStage } from './RuleStage.tsx';
@@ -83,7 +84,7 @@ export function RuleOverlay({
       shell={shell}
       rowAttribute="data-rule-id"
       stepsLabel="Other rules"
-      listTitle="LintRoller"
+      listTitle={homeTitle}
       initialId={initial?.id}
       cardClassName="w-full max-w-3xl"
       info={(rule, heading) => <RuleInfo rule={rule} added={cart.includes(rule.id)} heading={heading} headingId="overlay-title" detail={detailFor(rule.id)} />}
