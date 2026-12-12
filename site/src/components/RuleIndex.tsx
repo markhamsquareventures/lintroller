@@ -249,7 +249,7 @@ function RuleRow({
     >
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2">
         <h2 className="text-xs text-ink">
-          <a href={rulePath(rule.id)} className="rounded-xs focus-visible:outline-offset-4">
+          <a href={rulePath(rule.id)} className="underline decoration-transparent underline-offset-4 focus-visible:decoration-ink focus-visible:outline-none">
             {rule.title}
           </a>
         </h2>
