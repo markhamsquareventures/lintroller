@@ -88,5 +88,5 @@ export function shareUrl(origin: string, ids: string[]): string {
 }
 
 export function buildUrl(ids: string[]): string {
-  return `/build/${withCart('', ids)}`;
+  return `/build${withCart('', ids)}`;
 }

@@ -12,8 +12,8 @@ export function closeOnBackdrop(event: MouseEvent<HTMLDialogElement>) {
 
 /** The logo and the Selections button with its drawer. Each page island renders it, and only that island starts the cart. */
 const navLinks = [
-  { key: 'collections', label: 'Collections', href: '/collections/' },
-  { key: 'guide', label: 'Guide', href: '/guide/' },
+  { key: 'collections', label: 'Collections', href: '/collections' },
+  { key: 'guide', label: 'Guide', href: '/guide' },
 ] as const;
 
 export type HeaderPage = (typeof navLinks)[number]['key'];

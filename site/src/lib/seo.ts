@@ -8,5 +8,5 @@ export function ogImagePath(page?: { kind: 'rules' | 'collections'; id: string }
 
 /** The setup page changes with the rules in its address and is empty without them, so search engines skip it. */
 export function inSitemap(url: string): boolean {
-  return new URL(url).pathname !== '/build/';
+  return new URL(url).pathname !== '/build';
 }

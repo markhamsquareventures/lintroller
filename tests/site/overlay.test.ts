@@ -59,14 +59,14 @@ afterEach(() => {
 });
 
 describe('rule paths', () => {
-  test('a rule URL ends in a slash, as Netlify serves it', () => {
-    expect(rulePath('no-fetch-in-pages')).toBe('/rules/no-fetch-in-pages/');
+  test('a rule URL has no trailing slash, as Netlify serves it', () => {
+    expect(rulePath('no-fetch-in-pages')).toBe('/rules/no-fetch-in-pages');
   });
 
   test.each([
-    ['/rules/a/', 'a'],
     ['/rules/a', 'a'],
-    ['/rules/no-fetch-in-pages/', 'no-fetch-in-pages'],
+    ['/rules/a/', 'a'],
+    ['/rules/no-fetch-in-pages', 'no-fetch-in-pages'],
     ['/', null],
     ['/browse/backend', null],
     ['/rules/', null],
@@ -84,7 +84,7 @@ describe('the overlay and the history', () => {
     openRule('a', win);
 
     expect($overlay.get()).toBe('a');
-    expect(url()).toBe('/rules/a/');
+    expect(url()).toBe('/rules/a');
     expect(entries()).toBe(2);
   });
 
@@ -96,7 +96,7 @@ describe('the overlay and the history', () => {
     openRule('b', win);
     openRule('c', win);
 
-    expect(url()).toBe('/rules/c/');
+    expect(url()).toBe('/rules/c');
     expect(entries()).toBe(2);
 
     win.history.back();
@@ -154,7 +154,7 @@ describe('the overlay and the history', () => {
     const { win } = fakeWindow('/');
     stop = startOverlay(['a'], () => {}, win);
 
-    win.history.pushState(null, '', '/rules/gone/');
+    win.history.pushState(null, '', '/rules/gone');
     win.history.back();
     win.history.forward();
 
@@ -164,7 +164,7 @@ describe('the overlay and the history', () => {
 
 describe('a direct visit to a rule', () => {
   test('close replaces the rule entry with the list, because no list entry is behind it', () => {
-    const { win, entries, url } = fakeWindow('/rules/a/');
+    const { win, entries, url } = fakeWindow('/rules/a');
     let returns = 0;
     stop = startOverlay(known, () => (returns += 1), win);
     $overlay.set('a');
@@ -178,7 +178,7 @@ describe('a direct visit to a rule', () => {
   });
 
   test('previous and next keep the entry as a direct visit, so close still does not go back', () => {
-    const { win, entries, url } = fakeWindow('/rules/a/');
+    const { win, entries, url } = fakeWindow('/rules/a');
     stop = startOverlay(known, () => {}, win);
     $overlay.set('a');
 
@@ -190,7 +190,7 @@ describe('a direct visit to a rule', () => {
   });
 
   test('a row opened after the close pushes an entry, and Back returns to the list', () => {
-    const { win, url } = fakeWindow('/rules/a/');
+    const { win, url } = fakeWindow('/rules/a');
     stop = startOverlay(known, () => {}, win);
     $overlay.set('a');
 
@@ -205,10 +205,10 @@ describe('a direct visit to a rule', () => {
 
 describe('the collection overlay', () => {
   test.each([
-    ['/collections/inertia-defaults/', 'inertia-defaults'],
+    ['/collections/inertia-defaults', 'inertia-defaults'],
     ['/collections/a', 'a'],
-    ['/collections/', null],
-    ['/rules/a/', null],
+    ['/collections', null],
+    ['/rules/a', null],
   ])('%s', (pathname, id) => {
     expect(collectionIdFromPath(pathname)).toBe(id);
   });
@@ -218,7 +218,7 @@ describe('the collection overlay', () => {
     stop = collectionOverlay.start(known, () => {}, win);
 
     collectionOverlay.open('b', win);
-    expect(url()).toBe('/collections/b/');
+    expect(url()).toBe('/collections/b');
     expect(entries()).toBe(2);
     expect(collectionOverlay.$open.get()).toBe('b');
 
@@ -228,17 +228,17 @@ describe('the collection overlay', () => {
   });
 
   test('after a direct visit, close puts the collections list in place of the collection URL', () => {
-    const { win, entries, url } = fakeWindow('/collections/b/');
+    const { win, entries, url } = fakeWindow('/collections/b');
     stop = collectionOverlay.start(known, () => {}, win);
     collectionOverlay.$open.set('b');
 
     collectionOverlay.close(win);
-    expect(url()).toBe('/collections/');
+    expect(url()).toBe('/collections');
     expect(entries()).toBe(1);
   });
 
   test('the rule overlay and the collection overlay keep separate state', () => {
-    const { win } = fakeWindow('/collections/');
+    const { win } = fakeWindow('/collections');
     stop = collectionOverlay.start(known, () => {}, win);
 
     collectionOverlay.open('a', win);

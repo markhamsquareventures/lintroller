@@ -118,7 +118,7 @@ describe('startCart', () => {
 
 describe('on a rule page', () => {
   test('the cart comes from the browser, and the URL keeps no query string', () => {
-    const { win, storage } = fakeWindow('', 'a', '/rules/a/');
+    const { win, storage } = fakeWindow('', 'a', '/rules/a');
     stop = startCart(known, win);
 
     toggleRule('b');
@@ -128,14 +128,14 @@ describe('on a rule page', () => {
   });
 
   test('a rules param on a collection URL is ignored too', () => {
-    const { win } = fakeWindow('?rules=c', 'a', '/collections/x/');
+    const { win } = fakeWindow('?rules=c', 'a', '/collections/x');
     stop = startCart(known, win);
 
     expect($cart.get()).toEqual(['a']);
   });
 
   test('a rules param on a rule URL is ignored', () => {
-    const { win } = fakeWindow('?rules=c', 'a', '/rules/a/');
+    const { win } = fakeWindow('?rules=c', 'a', '/rules/a');
     stop = startCart(known, win);
 
     expect($cart.get()).toEqual(['a']);
@@ -147,8 +147,8 @@ test('the share link opens the index with the cart', () => {
 });
 
 test('the build link carries the cart', () => {
-  expect(buildUrl(['a', 'b'])).toBe('/build/?rules=a,b');
-  expect(buildUrl([])).toBe('/build/');
+  expect(buildUrl(['a', 'b'])).toBe('/build?rules=a,b');
+  expect(buildUrl([])).toBe('/build');
 });
 
 describe('a set of rules', () => {
