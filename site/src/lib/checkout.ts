@@ -8,7 +8,7 @@ export type SourceFile = { path: string; content: string };
 export type RuleSource = RuleMeta & { files: SourceFile[]; helperFiles: SourceFile[] };
 
 export type Linter = 'eslint' | 'oxlint';
-export type LayoutKey = 'models' | 'pages';
+export type LayoutKey = 'models' | 'controllers' | 'actions' | 'gateways' | 'pages';
 export type Choices = {
   linter: Linter;
   options: Record<string, Record<string, OptionValue>>;
@@ -24,10 +24,16 @@ export type Checkout = { install: Command[]; edits: Edit[]; files: OutFile[]; ru
 
 export const defaultChoices: Choices = { linter: 'eslint', options: {}, layout: {} };
 
-export const layoutDefaults: Record<LayoutKey, string> = { models: 'app/Models', pages: 'resources/js/pages' };
+export const layoutDefaults: Record<LayoutKey, string> = {
+  models: 'app/Models',
+  controllers: 'app/Http/Controllers',
+  actions: 'app/Actions',
+  gateways: 'app/Gateways',
+  pages: 'resources/js/pages',
+};
 
 // The keys that each layout helper reads from lint-rules.json. A new key in a helper needs a line here.
-const helperLayoutKeys: Record<string, LayoutKey[]> = { ProjectLayout: ['models'], 'project-layout': ['pages'] };
+const helperLayoutKeys: Record<string, LayoutKey[]> = { ProjectLayout: ['models', 'controllers', 'actions', 'gateways'], 'project-layout': ['pages'] };
 
 const folder = 'lint-rules';
 const pluginName = 'lintroller';
@@ -344,7 +350,7 @@ function prompt(result: Omit<Checkout, 'prompt'>, rules: RuleSource[]): string {
   const heading = (text: string) => `## ${++step}. ${text}`;
 
   sections.push(
-    `Set up these LintRoller lint rules in this Laravel project: ${rules.map((rule) => rule.id).join(', ')}.`,
+    `Set up these Lint Roller lint rules in this Laravel project: ${rules.map((rule) => rule.id).join(', ')}.`,
     'Do the steps in order. Use the file contents exactly as they are here. Do not change application code in this task.',
   );
 

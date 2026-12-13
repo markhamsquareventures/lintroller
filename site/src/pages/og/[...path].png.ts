@@ -43,7 +43,7 @@ function card({ eyebrow, title, text, code }: Card): ReactNode {
     h(
       'div',
       { style: { display: 'flex', justifyContent: 'space-between', fontSize: 28 } },
-      h('span', { style: { fontWeight: 600 } }, 'LintRoller'),
+      h('span', { style: { fontWeight: 600 } }, 'Lint Roller'),
       h('span', { style: { color: colors.muted } }, eyebrow),
     ),
     h(

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-LintRoller is a static site (Astro) that lists PHPStan and ESLint rules for Laravel, Inertia and React apps. The plan of record is Solo scratchpad 428 in project 37. Each milestone has one Solo todo, tagged `m0` to `m6`. The README gives the run commands.
+Lint Roller is a static site (Astro) that lists PHPStan and ESLint rules for Laravel, Inertia and React apps. The plan of record is Solo scratchpad 428 in project 37. Each milestone has one Solo todo, tagged `m0` to `m6`. The README gives the run commands.
 
 ## Layout
 

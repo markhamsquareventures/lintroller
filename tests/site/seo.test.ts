@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import { homeTitle, inSitemap, ogImagePath } from '../../site/src/lib/seo.ts';
 
 test('the home title names the stacks that people search for', () => {
-  expect(homeTitle).toBe('LintRoller · Lint rules for Laravel, Inertia and React');
+  expect(homeTitle).toBe('Lint Roller · Lint rules for Laravel, Inertia and React');
 });
 
 test.each([

@@ -130,7 +130,7 @@ describe('checkout lint-rules.json', () => {
   });
 
   test('lists the layout keys that the chosen rules use', () => {
-    expect(layoutKeysFor(metas)).toEqual(['models', 'pages']);
+    expect(layoutKeysFor(metas)).toEqual(['models', 'controllers', 'actions', 'gateways', 'pages']);
     expect(layoutKeysFor([meta('inertia-max-props')])).toEqual([]);
   });
 });
@@ -260,7 +260,7 @@ describe('checkout choices in the URL', () => {
     ['a path with ..', '?models=../secrets'],
     ['an absolute path', '?models=/etc'],
     ['a path with a quote', "?models=app/Mod'els"],
-    ['an unknown layout key', '?controllers=app/Http'],
+    ['an unknown layout key', '?views=app/Http'],
   ])('ignores %s', (_label, search) => {
     expect(parseChoices(search, metas)).toEqual(defaultChoices);
   });

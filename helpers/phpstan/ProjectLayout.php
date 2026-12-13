@@ -12,6 +12,9 @@ final class ProjectLayout
 {
     private const DEFAULTS = [
         'models' => 'app/Models',
+        'controllers' => 'app/Http/Controllers',
+        'actions' => 'app/Actions',
+        'gateways' => 'app/Gateways',
     ];
 
     /** @var array<string, string> */
@@ -54,6 +57,27 @@ final class ProjectLayout
     public function isInApp(string $file): bool
     {
         return $this->isInside($file, 'app');
+    }
+
+    /** The project path for a layout key: models, controllers, actions or gateways. */
+    public function path(string $key): string
+    {
+        return $this->paths[$key] ?? throw new RuntimeException("Unknown layout key {$key}.");
+    }
+
+    public function isIn(string $key, string $file): bool
+    {
+        return $this->isInside($file, $this->path($key));
+    }
+
+    public function isInMigrations(string $file): bool
+    {
+        return $this->isInside($file, 'database/migrations');
+    }
+
+    public function isInTests(string $file): bool
+    {
+        return $this->isInside($file, 'tests');
     }
 
     private function isInside(string $file, string $path): bool

@@ -1,6 +1,6 @@
 # Contributing
 
-LintRoller lists lint rules for Laravel, Inertia and React apps. A rule tells a coding agent why the rule exists and what to do instead. You can add a rule or a collection with a pull request.
+Lint Roller lists lint rules for Laravel, Inertia and React apps. A rule tells a coding agent why the rule exists and what to do instead. You can add a rule or a collection with a pull request.
 
 ## Set up
 

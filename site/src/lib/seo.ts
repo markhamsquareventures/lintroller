@@ -1,5 +1,5 @@
 /** The title of the home page in the tab and in search results. The page h1 is separate. */
-export const homeTitle = 'LintRoller · Lint rules for Laravel, Inertia and React';
+export const homeTitle = 'Lint Roller · Lint rules for Laravel, Inertia and React';
 
 /** The build writes one share image for each rule and collection, and one for the other pages. */
 export function ogImagePath(page?: { kind: 'rules' | 'collections'; id: string }): string {

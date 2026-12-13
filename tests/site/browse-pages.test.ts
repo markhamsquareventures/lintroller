@@ -187,7 +187,7 @@ describe('canonicalPath', () => {
 describe('pageCopy', () => {
   test('it makes the title, h1, intro and description from the filter labels', () => {
     expect(pageCopy({ layer: 'backend', concern: 'security', engine: 'phpstan' }, 4)).toEqual({
-      title: 'Backend security rules for PHPStan · LintRoller',
+      title: 'Backend security rules for PHPStan · Lint Roller',
       h1: 'Backend security rules for PHPStan',
       intro: 'Pick from 4 backend security rules for PHPStan. Every error tells your coding agent how to fix it your way.',
       description:
@@ -206,7 +206,7 @@ describe('pageCopy', () => {
     const copy = pageCopy({ concern: 'ui' }, 3, { h1: 'Accessible UI rules' });
 
     expect(copy.h1).toBe('Accessible UI rules');
-    expect(copy.title).toBe('UI rules · LintRoller');
+    expect(copy.title).toBe('UI rules · Lint Roller');
   });
 });
 
