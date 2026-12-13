@@ -253,7 +253,7 @@ export function Overlay<T extends Item>({
 
     if (phase.current === 'closed') {
       listTitle.current = document.title;
-      document.title = `${item.title} · LintRoller`;
+      document.title = `${item.title} · Lint Roller`;
       element.showModal();
       // The dialog itself takes focus, so the arrow keys work at once and Enter does not press the first button.
       element.focus();
@@ -264,7 +264,7 @@ export function Overlay<T extends Item>({
       return;
     }
 
-    document.title = `${item.title} · LintRoller`;
+    document.title = `${item.title} · Lint Roller`;
     infoColumn.current?.scrollTo({ top: 0 });
 
     if (direction.current !== 0 && !reducedMotion()) {

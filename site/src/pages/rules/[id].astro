@@ -23,6 +23,6 @@ const slugs = builtPages(rules).map((page) => page.slug);
 const detail = await ruleDetail(entry, rules, slugs, await collectionItems());
 ---
 
-<Layout title={`${item.title} · LintRoller`} description={item.summary} canonical={new URL(rulePath(item.id), Astro.site).href} image={ogImagePath({ kind: 'rules', id: item.id })}>
+<Layout title={`${item.title} · Lint Roller`} description={item.summary} canonical={new URL(rulePath(item.id), Astro.site).href} image={ogImagePath({ kind: 'rules', id: item.id })}>
   <RuleIndex client:load rules={rules} slugs={slugs} heading={indexHeading} initial={emptyBrowse} site={Astro.site?.href} opened={{ id: item.id, detail }} />
 </Layout>

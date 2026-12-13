@@ -1,6 +1,6 @@
-# LintRoller
+# Lint Roller
 
-LintRoller is a static site where you select PHPStan and ESLint rules for Laravel, Inertia and React apps and copy the setup into your project.
+Lint Roller is a static site where you select PHPStan and ESLint rules for Laravel, Inertia and React apps and copy the setup into your project.
 
 ## Run
 

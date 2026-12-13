@@ -178,7 +178,7 @@ export function pageCopy(filters: PageFilters, count: number, override: Partial<
   const h1 = phrase.charAt(0).toUpperCase() + phrase.slice(1);
 
   return {
-    title: `${h1} · LintRoller`,
+    title: `${h1} · Lint Roller`,
     h1,
     intro: `Pick from ${count} ${phrase}. Every error tells your coding agent how to fix it your way.`,
     description: `${count} ${phrase}. Each error tells your coding agent how to fix it your way, in Laravel, Inertia and React apps.`,

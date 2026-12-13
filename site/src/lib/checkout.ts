@@ -350,7 +350,7 @@ function prompt(result: Omit<Checkout, 'prompt'>, rules: RuleSource[]): string {
   const heading = (text: string) => `## ${++step}. ${text}`;
 
   sections.push(
-    `Set up these LintRoller lint rules in this Laravel project: ${rules.map((rule) => rule.id).join(', ')}.`,
+    `Set up these Lint Roller lint rules in this Laravel project: ${rules.map((rule) => rule.id).join(', ')}.`,
     'Do the steps in order. Use the file contents exactly as they are here. Do not change application code in this task.',
   );
 

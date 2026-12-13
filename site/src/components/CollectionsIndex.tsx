@@ -72,7 +72,7 @@ export default function CollectionsIndex({
         shell={shell}
         rowAttribute="data-collection-id"
         stepsLabel="Other collections"
-        listTitle="Collections · LintRoller"
+        listTitle="Collections · Lint Roller"
         initialId={opened}
         cardClassName="w-full max-w-3xl"
         info={(collection, heading) => <CollectionInfo collection={collection} rules={rules} metas={metas} cart={cart} heading={heading} />}

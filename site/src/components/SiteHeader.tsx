@@ -26,7 +26,7 @@ export function SiteHeader({ rules, cart, current }: { rules: RuleItem[]; cart: 
       <header className="sticky top-0 z-10 bg-surface/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 lg:px-14">
           <a href="/" className="text-sm font-bold tracking-tight">
-            LintRoller
+            Lint Roller
           </a>
           <div className="flex items-center gap-2">
             <nav aria-label="Main" className="flex items-center">
