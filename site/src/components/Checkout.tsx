@@ -122,7 +122,7 @@ function Steps({ rules, metas, cart }: { rules: RuleItem[]; metas: RuleMeta[]; c
         <ul className="border-t border-line">
           {chosen.map((meta) => (
             <li key={meta.id} className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-line py-2">
-              <a href={`/rules/${meta.id}/`}>{meta.title}</a>
+              <a href={`/rules/${meta.id}`}>{meta.title}</a>
               <span className="text-muted">
                 {layerLabels[rules.find((rule) => rule.id === meta.id)?.layer ?? '']} · {meta.engine === 'js' ? linterLabels[choices.linter] : 'PHPStan'}
               </span>

@@ -1,8 +1,8 @@
 import { atom, type WritableAtom } from 'nanostores';
 
-/** Netlify answers `/rules/<id>` with a 301 to the slash form, so links and the address bar use the slash form. */
+/** Astro builds each page as `<name>.html` (astro.config.mjs), and Netlify serves it at the path with no trailing slash. */
 export function rulePath(id: string): string {
-  return `/rules/${id}/`;
+  return `/rules/${id}`;
 }
 
 export function ruleIdFromPath(pathname: string): string | null {
@@ -10,7 +10,7 @@ export function ruleIdFromPath(pathname: string): string | null {
 }
 
 export function collectionPath(id: string): string {
-  return `/collections/${id}/`;
+  return `/collections/${id}`;
 }
 
 export function collectionIdFromPath(pathname: string): string | null {
@@ -115,7 +115,7 @@ function createOverlay(path: (id: string) => string, idFromPath: (pathname: stri
 }
 
 export const ruleOverlay = createOverlay(rulePath, ruleIdFromPath, '/');
-export const collectionOverlay = createOverlay(collectionPath, collectionIdFromPath, '/collections/');
+export const collectionOverlay = createOverlay(collectionPath, collectionIdFromPath, '/collections');
 
 export const $overlay = ruleOverlay.$open;
 export const openRule = ruleOverlay.open;

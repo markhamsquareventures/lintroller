@@ -15,9 +15,9 @@ test.each([
 
 test.each([
   ['https://lintroller.ai/', true],
-  ['https://lintroller.ai/rules/inertia-max-props/', true],
+  ['https://lintroller.ai/rules/inertia-max-props', true],
   ['https://lintroller.ai/collections/', true],
-  ['https://lintroller.ai/build/', false],
+  ['https://lintroller.ai/build', false],
 ])('%s in the sitemap: %s', (url, expected) => {
   expect(inSitemap(url)).toBe(expected);
 });

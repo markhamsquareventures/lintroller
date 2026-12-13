@@ -17,7 +17,7 @@ export { collectionPath } from './overlay.ts';
 
 /** The build page with the rules and the option values of the collection. */
 export function collectionConfigHref(collection: CollectionItem, metas: RuleMeta[]): string {
-  return `/build/${choicesSearch(withCart('', collection.rules), { ...defaultChoices, options: collection.options }, metas)}`;
+  return `/build${choicesSearch(withCart('', collection.rules), { ...defaultChoices, options: collection.options }, metas)}`;
 }
 
 export function collectionsWithRule<T extends { rules: string[] }>(collections: T[], id: string): T[] {

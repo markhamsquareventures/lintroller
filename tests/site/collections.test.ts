@@ -10,12 +10,12 @@ const starter: CollectionItem = { id: 'starter', title: 'Starter', author: 'nick
 
 describe('collectionConfigHref', () => {
   test('opens the build page with the rules of the collection', () => {
-    expect(collectionConfigHref(starter, metas)).toBe('/build/?rules=a,b');
+    expect(collectionConfigHref(starter, metas)).toBe('/build?rules=a,b');
   });
 
   test('carries the option values that differ from the defaults', () => {
-    expect(collectionConfigHref({ ...starter, options: { a: { max: 3 } } }, metas)).toBe('/build/?rules=a,b&opt=a.max%3A3');
-    expect(collectionConfigHref({ ...starter, options: { a: { max: 5 } } }, metas)).toBe('/build/?rules=a,b');
+    expect(collectionConfigHref({ ...starter, options: { a: { max: 3 } } }, metas)).toBe('/build?rules=a,b&opt=a.max%3A3');
+    expect(collectionConfigHref({ ...starter, options: { a: { max: 5 } } }, metas)).toBe('/build?rules=a,b');
   });
 });
 

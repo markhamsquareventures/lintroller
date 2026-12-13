@@ -50,7 +50,7 @@ export async function ruleDetail(entry: CollectionEntry<'rules'>, rules: RuleIte
       helpers: rule.helpers,
       collections: collectionsWithRule(collections, rule.id).map((item) => ({ label: item.title, href: collectionPath(item.id) })),
       replacedBy: rule.replaced_by
-        ? { label: replacement?.title ?? rule.replaced_by, href: `/rules/${rule.replaced_by}/` }
+        ? { label: replacement?.title ?? rule.replaced_by, href: `/rules/${rule.replaced_by}` }
         : undefined,
       added: new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' }).format(rule.since),
       since: rule.since.toISOString().slice(0, 10),
