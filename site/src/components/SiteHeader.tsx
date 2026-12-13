@@ -1,7 +1,7 @@
 import { useRef, useState, type MouseEvent } from 'react';
 import type { RuleItem } from '../lib/browse.ts';
 import { buildUrl, clearCart, shareUrl, toggleRule } from '../lib/cart.ts';
-import { engineLabels, layerLabels, ruleCount } from '../lib/labels.ts';
+import { engineLabels, layerLabels, repoUrl, ruleCount } from '../lib/labels.ts';
 import { setSounds, useSoundsEnabled } from '../lib/ui-sounds.ts';
 
 export function closeOnBackdrop(event: MouseEvent<HTMLDialogElement>) {
@@ -42,6 +42,9 @@ export function SiteHeader({ rules, cart, current }: { rules: RuleItem[]; cart: 
                   {link.label}
                 </a>
               ))}
+              <a href={repoUrl} target="_blank" rel="noopener noreferrer" data-cuelume-press data-cuelume-release className="btn btn-ghost max-sm:hidden">
+                GitHub
+              </a>
             </nav>
             <div className="control-group">
               <SoundToggle />
