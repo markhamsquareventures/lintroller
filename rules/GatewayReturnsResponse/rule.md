@@ -2,7 +2,7 @@
 id: gateway-returns-response
 title: Gateways return the response
 summary: A public gateway method returns the raw HTTP response. The caller handles errors and reads the data.
-layer: backend
+stack: laravel
 concern: architecture
 engine: phpstan
 helpers: [ProjectLayout]

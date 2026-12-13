@@ -2,7 +2,7 @@
 id: no-fetch-in-pages
 title: No fetch or axios in Inertia pages
 summary: Inertia page files do not call fetch or import axios. Use the Inertia Form component or the router.
-layer: frontend
+stack: inertia
 concern: architecture
 engine: js
 helpers: [project-layout]

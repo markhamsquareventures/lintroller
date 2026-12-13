@@ -1,7 +1,7 @@
-export const layerLabels: Record<string, string> = {
-  frontend: 'Frontend',
-  backend: 'Backend',
-  'cross-boundary': 'Cross-boundary',
+export const stackLabels: Record<string, string> = {
+  laravel: 'Laravel',
+  inertia: 'Inertia',
+  react: 'React',
 };
 
 export const concernLabels: Record<string, string> = {

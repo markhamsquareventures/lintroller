@@ -2,7 +2,7 @@
 id: action-shape
 title: Give every action the same shape
 summary: An action class is final and readonly, and its only public method besides the constructor is handle().
-layer: backend
+stack: laravel
 concern: architecture
 engine: phpstan
 helpers: [ProjectLayout]

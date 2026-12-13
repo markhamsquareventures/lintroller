@@ -19,7 +19,7 @@ export async function ruleItems(): Promise<RuleItem[]> {
     id: data.id,
     title: data.title,
     summary: data.summary,
-    layer: data.layer,
+    stack: data.stack,
     concern: data.concern,
     engine: data.engine,
     since: data.since.toISOString().slice(0, 10),

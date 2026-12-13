@@ -2,7 +2,7 @@
 id: models-stay-quiet
 title: Models stay quiet
 summary: A model changes state and returns. The controller or action dispatches the job, event or notification.
-layer: backend
+stack: laravel
 concern: architecture
 engine: phpstan
 helpers: [ProjectLayout]

@@ -2,7 +2,7 @@
 id: integer-money-columns
 title: Store money as integers
 summary: A money column is not float, double or decimal. Store it as an integer in its smallest whole unit.
-layer: backend
+stack: laravel
 concern: architecture
 engine: phpstan
 helpers: [ProjectLayout]

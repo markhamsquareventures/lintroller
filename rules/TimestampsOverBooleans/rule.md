@@ -2,7 +2,7 @@
 id: timestamps-over-booleans
 title: Use timestamps instead of booleans
 summary: A migration does not use a boolean named is_ or has_. Use a nullable timestamp such as published_at.
-layer: backend
+stack: laravel
 concern: architecture
 engine: phpstan
 helpers: [ProjectLayout]

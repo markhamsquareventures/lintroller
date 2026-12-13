@@ -2,7 +2,7 @@
 id: no-model-write-overrides
 title: No model write overrides
 summary: Do not override save(), update() or delete() in a model. Add a named state-change method.
-layer: backend
+stack: laravel
 concern: architecture
 engine: phpstan
 helpers: [Eloquent]

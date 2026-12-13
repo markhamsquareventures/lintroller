@@ -32,7 +32,7 @@ const ruleMd = `---
 id: ${id}
 title: TODO
 summary: TODO
-layer: ${engine === 'js' ? 'frontend' : 'backend'}
+stack: ${engine === 'js' ? 'react' : 'laravel'}
 concern: architecture
 engine: ${engine}
 helpers: []

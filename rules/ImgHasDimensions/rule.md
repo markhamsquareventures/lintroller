@@ -2,7 +2,7 @@
 id: img-has-dimensions
 title: Images have a width and a height
 summary: An img element sets width and height, so the browser reserves the space before the image loads.
-layer: frontend
+stack: react
 concern: ui
 engine: js
 helpers: []

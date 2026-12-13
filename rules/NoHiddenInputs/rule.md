@@ -2,7 +2,7 @@
 id: no-hidden-inputs
 title: No hidden inputs
 summary: A form does not carry server state in a hidden input. Keep the value on the server.
-layer: frontend
+stack: react
 concern: architecture
 engine: js
 helpers: []

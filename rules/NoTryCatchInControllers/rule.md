@@ -2,7 +2,7 @@
 id: no-try-catch-in-controllers
 title: No try and catch in controllers
 summary: A controller does not catch exceptions. Throw a framework exception and let Laravel render it.
-layer: backend
+stack: laravel
 concern: architecture
 engine: phpstan
 helpers: [ProjectLayout]

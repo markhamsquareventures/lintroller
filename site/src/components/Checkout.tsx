@@ -20,7 +20,7 @@ import {
   type RuleOption,
   type RuleSource,
 } from '../lib/checkout.ts';
-import { layerLabels, ruleCount } from '../lib/labels.ts';
+import { stackLabels, ruleCount } from '../lib/labels.ts';
 import { SiteHeader } from './SiteHeader.tsx';
 import { writeSearch } from '../lib/search-params.ts';
 
@@ -124,7 +124,7 @@ function Steps({ rules, metas, cart }: { rules: RuleItem[]; metas: RuleMeta[]; c
             <li key={meta.id} className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-line py-2">
               <a href={`/rules/${meta.id}`}>{meta.title}</a>
               <span className="text-muted">
-                {layerLabels[rules.find((rule) => rule.id === meta.id)?.layer ?? '']} · {meta.engine === 'js' ? linterLabels[choices.linter] : 'PHPStan'}
+                {stackLabels[rules.find((rule) => rule.id === meta.id)?.stack ?? '']} · {meta.engine === 'js' ? linterLabels[choices.linter] : 'PHPStan'}
               </span>
             </li>
           ))}

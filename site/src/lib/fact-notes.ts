@@ -1,7 +1,7 @@
 /** What each fact name means. The popover on the name in a rule's facts shows it. */
-export const factNotes: Record<'Layer' | 'Concern' | 'Engine' | 'Helpers' | 'Status', string> = {
-  Layer:
-    'The part of the app that the rule checks. Backend rules read your Laravel PHP, frontend rules read your React code, and cross-boundary rules check what Laravel sends to React.',
+export const factNotes: Record<'Stack' | 'Concern' | 'Engine' | 'Helpers' | 'Status', string> = {
+  Stack:
+    'The part of the stack that the rule is about. Laravel rules read your PHP, Inertia rules check how Laravel and your pages talk to each other, and React rules read your JSX.',
   Concern: 'The kind of problem that the rule prevents: architecture (where code lives and what owns a job), UI, security or testing.',
   Engine:
     'The tool that runs the rule. PHPStan checks PHP code. ESLint and oxlint check JavaScript and TypeScript, and one rule file works in both.',

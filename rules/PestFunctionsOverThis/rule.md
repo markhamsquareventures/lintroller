@@ -2,7 +2,7 @@
 id: pest-functions-over-this
 title: Pest functions over $this
 summary: In Pest tests, call the Pest Laravel functions such as get() and actingAs() instead of $this->get().
-layer: backend
+stack: laravel
 concern: testing
 engine: phpstan
 helpers: [ProjectLayout]

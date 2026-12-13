@@ -8,7 +8,7 @@ import { ruleItems } from '../lib/rule-items';
 
 const rules = await ruleItems();
 const slugs = builtPages(rules).map((page) => page.slug);
-const initial = { layers: [], concerns: [], engines: [], q: '', sort: 'name' as const };
+const initial = { stacks: [], concerns: [], engines: [], q: '', sort: 'name' as const };
 ---
 
 <Layout title={homeTitle} description={indexHeading.intro} canonical={new URL('/', Astro.site).href}>

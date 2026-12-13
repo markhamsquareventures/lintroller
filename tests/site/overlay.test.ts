@@ -68,7 +68,7 @@ describe('rule paths', () => {
     ['/rules/a/', 'a'],
     ['/rules/no-fetch-in-pages', 'no-fetch-in-pages'],
     ['/', null],
-    ['/browse/backend', null],
+    ['/browse/laravel', null],
     ['/rules/', null],
     ['/rules/a/b/', null],
   ])('%s', (pathname, id) => {
@@ -78,7 +78,7 @@ describe('rule paths', () => {
 
 describe('the overlay and the history', () => {
   test('opening a rule adds one entry and shows the rule URL', () => {
-    const { win, entries, url } = fakeWindow('/?layer=backend&rules=a');
+    const { win, entries, url } = fakeWindow('/?stack=laravel&rules=a');
     stop = startOverlay(known, () => {}, win);
 
     openRule('a', win);
@@ -89,7 +89,7 @@ describe('the overlay and the history', () => {
   });
 
   test('previous and next replace the entry, so one Back returns to the list', () => {
-    const { win, entries, url } = fakeWindow('/?layer=backend');
+    const { win, entries, url } = fakeWindow('/?stack=laravel');
     stop = startOverlay(known, () => {}, win);
 
     openRule('a', win);
@@ -102,18 +102,18 @@ describe('the overlay and the history', () => {
     win.history.back();
 
     expect($overlay.get()).toBeNull();
-    expect(url()).toBe('/?layer=backend');
+    expect(url()).toBe('/?stack=laravel');
   });
 
   test('close goes back to the list entry', () => {
-    const { win, entries, url } = fakeWindow('/browse/backend');
+    const { win, entries, url } = fakeWindow('/browse/laravel');
     stop = startOverlay(known, () => {}, win);
 
     openRule('a', win);
     closeRule(win);
 
     expect($overlay.get()).toBeNull();
-    expect(url()).toBe('/browse/backend');
+    expect(url()).toBe('/browse/laravel');
 
     openRule('b', win);
     expect(entries()).toBe(2);
