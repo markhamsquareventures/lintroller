@@ -3,7 +3,7 @@ import type { RuleItem } from '../lib/browse.ts';
 import { writeCartUrl } from '../lib/cart.ts';
 import type { RuleMeta } from '../lib/checkout.ts';
 import { collectionConfigHref, collectionPath, type CollectionView } from '../lib/collections.ts';
-import { contributingUrl, engineLabels, layerLabels, ruleCount } from '../lib/labels.ts';
+import { contributingUrl, engineLabels, stackLabels, ruleCount } from '../lib/labels.ts';
 import { collectionOverlay, rulePath } from '../lib/overlay.ts';
 import { SetButton, useCart } from './CollectionParts.tsx';
 import { Overlay, openFromClick } from './Overlay.tsx';
@@ -208,7 +208,7 @@ function CollectionStage({ collection, rules }: { collection: CollectionView; ru
               </a>
               <p className="text-muted">{rule.summary}</p>
               <p className="text-muted">
-                {layerLabels[rule.layer]} · {engineLabels[rule.engine]}
+                {stackLabels[rule.stack]} · {engineLabels[rule.engine]}
               </p>
             </li>
           ))}

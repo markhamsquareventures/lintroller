@@ -2,7 +2,7 @@
 id: no-traits-in-controllers
 title: No traits in controllers
 summary: A controller does not use a trait. Move shared behavior to an action or a base controller.
-layer: backend
+stack: laravel
 concern: architecture
 engine: phpstan
 helpers: [ProjectLayout]

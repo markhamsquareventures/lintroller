@@ -2,7 +2,7 @@
 id: constrained-foreign-ids
 title: Constrain foreign keys
 summary: A migration column that points at another table has a foreign key constraint. Chain constrained() on foreignId().
-layer: backend
+stack: laravel
 concern: architecture
 engine: phpstan
 helpers: [ProjectLayout]

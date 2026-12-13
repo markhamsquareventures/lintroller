@@ -26,8 +26,8 @@ describe('every rule folder passes the checks', () => {
 
 describe('the checks catch a broken rule folder', () => {
   test.each([
-    ['a missing field', (dir: string) => editRuleMd(dir, 'layer: frontend\n', ''), 'layer'],
-    ['a bad layer', (dir: string) => editRuleMd(dir, 'layer: frontend', 'layer: middle'), 'layer'],
+    ['a missing field', (dir: string) => editRuleMd(dir, 'stack: inertia\n', ''), 'stack'],
+    ['a bad stack', (dir: string) => editRuleMd(dir, 'stack: inertia', 'stack: middle'), 'stack'],
     ['TODO text', (dir: string) => editRuleMd(dir, 'title: No fetch', 'title: TODO'), 'title'],
     ['an unknown field', (dir: string) => editRuleMd(dir, 'since:', 'tags: [a]\nsince:'), 'tags'],
     ['a deprecated rule with no replacement', (dir: string) => editRuleMd(dir, 'since:', 'status: deprecated\nsince:'), 'replaced_by'],

@@ -2,7 +2,7 @@
 id: actions-skip-http
 title: Keep HTTP code out of actions
 summary: An action does not read the request, call Gate or authorize(). The controller does that and passes plain values to handle().
-layer: backend
+stack: laravel
 concern: architecture
 engine: phpstan
 helpers: [ProjectLayout]

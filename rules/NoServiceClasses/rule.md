@@ -2,7 +2,7 @@
 id: no-service-classes
 title: Do not make service classes
 summary: A class in app/ does not end in Service. Use an action with one handle() method, or a Gateway for a third-party API.
-layer: backend
+stack: laravel
 concern: architecture
 engine: phpstan
 helpers: [ProjectLayout]

@@ -1,15 +1,15 @@
-import { $browse, browseRules, concerns, engines, layers, readBrowse, withBrowse, type Browse, type RuleItem } from './browse.ts';
-import { concernLabels, engineLabels, layerLabels } from './labels.ts';
+import { $browse, browseRules, concerns, engines, stacks, readBrowse, withBrowse, type Browse, type RuleItem } from './browse.ts';
+import { concernLabels, engineLabels, stackLabels } from './labels.ts';
 import { writeSearch } from './search-params.ts';
 
-export type PageFilters = { layer?: string; concern?: string; engine?: string };
+export type PageFilters = { stack?: string; concern?: string; engine?: string };
 
 export type BrowsePage = { slug: string; filters: PageFilters; count: number };
 
 export type PageCopy = { title: string; h1: string; intro: string; description: string };
 
 const groups = [
-  { key: 'layer', values: layers },
+  { key: 'stack', values: stacks },
   { key: 'concern', values: concerns },
   { key: 'engine', values: engines },
 ] as const;
@@ -24,7 +24,7 @@ export function pageSlug(filters: PageFilters): string {
   return values(filters).join('-');
 }
 
-/** `cross-boundary` has a hyphen, so the slug is matched against the known values, never split on `-`. */
+/** The slug is matched against the known values, never split on `-`, so a value can hold a hyphen. */
 export function parseSlug(slug: string): PageFilters | null {
   const filters: PageFilters = {};
   let rest = slug;
@@ -43,7 +43,7 @@ export function parseSlug(slug: string): PageFilters | null {
 
 function toBrowse(filters: PageFilters): Browse {
   return {
-    layers: filters.layer ? [filters.layer] : [],
+    stacks: filters.stack ? [filters.stack] : [],
     concerns: filters.concern ? [filters.concern] : [],
     engines: filters.engine ? [filters.engine] : [],
     q: '',
@@ -51,7 +51,7 @@ function toBrowse(filters: PageFilters): Browse {
   };
 }
 
-/** Each subset of the filters. Sets that keep the layer come first, then the concern, so a stable sort by size breaks ties in that order. */
+/** Each subset of the filters. Sets that keep the stack come first, then the concern, so a stable sort by size breaks ties in that order. */
 function subsets(filters: PageFilters): PageFilters[] {
   return groups.reduce<PageFilters[]>(
     (sets, group) => (filters[group.key] ? sets.flatMap((set) => [{ ...set, [group.key]: filters[group.key] }, set]) : sets),
@@ -68,7 +68,7 @@ function ruleList(rules: RuleItem[], filters: PageFilters): string {
 export function builtPages(rules: RuleItem[]): BrowsePage[] {
   const listOf = (filters: PageFilters) => ruleList(rules, filters);
 
-  const everyFilterSet = subsets({ layer: '*', concern: '*', engine: '*' }).flatMap((shape) =>
+  const everyFilterSet = subsets({ stack: '*', concern: '*', engine: '*' }).flatMap((shape) =>
     groups.reduce<PageFilters[]>(
       (sets, group) => (shape[group.key] ? sets.flatMap((set) => group.values.map((value) => ({ ...set, [group.key]: value }))) : sets),
       [{}],
@@ -124,7 +124,7 @@ export function readPage(pathname: string, search: string): Browse {
 
   return {
     ...query,
-    layers: unique([...path.layers, ...query.layers]),
+    stacks: unique([...path.stacks, ...query.stacks]),
     concerns: unique([...path.concerns, ...query.concerns]),
     engines: unique([...path.engines, ...query.engines]),
   };
@@ -134,13 +134,13 @@ export function readPage(pathname: string, search: string): Browse {
 function singleValues(browse: Browse): PageFilters {
   const one = (list: string[]) => (list.length === 1 ? list[0] : undefined);
 
-  return { layer: one(browse.layers), concern: one(browse.concerns), engine: one(browse.engines) };
+  return { stack: one(browse.stacks), concern: one(browse.concerns), engine: one(browse.engines) };
 }
 
 function exactPage(browse: Browse, slugs: string[]): string | null {
   const filters = singleValues(browse);
   const slug = pageSlug(filters);
-  const chosen = browse.layers.length + browse.concerns.length + browse.engines.length;
+  const chosen = browse.stacks.length + browse.concerns.length + browse.engines.length;
 
   return values(filters).length === chosen && slugs.includes(slug) ? slug : null;
 }
@@ -149,7 +149,7 @@ export function browseHref(browse: Browse, search: string, slugs: string[]): str
   const slug = exactPage(browse, slugs);
 
   if (slug) {
-    return `/browse/${slug}${withBrowse(search, { ...browse, layers: [], concerns: [], engines: [] })}`;
+    return `/browse/${slug}${withBrowse(search, { ...browse, stacks: [], concerns: [], engines: [] })}`;
   }
 
   return `/${withBrowse(search, browse)}`;
@@ -168,12 +168,12 @@ export function canonicalPath(browse: Browse, rules: RuleItem[], slugs: string[]
   return match ? `/browse/${pageSlug(match)}` : '/';
 }
 
-const layerWords: Record<string, string> = { frontend: 'frontend', backend: 'backend', 'cross-boundary': 'cross-boundary' };
+const stackWords: Record<string, string> = { laravel: 'Laravel', inertia: 'Inertia', react: 'React' };
 const concernWords: Record<string, string> = { architecture: 'architecture', ui: 'UI', security: 'security', testing: 'testing' };
 
 export function pageCopy(filters: PageFilters, count: number, override: Partial<PageCopy> = {}): PageCopy {
   const engine = filters.engine ? engineLabels[filters.engine] : '';
-  const scope = [filters.layer && layerWords[filters.layer], filters.concern && concernWords[filters.concern]].filter(Boolean).join(' ');
+  const scope = [filters.stack && stackWords[filters.stack], filters.concern && concernWords[filters.concern]].filter(Boolean).join(' ');
   const phrase = scope ? `${scope} rules${engine ? ` for ${engine}` : ''}` : `${engine} rules`;
   const h1 = phrase.charAt(0).toUpperCase() + phrase.slice(1);
 

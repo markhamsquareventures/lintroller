@@ -2,7 +2,7 @@
 id: no-query-in-loop
 title: No queries inside loops
 summary: In app code, do not run a query inside a loop or a collection callback. Load the data once before the loop.
-layer: backend
+stack: laravel
 concern: architecture
 engine: phpstan
 helpers: [ProjectLayout, Eloquent]

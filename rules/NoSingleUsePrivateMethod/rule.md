@@ -2,7 +2,7 @@
 id: no-single-use-private-method
 title: No single-use private methods
 summary: Do not extract a private method that the class calls only once. Inline the code at its one call site.
-layer: backend
+stack: laravel
 concern: architecture
 engine: phpstan
 helpers: []

@@ -2,7 +2,7 @@
 id: restful-controller-methods
 title: Controllers keep resource method names
 summary: A controller has only index, create, store, show, edit, update, destroy and __invoke as public methods.
-layer: backend
+stack: laravel
 concern: architecture
 engine: phpstan
 helpers: [ProjectLayout]

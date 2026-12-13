@@ -2,7 +2,7 @@
 id: inertia-max-props
 title: Limit the props on an Inertia page
 summary: An Inertia page render sends at most 5 props. Pass a resource or the whole object instead.
-layer: cross-boundary
+stack: inertia
 concern: architecture
 engine: phpstan
 helpers: [InertiaRender]

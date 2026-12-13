@@ -2,7 +2,7 @@
 id: http-calls-in-gateways
 title: HTTP calls live in gateways
 summary: Outside the gateways folder, do not call the Http facade or a Guzzle client. Call a named gateway method.
-layer: backend
+stack: laravel
 concern: architecture
 engine: phpstan
 helpers: [ProjectLayout]

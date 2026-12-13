@@ -5,14 +5,14 @@ import { createHighlighter, type BundledLanguage } from 'shiki';
 import { emptyBrowse, type Browse, type RuleItem } from './browse.ts';
 import { browseHref } from './browse-pages.ts';
 import { collectionPath, collectionsWithRule, type CollectionItem } from './collections.ts';
-import { concernLabels, engineLabels, layerLabels } from './labels.ts';
+import { concernLabels, engineLabels, stackLabels } from './labels.ts';
 import { examples, proseHtml } from './rule-body.ts';
 
 type Link = { label: string; href: string };
 
 export type RuleDetailData = {
   facts: {
-    layer: Link;
+    stack: Link;
     concern: Link;
     engine: Link;
     helpers: string[];
@@ -44,7 +44,7 @@ export async function ruleDetail(entry: CollectionEntry<'rules'>, rules: RuleIte
 
   return {
     facts: {
-      layer: { label: layerLabels[rule.layer], href: filterHref({ layers: [rule.layer] }) },
+      stack: { label: stackLabels[rule.stack], href: filterHref({ stacks: [rule.stack] }) },
       concern: { label: concernLabels[rule.concern], href: filterHref({ concerns: [rule.concern] }) },
       engine: { label: engineLabels[rule.engine], href: filterHref({ engines: [rule.engine] }) },
       helpers: rule.helpers,

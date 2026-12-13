@@ -11,7 +11,7 @@ export const ruleSchema = z
     id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'Use a kebab-case id.'),
     title: text,
     summary: text,
-    layer: z.enum(['frontend', 'backend', 'cross-boundary']),
+    stack: z.enum(['laravel', 'inertia', 'react']),
     concern: z.enum(['architecture', 'ui', 'security', 'testing']),
     engine: z.enum(['phpstan', 'js']),
     helpers: z.array(z.string()).default([]),

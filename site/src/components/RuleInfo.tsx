@@ -53,10 +53,10 @@ function Facts({ facts }: { facts: RuleDetailData['facts'] }) {
   return (
     <dl className="facts">
       <dt>
-        <FactTerm note={<p>{factNotes.Layer}</p>}>Layer</FactTerm>
+        <FactTerm note={<p>{factNotes.Stack}</p>}>Stack</FactTerm>
       </dt>
       <dd>
-        <a href={facts.layer.href}>{facts.layer.label}</a>
+        <a href={facts.stack.href}>{facts.stack.label}</a>
       </dd>
       <dt>
         <FactTerm note={<p>{factNotes.Concern}</p>}>Concern</FactTerm>

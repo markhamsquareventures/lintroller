@@ -1,7 +1,7 @@
 import { useRef, useState, type MouseEvent } from 'react';
 import type { RuleItem } from '../lib/browse.ts';
 import { buildUrl, clearCart, shareUrl, toggleRule } from '../lib/cart.ts';
-import { engineLabels, layerLabels, repoUrl, ruleCount } from '../lib/labels.ts';
+import { engineLabels, stackLabels, repoUrl, ruleCount } from '../lib/labels.ts';
 import { setSounds, useSoundsEnabled } from '../lib/ui-sounds.ts';
 
 export function closeOnBackdrop(event: MouseEvent<HTMLDialogElement>) {
@@ -102,7 +102,7 @@ function CartDrawer({ rules, cart, close }: { rules: RuleItem[]; cart: string[];
                 <div className="min-w-0">
                   <p>{rule.title}</p>
                   <p className="mt-1 flex flex-wrap gap-x-3 text-muted">
-                    <span>{layerLabels[rule.layer]}</span>
+                    <span>{stackLabels[rule.stack]}</span>
                     <span>{engineLabels[rule.engine]}</span>
                   </p>
                 </div>

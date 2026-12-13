@@ -1,9 +1,9 @@
 import { useStore } from '@nanostores/react';
 import { useEffect, useRef } from 'react';
-import { $browse, browseRules, concerns, engines, layers, toggleFilter, type Browse, type FilterGroup, type RuleItem } from '../lib/browse.ts';
+import { $browse, browseRules, concerns, engines, stacks, toggleFilter, type Browse, type FilterGroup, type RuleItem } from '../lib/browse.ts';
 import { canonicalPath, startBrowse } from '../lib/browse-pages.ts';
 import { $cart, startCart, toggleRule, writeCartUrl } from '../lib/cart.ts';
-import { concernLabels, contributingUrl, engineLabels, layerLabels, ruleCount } from '../lib/labels.ts';
+import { concernLabels, contributingUrl, engineLabels, stackLabels, ruleCount } from '../lib/labels.ts';
 import { rulePath, ruleIdFromPath, startOverlay } from '../lib/overlay.ts';
 import type { RuleDetailData } from '../lib/rule-detail.ts';
 import { loadRuleDetail, RuleOverlay, openFromClick } from './RuleOverlay.tsx';
@@ -44,7 +44,7 @@ export default function RuleIndex({ rules, slugs, heading, initial, site, opened
 
   // The reset button becomes disabled or leaves the page, so focus moves to a control that stays.
   const resetFilters = (focusTarget: HTMLElement | null) => {
-    update({ layers: [], concerns: [], engines: [], q: '' });
+    update({ stacks: [], concerns: [], engines: [], q: '' });
     focusTarget?.focus();
   };
 
@@ -179,9 +179,9 @@ function Filters({
   toggle: (group: FilterGroup, value: string) => void;
   reset: () => void;
 }) {
-  const active = browse.layers.length > 0 || browse.concerns.length > 0 || browse.engines.length > 0 || browse.q !== '';
+  const active = browse.stacks.length > 0 || browse.concerns.length > 0 || browse.engines.length > 0 || browse.q !== '';
   const groups = [
-    { key: 'layers', legend: 'Layer', values: layers, labels: layerLabels },
+    { key: 'stacks', legend: 'Stack', values: stacks, labels: stackLabels },
     { key: 'concerns', legend: 'Concern', values: concerns, labels: concernLabels },
     { key: 'engines', legend: 'Engine', values: engines, labels: engineLabels },
   ] as const;
@@ -233,7 +233,7 @@ function RuleRow({
   toggle: (group: FilterGroup, value: string) => void;
 }) {
   const tags = [
-    { group: 'layers', value: rule.layer, label: layerLabels[rule.layer] },
+    { group: 'stacks', value: rule.stack, label: stackLabels[rule.stack] },
     { group: 'concerns', value: rule.concern, label: concernLabels[rule.concern] },
     { group: 'engines', value: rule.engine, label: engineLabels[rule.engine] },
   ] as const;

@@ -1,7 +1,7 @@
 import { atom } from 'nanostores';
 import { toSearch } from './search-params.ts';
 
-export const layers = ['frontend', 'backend', 'cross-boundary'] as const;
+export const stacks = ['laravel', 'inertia', 'react'] as const;
 export const concerns = ['architecture', 'ui', 'security', 'testing'] as const;
 export const engines = ['phpstan', 'js'] as const;
 
@@ -9,17 +9,17 @@ export type RuleItem = {
   id: string;
   title: string;
   summary: string;
-  layer: string;
+  stack: string;
   concern: string;
   engine: string;
   since: string;
 };
 
-export type Browse = { layers: string[]; concerns: string[]; engines: string[]; q: string; sort: 'name' | 'new' };
+export type Browse = { stacks: string[]; concerns: string[]; engines: string[]; q: string; sort: 'name' | 'new' };
 
-export type FilterGroup = 'layers' | 'concerns' | 'engines';
+export type FilterGroup = 'stacks' | 'concerns' | 'engines';
 
-export const emptyBrowse: Browse = { layers: [], concerns: [], engines: [], q: '', sort: 'name' };
+export const emptyBrowse: Browse = { stacks: [], concerns: [], engines: [], q: '', sort: 'name' };
 
 export const $browse = atom<Browse>(emptyBrowse);
 
@@ -31,7 +31,7 @@ export function readBrowse(search: string): Browse {
   const params = new URLSearchParams(search);
 
   return {
-    layers: list(params, 'layer', layers),
+    stacks: list(params, 'stack', stacks),
     concerns: list(params, 'concern', concerns),
     engines: list(params, 'engine', engines),
     q: params.get('q') ?? '',
@@ -42,7 +42,7 @@ export function readBrowse(search: string): Browse {
 export function withBrowse(search: string, browse: Browse): string {
   const params = new URLSearchParams(search);
   const values = {
-    layer: browse.layers.join(','),
+    stack: browse.stacks.join(','),
     concern: browse.concerns.join(','),
     engine: browse.engines.join(','),
     q: browse.q,
@@ -74,7 +74,7 @@ export function browseRules(rules: RuleItem[], browse: Browse): RuleItem[] {
     const text = `${rule.title} ${rule.summary} ${rule.id}`.toLowerCase();
 
     return (
-      (browse.layers.length === 0 || browse.layers.includes(rule.layer)) &&
+      (browse.stacks.length === 0 || browse.stacks.includes(rule.stack)) &&
       (browse.concerns.length === 0 || browse.concerns.includes(rule.concern)) &&
       (browse.engines.length === 0 || browse.engines.includes(rule.engine)) &&
       words.every((word) => text.includes(word))

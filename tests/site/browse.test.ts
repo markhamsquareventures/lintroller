@@ -6,7 +6,7 @@ function rule(id: string, fields: Partial<RuleItem> = {}): RuleItem {
     id,
     title: id,
     summary: '',
-    layer: 'frontend',
+    stack: 'react',
     concern: 'architecture',
     engine: 'js',
     since: '2026-12-10',
@@ -14,12 +14,12 @@ function rule(id: string, fields: Partial<RuleItem> = {}): RuleItem {
   };
 }
 
-const all: Browse = { layers: [], concerns: [], engines: [], q: '', sort: 'name' };
+const all: Browse = { stacks: [], concerns: [], engines: [], q: '', sort: 'name' };
 
 const rules = [
   rule('no-fetch-in-pages', { title: 'No fetch or axios in Inertia pages', summary: 'Use the Inertia Form component.', since: '2026-12-01' }),
-  rule('model-writes-in-models', { title: 'Model writes live in models', layer: 'backend', engine: 'phpstan', since: '2026-12-10' }),
-  rule('inertia-max-props', { title: 'Limit the props on an Inertia page', layer: 'cross-boundary', engine: 'phpstan', since: '2026-12-05' }),
+  rule('model-writes-in-models', { title: 'Model writes live in models', stack: 'laravel', engine: 'phpstan', since: '2026-12-10' }),
+  rule('inertia-max-props', { title: 'Limit the props on an Inertia page', stack: 'inertia', engine: 'phpstan', since: '2026-12-05' }),
   rule('img-size', { title: 'Images have a size', concern: 'ui', since: '2026-12-08' }),
 ];
 
@@ -44,25 +44,25 @@ describe('search', () => {
 
 describe('filters', () => {
   test('values inside one group combine with OR', () => {
-    expect(ids(browseRules(rules, { ...all, layers: ['backend', 'cross-boundary'] }))).toEqual([
+    expect(ids(browseRules(rules, { ...all, stacks: ['laravel', 'inertia'] }))).toEqual([
       'inertia-max-props',
       'model-writes-in-models',
     ]);
   });
 
   test('groups combine with AND', () => {
-    expect(ids(browseRules(rules, { ...all, layers: ['frontend'], concerns: ['ui'] }))).toEqual(['img-size']);
+    expect(ids(browseRules(rules, { ...all, stacks: ['react'], concerns: ['ui'] }))).toEqual(['img-size']);
   });
 
   test('the engine group combines with OR inside and AND with the other groups', () => {
     expect(ids(browseRules(rules, { ...all, engines: ['phpstan'] }))).toEqual(['inertia-max-props', 'model-writes-in-models']);
     expect(browseRules(rules, { ...all, engines: ['phpstan', 'js'] })).toHaveLength(4);
     expect(ids(browseRules(rules, { ...all, engines: ['js'], concerns: ['ui'] }))).toEqual(['img-size']);
-    expect(ids(browseRules(rules, { ...all, engines: ['phpstan'], layers: ['frontend'] }))).toEqual([]);
+    expect(ids(browseRules(rules, { ...all, engines: ['phpstan'], stacks: ['react'] }))).toEqual([]);
   });
 
   test('filters and search combine', () => {
-    expect(ids(browseRules(rules, { ...all, layers: ['backend'], q: 'inertia' }))).toEqual([]);
+    expect(ids(browseRules(rules, { ...all, stacks: ['laravel'], q: 'inertia' }))).toEqual([]);
   });
 });
 
@@ -75,9 +75,9 @@ describe('toggleFilter', () => {
   });
 
   test('it keeps the other values and groups', () => {
-    const browse: Browse = { ...all, layers: ['frontend'], concerns: ['ui'], q: 'x' };
+    const browse: Browse = { ...all, stacks: ['react'], concerns: ['ui'], q: 'x' };
 
-    expect(toggleFilter(browse, 'layers', 'backend')).toEqual({ ...browse, layers: ['frontend', 'backend'] });
+    expect(toggleFilter(browse, 'stacks', 'laravel')).toEqual({ ...browse, stacks: ['react', 'laravel'] });
     expect(toggleFilter(browse, 'concerns', 'ui')).toEqual({ ...browse, concerns: [] });
   });
 });
@@ -106,8 +106,8 @@ describe('sort', () => {
 
 describe('the address bar', () => {
   test('it reads filters, search and sort', () => {
-    expect(readBrowse('?layer=frontend,backend&concern=ui&engine=phpstan,js&q=fetch+pages&sort=new&rules=a')).toEqual({
-      layers: ['frontend', 'backend'],
+    expect(readBrowse('?stack=react,laravel&concern=ui&engine=phpstan,js&q=fetch+pages&sort=new&rules=a')).toEqual({
+      stacks: ['react', 'laravel'],
       concerns: ['ui'],
       engines: ['phpstan', 'js'],
       q: 'fetch pages',
@@ -116,18 +116,18 @@ describe('the address bar', () => {
   });
 
   test('it ignores values it does not know', () => {
-    expect(readBrowse('?layer=middle,backend&concern=style&engine=rector,js&sort=popular')).toEqual({ ...all, layers: ['backend'], engines: ['js'] });
+    expect(readBrowse('?stack=middle,laravel&concern=style&engine=rector,js&sort=popular')).toEqual({ ...all, stacks: ['laravel'], engines: ['js'] });
   });
 
   test('it writes only the values that are not the default, and keeps the cart', () => {
-    expect(withBrowse('?rules=a,b', { ...all, layers: ['frontend'], engines: ['phpstan'], q: 'fetch', sort: 'new' })).toBe(
-      '?rules=a,b&layer=frontend&engine=phpstan&q=fetch&sort=new',
+    expect(withBrowse('?rules=a,b', { ...all, stacks: ['react'], engines: ['phpstan'], q: 'fetch', sort: 'new' })).toBe(
+      '?rules=a,b&stack=react&engine=phpstan&q=fetch&sort=new',
     );
-    expect(withBrowse('?rules=a&layer=frontend&engine=js&q=x&sort=new', all)).toBe('?rules=a');
+    expect(withBrowse('?rules=a&stack=react&engine=js&q=x&sort=new', all)).toBe('?rules=a');
   });
 
   test('a written value reads back the same', () => {
-    const browse: Browse = { layers: ['cross-boundary'], concerns: ['security', 'testing'], engines: ['js'], q: 'a, b & c', sort: 'name' };
+    const browse: Browse = { stacks: ['inertia'], concerns: ['security', 'testing'], engines: ['js'], q: 'a, b & c', sort: 'name' };
 
     expect(readBrowse(withBrowse('', browse))).toEqual(browse);
   });

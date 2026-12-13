@@ -2,7 +2,7 @@
 id: model-writes-in-models
 title: Model writes live in models
 summary: Outside the models folder, do not update, save or delete a model. Call a named method on the model.
-layer: backend
+stack: laravel
 concern: architecture
 engine: phpstan
 helpers: [ProjectLayout, Eloquent]
