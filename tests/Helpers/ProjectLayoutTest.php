@@ -54,3 +54,26 @@ test('a models path with slashes at the ends still matches', function () {
 
     expect((new ProjectLayout($root))->isInModels($root.'/app/Models/User.php'))->toBeTrue();
 });
+
+test('it reads the controllers, actions and gateways paths, with Laravel defaults', function () {
+    $root = projectWith('{"actions": "src/Actions"}');
+    $layout = new ProjectLayout($root);
+
+    expect($layout->path('controllers'))->toBe('app/Http/Controllers')
+        ->and($layout->path('gateways'))->toBe('app/Gateways')
+        ->and($layout->isIn('actions', $root.'/src/Actions/Pay.php'))->toBeTrue()
+        ->and($layout->isIn('actions', $root.'/app/Actions/Pay.php'))->toBeFalse();
+});
+
+test('it fails on an unknown layout key', function () {
+    (new ProjectLayout(projectWith(null)))->path('views');
+})->throws(RuntimeException::class, 'views');
+
+test('migrations and tests are at their fixed Laravel paths', function () {
+    $root = projectWith(null);
+    $layout = new ProjectLayout($root);
+
+    expect($layout->isInMigrations($root.'/database/migrations/2026_01_01_000000_create_users_table.php'))->toBeTrue()
+        ->and($layout->isInMigrations($root.'/database/seeders/UserSeeder.php'))->toBeFalse()
+        ->and($layout->isInTests($root.'/tests/Feature/UserTest.php'))->toBeTrue();
+});

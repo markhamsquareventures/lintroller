@@ -26,7 +26,13 @@ import { writeSearch } from '../lib/search-params.ts';
 
 type Loaded = Pick<RuleSource, 'files' | 'helperFiles'>;
 
-const layoutLabels: Record<LayoutKey, string> = { models: 'Models path', pages: 'Inertia pages path' };
+const layoutLabels: Record<LayoutKey, string> = {
+  models: 'Models path',
+  controllers: 'Controllers path',
+  actions: 'Actions path',
+  gateways: 'Gateways path',
+  pages: 'Inertia pages path',
+};
 const linterLabels = { eslint: 'ESLint', oxlint: 'oxlint' };
 
 /** The page island: the shared header, then the steps. The header renders before the cart loads, as on the index. */
